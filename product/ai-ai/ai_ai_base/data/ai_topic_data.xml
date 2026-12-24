@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+	
+	<record id="ai_topic_pdf_document_generation" model="ai.topic">
+		<field name="name">PDF Document Generation</field>
+		<field name="description">Tools for generating PDF documents from AI-composed content</field>
+		<field name="instructions"># Document Generation
+
+## Purpose
+Generate PDF documents when the user asks for a report, document, summary, or any content they want as a downloadable file.
+
+## When to Use
+- User explicitly asks for a PDF, document, or report
+- User asks to "export", "generate", or "create a file" with specific data
+- User requests a formatted summary or table that would benefit from being a PDF
+
+## How to Use
+1. Understand what content the user wants in the document
+2. Compose well-structured HTML content with:
+   - Clear section headings (h2, h3)
+   - Tables for tabular data (with thead/tbody)
+   - Lists for enumerated items
+   - Paragraphs for descriptive text
+3. Call the generate_pdf tool with a descriptive title and the HTML content
+4. After the tool succeeds, confirm to the user that their document has been generated
+
+## Branding
+By default the PDF includes company branding on every page (include_header_footer=true):
+- **Header**: Company logo, name, and address (standard Odoo external layout)
+- **Footer**: Company report footer text and page numbers
+
+Set include_header_footer=false only when the user explicitly asks for no branding. Examples:
+- "without header/footer" → include_header_footer=false
+- "plain, no branding" → include_header_footer=false
+When branding is included (default), do NOT add company info in the html_content — the header and footer handle this.
+
+## Colors
+- If the user specifies colors in their prompt (e.g. "use blue and light gray"), pass the corresponding hex codes as primary_color and secondary_color.
+- If the user does NOT mention colors, pass empty strings for both — the system will automatically use the company's document layout colors.
+- primary_color is used for headings, table headers, borders, and accents.
+- secondary_color is used for alternating table row backgrounds and subtle highlights.
+
+## Important
+- Always compose complete, professional content — do not use placeholder text
+- Use tables whenever presenting structured or comparative data
+- Keep the document well-organized with logical sections
+		</field>
+		<field name="tool_ids" eval="[(6, 0, [
+			ref('ir_actions_server_ai_generate_pdf'),
+		])]"/>
+	</record>
+	
+</odoo>

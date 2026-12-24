@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_in_invoice_refund_tree" model="ir.ui.view">
+		<field name="name">account.out.invoice.tree</field>
+		<field name="model">account.move</field>
+		<field name="inherit_id" ref="zm_cis_account.view_in_invoice_refund_tree"/>
+		<field name="arch" type="xml">
+			<xpath expr="/list" position="attributes">
+				<attribute name="create">true</attribute>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="si_view_move_form" model="ir.ui.view">
+		<field name="name">account.move.form</field>
+		<field name="model">account.move</field>
+		<field name="inherit_id" ref="zm_cis_account.view_move_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//group[@id='header_left_group']//field[@name='partner_id']" position="attributes">
+				<attribute name="readonly">state != 'draft' or readonly_draft_fields or zm_cis_ebm_sync</attribute>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="hos_view_move_form" model="ir.ui.view">
+		<field name="name">account.move.form</field>
+		<field name="model">account.move</field>
+		<field name="inherit_id" ref="ai_mtme_hos.view_move_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//group[@id='header_left_group']/.." position="before">
+				<div style="text-align: center; margin-bottom: 20px;" class="alert alert-info" role="alert" invisible="not block_sale_localization_report or not zm_cis_active or state != 'draft' or move_type != 'out_invoice'">
+					This invoice was already reported to Smart Invoice by another system and will not be signed by Odoo!
+				</div>
+				<div style="text-align: center; margin-bottom: 20px;" class="alert alert-warning" role="alert" invisible="not block_sale_localization_report or not zm_cis_active or state != 'draft' or move_type != 'out_refund'">
+					This credit note refunds an invoice that was signed by Smart Invoice through another system (not Odoo), meaning that this credit note can't be signed as well by Odoo!
+				</div>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="refund_view_move_form" model="ir.ui.view">
+		<field name="name">account.out.refund.form</field>
+		<field name="model">account.move</field>
+		<field name="inherit_id" ref="zm_cis_account.refund_view_move_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="attributes">
+				<attribute name="create">true</attribute>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

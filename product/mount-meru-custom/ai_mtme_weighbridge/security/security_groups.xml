@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="ai_mtme_weighbridge.weighbridge_security_category" model="ir.module.category">
+		<field name="name">Weighbridge</field>
+		<field name="sequence">100</field>
+	</record>
+	
+	<record id="ai_mtme_weighbridge.can_change_records_sync_group" model="res.groups">
+        <field name="name">Can Change Records Sync</field>
+        <field name="category_id" ref="ai_mtme_weighbridge.weighbridge_security_category"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+	
+	<record id="ai_mtme_weighbridge.can_change_sale_trucks_group" model="res.groups">
+        <field name="name">Can Change Sales No. of Trucks</field>
+        <field name="category_id" ref="ai_mtme_weighbridge.weighbridge_security_category"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+	
+</odoo>

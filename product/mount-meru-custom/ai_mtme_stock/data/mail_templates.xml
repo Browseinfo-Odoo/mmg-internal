@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+	
+	<record id="stock_quant_approved_mail_template" model="mail.template">
+		<field name="name">Stock Adjustment Approved</field>
+		<field name="model_id" ref="model_stock_quant"/>
+		<field name="subject">Stock Adjustments Awaiting Approval</field>
+		<field name="partner_to">{{ ctx.get('recipient_partner_ids') }}</field>
+		<field name="description">Sent to the apply approvers that an inventory adjustment was approved and is awaiting the second approval</field>
+		<field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+	<p style="margin: 0px; padding: 0px; font-size: 13px;">
+		Dear <t t-out="object._context.get('apply_recipient_names', '')"/>,
+		<br/><br/>
+		The following stock take is awaiting your approval:
+		<t t-out="object._context.get('stock_adjustments_details', '')"/>
+		Click on the following link to enter the stock take: <b><a t-attf-href="{{ website_url }}/odoo/physical-inventory">view stock take</a></b>.
+		<br/><br/>
+		Thank you.
+	</p>
+</div>
+		</field>
+		<field name="lang">{{ ctx.get('lang') }}</field>
+		<field name="auto_delete" eval="True"/>
+	</record>
+	
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="zm_cis_stock_comp_rule" model="ir.rule">
+        <field name="name">Zambia Smart Invoice Stock Company Rule</field>
+        <field name="model_id" ref="model_zm_cis_stock"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    
+   	<record id="zm_cis_customs_declaration_comp_rule" model="ir.rule">
+        <field name="name">Zambia Customs Declarations Company Rule</field>
+        <field name="model_id" ref="model_zm_cis_customs_declaration"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    
+</odoo>

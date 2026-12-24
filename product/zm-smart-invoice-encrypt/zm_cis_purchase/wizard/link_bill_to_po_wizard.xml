@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+	<record id="link_bill_to_po_wizard_form" model="ir.ui.view">
+	    <field name="name">link.bill.to.po.wizard.form</field>
+	    <field name="model">link.bill.to.po.wizard</field>
+	    <field name="arch" type="xml">
+        	<form string="Link Bill To Purchase Order">
+        		<field name="bill_currency_id" invisible="1" readonly="1"/>
+        		<field name="po_currency_id" invisible="1" readonly="1"/>
+        		<field name="po_invoices_count" invisible="1" readonly="1"/>
+        		<field name="flag_no_product_on_bill_line" invisible="1" readonly="1"/>
+        		<field name="flag_no_po_line_match" invisible="1" readonly="1"/>
+        		
+        		<group>
+        			<field name="bill_id" options="{'no_open': True}"/>
+        		</group>
+        		<group>
+        			<group>
+        				<field name="bill_partner_id" options="{'no_open': True}"/>
+        			</group>
+        			<group>
+        				<field name="bill_total_amount"/>
+        			</group>
+        		</group>
+              	<group>
+              		<group>
+              			<field name="type" widget="radio"/>
+              		</group>
+					<group>
+              			<p colspan="2" invisible="type and type != 'create_new'">- Create New Purchase Order: Creates a new draft purchase order with the same lines and values as the bill.</p>
+              			<p colspan="2" invisible="type and type != 'link_existing'">- Link To Existing Purchase Order: Will link the selected bill with the selected purchase order. If the PO already has invoices linked to it, it will cancel this bill.</p>
+              		</group>
+              	</group>
+              	
+              	<div invisible="type != 'link_existing'">
+              		<group col="6">
+	              		<group string="Purchase Order" colspan="4">
+	              			<field name="po_id" options="{'no_create': True}" required="type == 'link_existing'"/>
+	              			<field name="po_partner_id" options="{'no_open': True}" invisible="not po_id"/>
+	        				<field name="po_total_amount" invisible="not po_id"/>
+	              		</group>
+	              		<group string="PO Filters" colspan="2">
+	              			<field name="po_filter_partner" readonly="not bill_partner_id"/>
+	              			<field name="po_filter_amount"/>
+	              		</group>
+	              	</group>
+	              	<div invisible="not po_id">
+	              		<group col="6">
+		              		<group string="Bill Lines" colspan="3" col="1">
+		              			<field name="bill_line_ids" nolabel="1" colspan="1">
+		              				<list editable="top" create="false" delete="false">
+		              					<field name="product_id" required="1" options="{'no_create': True}" context="{'deactivate_aml_product_onchange': True}"/>
+		              					<field name="name" readonly="1"/>
+		              					<field name="quantity" readonly="1"/>
+		              					<field name="price_unit" readonly="1"/>
+		              					<field name="company_id" invisible="1"/>
+		              				</list>
+		              			</field>
+		              		</group>
+		              		<group string="PO Lines" colspan="3" col="1">
+		              			<field name="po_line_ids" nolabel="1" colspan="1">
+		              				<list>
+		              					<field name="product_id"/>
+		              					<field name="name"/>
+		              					<field name="product_qty"/>
+		              					<field name="price_unit"/>
+		              				</list>
+		              			</field>
+		              		</group>
+		              	</group>
+		              	
+		              	<div invisible="not flag_no_product_on_bill_line" style="text-align: center;" class="alert alert-danger" role="alert">
+		                    All bill lines must have a product defined to be able to link them with the purchase order lines!
+		                </div>
+		                <div invisible="not flag_no_po_line_match" style="text-align: center;" class="alert alert-danger" role="alert">
+		                    There is no match between the bill lines and the PO lines. The match is done between the line product on both records or, if the PO line has no product defined, the match is done comparing the line description on both record lines.
+		                </div>
+		                <div invisible="not po_invoices_count" style="text-align: center;" class="alert alert-warning" role="alert">
+		                    The purchase order already has active (non-cancelled) bills linked to it! Linking this bill to this PO will cancel the bill and, if the bill has payments reconciled with it, it will unreconcile all of its payments.
+		                </div>
+	              	</div>
+              	</div>
+              	
+              	<footer>
+                	<button name="btn_link_bill" string="Create New Purchase Order" invisible="type != 'create_new'"  type="object" class="oe_highlight"/>
+                	<button name="btn_link_bill" string="Link Bill With Purchase Order" invisible="type != 'link_existing'" confirm="Confirm the link between the bill and purchase order?" type="object" class="oe_highlight"/>
+                  	<button string="Cancel" class="oe_link" special="cancel"/>
+              	</footer>
+          	</form>
+       	</field>
+  	</record>
+	
+	<record id="link_bill_to_po_wizard_action" model="ir.actions.act_window">
+	    <field name="name">Link Bill To Purchase Order</field>
+	    <field name="res_model">link.bill.to.po.wizard</field>
+	    <field name="view_mode">form</field>
+	    <field name="target">new</field>
+	    <!-- <field name="view_id" ref="link_bill_to_po_wizard_form"/>  -->
+	</record>
+    
+</odoo>

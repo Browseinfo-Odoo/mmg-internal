@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_picking_form" model="ir.ui.view">
+		<field name="name">stock.picking.form</field>
+		<field name="model">stock.picking</field>
+		<field name="inherit_id" ref="stock_move_actual_date.view_picking_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="fuel_product_ids" invisible="True"/>
+				<field name="offload_pick" invisible="True"/>
+				<field name="company_country_code" invisible="True"/>
+			</xpath>
+			
+			<xpath expr="/form/header/button[last()]" position="after">
+				<button string="Change Actual Date" name="%(ai_mtme_stock.change_actual_date_wizard_action)d" type="action" invisible="state != 'done'" groups="stock.group_stock_manager"/>
+			</xpath>
+			
+			<xpath expr="//field[@name='actual_date']" position="attributes">
+				<attribute name="required">is_editable_actual_date</attribute>
+			</xpath>
+			
+			<xpath expr="//field[@name='backorder_id']/../field[@name='location_id'][last()]" position="attributes">
+				<attribute name="context">{'filter_op_type_locations': picking_type_id, 'loc_field': 'location_id', 'pick_type': picking_type_code}</attribute>
+			</xpath>
+			<xpath expr="//field[@name='backorder_id']/../field[@name='location_dest_id'][last()]" position="attributes">
+				<attribute name="context">{'filter_op_type_locations': picking_type_id, 'loc_field': 'location_dest_id', 'pick_type': picking_type_code}</attribute>
+			</xpath>
+			
+			<xpath expr="//field[@name='backorder_id']" position="after">
+				<field name="weight_expected"/>
+				<field name="weight_uom_id" options="{'no_open': True, 'no_create': True}" context="{'filter_uom_weights_only': True}"/>
+			</xpath>
+			
+			<xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_uom'][last()]" position="after">
+				<field name="weight_expected" optional="show" sum="Total Expected Weight"/>
+				<field name="weight_uom_id" optional="show" options="{'no_open': True, 'no_create': True}" context="{'filter_uom_weights_only': True}"/>
+			</xpath>
+			
+			<xpath expr="//page[@name='extra']" position="before">
+				<page string="Fuel Parameters" name="fuel_parameters_page" invisible="not fuel_product_ids">
+					<field name="fuel_delivery_ids" invisible="picking_type_code != 'internal' or offload_pick" readonly="state in ('done', 'cancel')">
+						<list editable="bottom">
+							<field name="product_id" options="{'no_create': True}" domain="[('id','in',parent.fuel_product_ids)]"/>
+							<field name="compartment"/>
+							<field name="seal"/>
+							<field name="bl_number" optional="hide"/>
+							<field name="volume_in" string="Volume" sum="Total Volume"/>
+							<field name="density_in" string="Density" avg="Average Density"/>
+							<field name="temperature_in" string="Temperature" avg="Average Temperature"/>
+							<field name="volume_in_correction_factor" avg="Average 20°C Load Factor" optional="hide"/>
+							<field name="volume_in_at_20" sum="Total Load Volume At 20°C" optional="show"/>
+						</list>
+					</field>
+					<field name="fuel_delivery_ids" invisible="picking_type_code != 'internal' or not offload_pick" readonly="state in ('done', 'cancel')">
+						<list editable="bottom" create="false" delete="false">
+							<field name="product_id" options="{'no_create': True, 'no_open': True}" domain="[('id','in',parent.fuel_product_ids)]" readonly="True"/>
+							<field name="compartment" readonly="True"/>
+							<field name="seal" readonly="True"/>
+							<field name="bl_number" optional="hide"/>
+							<field name="volume_in" readonly="True" sum="Total Volume"/>
+							<field name="density_in" readonly="True" avg="Average Density"/>
+							<field name="temperature_in" readonly="True" avg="Average Temperature"/>
+							<field name="volume_in_correction_factor" avg="Average 20°C Load Factor" optional="hide"/>
+							<field name="volume_in_at_20" sum="Total Load Volume At 20°C" optional="show"/>
+							<field name="volume_out" sum="Total Volume"/>
+							<field name="density_out" avg="Average Density"/>
+							<field name="temperature_out" avg="Average Temperature"/>
+							<field name="volume_out_correction_factor" avg="Average 20°C Off-Load Factor" optional="hide"/>
+							<field name="volume_out_at_20" sum="Total Off-Load Volume At 20°C" optional="show"/>
+							<field name="volume_gain_loss_at_20" sum="Total Gain / Loss at 20°C" optional="show"/>
+							<field name="volume_gain_loss_normal" sum="Total Normal Gain / Loss" optional="show"/>
+							<field name="claimable_loss" sum="Total Abnormal / Claimable Loss" optional="show"/>
+							<field name="billed_received_variance" sum="Total Billed Vs Received Variance" optional="show"/>
+							<field name="temperature_variance" sum="Total Temperature Variance" optional="show"/>
+						</list>
+					</field>
+					<field name="fuel_delivery_ids" invisible="picking_type_code == 'internal'" readonly="state in ('done', 'cancel')">
+						<list editable="bottom">
+							<field name="product_id" options="{'no_create': True, 'no_open': True}" domain="[('id','in',parent.fuel_product_ids)]"/>
+							<field name="compartment"/>
+							<field name="seal"/>
+							<field name="bl_number" optional="hide"/>
+							<field name="volume_in" sum="Total Volume"/>
+							<field name="density_in" avg="Average Density"/>
+							<field name="temperature_in" avg="Average Temperature"/>
+							<field name="volume_in_correction_factor" avg="Average 20°C Load Factor" optional="hide"/>
+							<field name="volume_in_at_20" sum="Total Load Volume At 20°C" optional="show"/>
+							<field name="volume_out" sum="Total Volume"/>
+							<field name="density_out" avg="Average Density"/>
+							<field name="temperature_out" avg="Average Temperature"/>
+							<field name="volume_out_correction_factor" avg="Average 20°C Off-Load Factor" optional="hide"/>
+							<field name="volume_out_at_20" sum="Total Off-Load Volume At 20°C" optional="show"/>
+							<field name="volume_gain_loss_at_20" sum="Total Gain / Loss at 20°C" optional="show"/>
+							<field name="volume_gain_loss_normal" sum="Total Normal Gain / Loss" optional="show"/>
+							<field name="claimable_loss" sum="Total Abnormal / Claimable Loss" optional="show"/>
+							<field name="billed_received_variance" sum="Total Billed Vs Received Variance" optional="show"/>
+							<field name="temperature_variance" sum="Total Temperature Variance" optional="show"/>
+						</list>
+					</field>
+				</page>
+			</xpath>
+			<xpath expr="//page[@name='note']" position="before">
+				<page string="Logistics" name="logistics_details">
+					<group>
+						<group>
+							<field name="x_studio_vehicle_no" readonly="offload_pick"/>
+							<field name="trailer_no" readonly="offload_pick"/>
+							<field name="driver_name" readonly="offload_pick"/>
+							<field name="transporter_name" placeholder='Unicorn Logistics' readonly="offload_pick"/>
+							<field name="sm_ss_name" readonly="offload_pick"/>
+						</group>
+						<group>
+							<field name="tt_in_time" widget="float_time"/>
+							<field name="tt_out_time" widget="float_time"/>
+							<field name="offloading_start_time" widget="float_time"/>
+							<field name="offloading_end_time" widget="float_time"/>
+						</group>
+					</group>
+				</page>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

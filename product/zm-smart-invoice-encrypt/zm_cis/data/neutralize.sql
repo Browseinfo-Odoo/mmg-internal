@@ -1,0 +1,1 @@
+UPDATE res_company SET zm_cis_branch_id = NULL, zm_effective_cis_branch_id = NULL, zm_cis_active=FALSE;

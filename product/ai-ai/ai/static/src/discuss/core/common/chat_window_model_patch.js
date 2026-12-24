@@ -1,0 +1,22 @@
+import { rpc } from "@web/core/network/rpc";
+import { patch } from "@web/core/utils/patch";
+import { ChatWindow } from "@mail/core/common/chat_window_model";
+
+patch(ChatWindow.prototype, {
+    computeCanShow() {
+        if (this.store.aiInsertButtonTarget && this.store.discuss.isActive) {
+            return this.thread?.channel_type === "ai_chat";
+        }
+        return super.computeCanShow();
+    },
+    async _onClose(options = {}) {
+        const thread = this.thread;
+        if (thread?.ai_agent_id) {
+            await rpc("/ai/close_ai_chat", { channel_id: thread.id });
+            // Channel is already deleted server-side; skip fold notification.
+            await super._onClose({ ...options, notifyState: false });
+        } else {
+            await super._onClose(options);
+        }
+    },
+});

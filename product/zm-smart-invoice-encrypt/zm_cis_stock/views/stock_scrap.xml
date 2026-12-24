@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="stock_scrap_form_view" model="ir.ui.view">
+	    <field name="name">zm_cis_stock stock.scrap.form</field>
+	    <field name="model">stock.scrap</field>
+	    <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="/form" position="inside">
+            	<field name="zm_cis_active" invisible="True"/>
+	        </xpath>
+	        <xpath expr="//field[@name='scrap_reason_tag_ids']" position="after">
+            	<field name="zm_disposal_reason" string="Disposal Reason" invisible="not zm_cis_active" required="zm_cis_active and state == 'draft'" readonly="state != 'draft'"/>
+	        </xpath>
+	    </field>
+	</record>
+    
+</odoo>

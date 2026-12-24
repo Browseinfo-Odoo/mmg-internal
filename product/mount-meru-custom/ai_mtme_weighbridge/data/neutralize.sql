@@ -1,0 +1,1 @@
+UPDATE weighbridge_account SET username='dummy', password='dummy', state='inactive';

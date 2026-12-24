@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="weighbridge_sync_log_tree" model="ir.ui.view">
+		<field name="name">weighbridge.sync.log.tree</field>
+		<field name="model">weighbridge.sync.log</field>
+		<field name="arch" type="xml">
+			<list string="Weighbridge Sync Logs" create="False" edit="False" decoration-danger="state == 'error'">
+				<field name="create_date" string="Date"/>
+				<field name="weighbridge_account_id" optional="hide"/>
+				<field name="http_method"/>
+				<field name="endpoint"/>
+				<field name="res_model" optional="hide"/>
+				<field name="res_id" optional="show"/>
+				<field name="res_name"/>
+				<field name="record_exists" optional="show"/>
+				<field name="response_status" optional="show"/>
+				<field name="api_code" optional="show"/>
+				<field name="api_description" optional="hide"/>
+				<field name="user_id" optional="show"/>
+				<field name="duration" optional="hide"/>
+				<field name="state"/>
+			</list>
+		</field>
+	</record>
+
+	<record id="weighbridge_sync_log_form" model="ir.ui.view">
+		<field name="name">weighbridge.sync.log.form</field>
+		<field name="model">weighbridge.sync.log</field>
+		<field name="arch" type="xml">
+			<form string="Weighbridge Sync Log" create="False" edit="False">
+				<header>
+					<field name="state" widget="statusbar"/>
+				</header>
+				<sheet>
+					<div class="oe_button_box" name="button_box">
+						<button name="action_open_record" type="object" class="oe_stat_button" icon="fa-external-link" invisible="not record_exists">
+							<div class="o_stat_info">
+								<span class="o_stat_text">Open Record</span>
+							</div>
+						</button>
+					</div>
+					<widget name="web_ribbon" title="Not in Odoo" bg_color="text-bg-danger" invisible="record_exists or not res_id"/>
+					<group>
+						<group>
+							<field name="create_date" string="Date"/>
+							<field name="weighbridge_account_id"/>
+							<field name="http_method"/>
+							<field name="endpoint"/>
+							<field name="user_id"/>
+							<field name="duration"/>
+						</group>
+						<group>
+							<field name="res_model"/>
+							<field name="res_id"/>
+							<field name="res_name"/>
+							<field name="record_exists"/>
+							<field name="response_status"/>
+							<field name="api_code"/>
+							<field name="api_description"/>
+						</group>
+					</group>
+					<group string="Error" invisible="not error_message">
+						<field name="error_message" nolabel="1" colspan="2"/>
+					</group>
+					<notebook>
+						<page string="Payload Sent" name="payload">
+							<field name="payload" widget="code" options="{'mode': 'json'}"/>
+						</page>
+						<page string="Response" name="response">
+							<field name="response_body" widget="code" options="{'mode': 'json'}"/>
+						</page>
+					</notebook>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+	<record id="weighbridge_sync_log_search" model="ir.ui.view">
+		<field name="name">weighbridge.sync.log.search</field>
+		<field name="model">weighbridge.sync.log</field>
+		<field name="arch" type="xml">
+			<search string="Weighbridge Sync Logs">
+				<field name="res_name"/>
+				<field name="res_id"/>
+				<field name="endpoint"/>
+				<field name="payload"/>
+				<field name="weighbridge_account_id"/>
+				<field name="user_id"/>
+				<filter name="filter_error" string="Errors" domain="[('state', '=', 'error')]"/>
+				<separator/>
+				<filter name="filter_pickings" string="Deliveries/Receipts" domain="[('res_model', '=', 'stock.picking')]"/>
+				<filter name="filter_partners" string="Contacts" domain="[('res_model', '=', 'res.partner')]"/>
+				<filter name="filter_products" string="Products" domain="[('res_model', '=', 'product.product')]"/>
+				<separator/>
+				<filter name="filter_create_date" string="Date" date="create_date"/>
+				<group>
+					<filter name="group_endpoint" string="Endpoint" context="{'group_by': 'endpoint'}"/>
+					<filter name="group_state" string="Result" context="{'group_by': 'state'}"/>
+					<filter name="group_account" string="Weighbridge Account" context="{'group_by': 'weighbridge_account_id'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+
+	<record id="weighbridge_sync_log_action" model="ir.actions.act_window">
+		<field name="name">Weighbridge Sync Logs</field>
+		<field name="res_model">weighbridge.sync.log</field>
+		<field name="view_mode">list,form</field>
+		<field name="search_view_id" ref="weighbridge_sync_log_search"/>
+		<field name="help" type="html">
+			<p class="o_view_nocontent_empty_folder">No requests sent to the weighbridge yet</p>
+			<p>Every request sent from Odoo to the weighbridge is logged here, with the payload sent and the response received.</p>
+		</field>
+	</record>
+
+</odoo>

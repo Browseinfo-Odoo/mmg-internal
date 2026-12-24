@@ -1,0 +1,8 @@
+.force_create_false .o_field_x2many_list_row_add {
+	display: none !important;
+}
+
+.force_delete_false .o_list_record_remove {
+	display: none !important;
+	width: 0 !important;
+}

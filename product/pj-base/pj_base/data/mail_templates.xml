@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+	<record id="service_check_inactive_mail_template" model="mail.template">
+		<field name="name">Service Check Inactive</field>
+		<field name="model_id" ref="model_service_check"/>
+		<field name="subject">Service {{ object.display_name }} Currently Down</field>
+		<field name="partner_to">{{ ','.join([str(ptn.id) for ptn in object.partner_ids]) }}</field>
+		<field name="description">Email sent when a service to be checked is inactive</field>
+		<field name="auto_delete" eval="True"/>
+		<field name="lang">{{ object.partner_ids and object.partner_ids[0].lang or False }}</field>
+		<field name="body_html" type="html">
+			<div style="margin: 0px; padding: 0px;">
+				<p>Dear <t t-out="', '.join([ptn.name for ptn in object.partner_ids])"/>.</p>
+				<br/>
+				<p>This is a warning that the service <span t-out="object.name"/> is currently <b>down</b>!</p>
+				<p>The service was recorded offline at <span t-field="object.last_log_id.start_datetime"/>.</p>
+				<br/>
+				<p>Please reach out to Advance Insight for support team in case of need.</p>
+			</div>
+		</field>
+	</record>
+	
+	<record id="service_check_active_mail_template" model="mail.template">
+		<field name="name">Service Check Active</field>
+		<field name="model_id" ref="model_service_check"/>
+		<field name="subject">Service {{ object.display_name }} Is Back Online</field>
+		<field name="partner_to">{{ ','.join([str(ptn.id) for ptn in object.partner_ids]) }}</field>
+		<field name="description">Email sent when a service to be checked is active after it was deemed inactive</field>
+		<field name="auto_delete" eval="True"/>
+		<field name="lang">{{ object.partner_ids and object.partner_ids[0].lang or False }}</field>
+		<field name="body_html" type="html">
+			<div style="margin: 0px; padding: 0px;">
+				<p>Dear <t t-out="', '.join([ptn.name for ptn in object.partner_ids])"/>.</p>
+				<br/>
+				<p>Please note that the service <span t-out="object.name"/> is back online.</p>
+				<br/>
+				<p>The service was initially reported down at <span t-field="object.last_log_id.start_datetime"/> and back online at <span t-field="object.last_log_id.end_datetime"/> (duration of <span t-field="object.last_log_id.duration"/>).</p>
+			</div>
+		</field>
+	</record>
+	
+</odoo>

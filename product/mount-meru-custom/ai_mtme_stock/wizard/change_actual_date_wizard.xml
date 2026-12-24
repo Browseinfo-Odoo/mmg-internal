@@ -1,0 +1,26 @@
+<odoo>
+	
+	<record id="change_actual_date_wizard_view" model="ir.ui.view">
+		<field name="name">change.actual.date.wizard.form</field>
+		<field name="model">change.actual.date.wizard</field>
+		<field name="arch" type="xml">
+			<form string="Change Actual Date">
+				<group>
+					<field name="actual_date"/>
+				</group>
+				<footer>
+					<button string="Change Date" type="object" name="btn_change_date" class="btn btn-primary"/>
+					<button string="Cancel" special="cancel" class="btn btn-secondary"/>
+				</footer>
+			 </form>
+		 </field>
+	</record>
+	
+	<record id="change_actual_date_wizard_action" model="ir.actions.act_window">
+		<field name="name">Change Actual Date</field>
+		<field name="res_model">change.actual.date.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+	
+</odoo>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_company_form" model="ir.ui.view">
+		<field name="name">cis.res.company.form</field>
+		<field name="model">res.company</field>
+		<field name="inherit_id" ref="base.view_company_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="1"/>
+			</xpath>
+			<xpath expr="/form/sheet" position="before">
+				<header>
+					<button name="btn_check_zm_ebm_status" string="Check Smart Invoice Status" type="object" invisible="not zm_effective_cis_branch_id" groups="base.group_no_one"/>
+					<button name="%(zm_cis.register_new_branch_wizard_action)s" string="Connect To ZRA/Smart Invoice" type="action" class="btn btn-primary" invisible="zm_cis_branch_id or not zm_company or parent_id" context="{'default_tin': vat, 'default_company_id': id}"/>
+					<button name="%(zm_cis.register_new_branch_wizard_action)s" string="Connect New Smart Invoice Branch" type="action" class="btn btn-primary" invisible="not parent_id or not zm_effective_cis_branch_id or zm_cis_branch_id" context="{'default_tin': vat, 'default_company_id': id}"/>
+				</header>
+			</xpath>
+			<xpath expr="/form/sheet/notebook" position="before">
+				<field name="zm_company" invisible="1"/>
+			</xpath>
+			<xpath expr="/form/sheet/notebook" position="before">
+				<div invisible="not id or not zm_company">
+					<div style="text-align: center; margin: 20px 0;" class="alert alert-warning" role="alert" invisible="zm_cis_active">
+	                    This entity <b>is not connected</b> to ZRA Smart Invoice. Please contact <b><field name="odoo_supplier"/></b> to configure and allow sales, purchases and inventory to be automatically communicated to Smart Invoice.
+	                </div>
+	                <div style="text-align: center; margin: 20px 0;" class="alert alert-success" role="alert" invisible="not zm_cis_active">
+	                    Entity connected to ZRA Smart Invoice [Activated]
+	                </div>
+	            </div>
+			</xpath>
+			<xpath expr="//field[@name='vat']/.." position="inside">
+				<separator colspan="2" string="Zambia Smart Invoice" invisible="not zm_effective_cis_branch_id"/>
+				<field name="zm_effective_cis_branch_id" invisible="zm_cis_branch_id or not zm_effective_cis_branch_id"/>
+				<field name="zm_cis_branch_id" invisible="not zm_cis_branch_id"/>
+				<field name="zm_cis_mrc" invisible="not zm_cis_branch_id"/>
+			</xpath>
+			<xpath expr="//field[@name='country_id']" position="attributes">
+				<attribute name="readonly">zm_effective_cis_branch_id</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			<xpath expr="//field[@name='currency_id']" position="attributes">
+				<attribute name="readonly">zm_effective_cis_branch_id</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			<xpath expr="//field[@name='vat']" position="attributes">
+				<attribute name="readonly">zm_effective_cis_branch_id</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			<xpath expr="//field[@name='child_ids']" position="attributes">
+				<attribute name="context">{'default_parent_id': id, 'default_vat': vat, 'default_country_id': country_id, 'default_currency_id': currency_id}</attribute>
+			</xpath>
+			<xpath expr="//field[@name='parent_id']" position="attributes">
+				<attribute name="readonly">zm_effective_cis_branch_id</attribute>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="view_company_tree" model="ir.ui.view">
+	    <field name="name">res.company.tree</field>
+	    <field name="model">res.company</field>
+	    <field name="inherit_id" ref="base.view_company_tree"/>
+	    <field name="arch" type="xml">
+	        <xpath expr="/list" position="inside">
+				<field name="zm_cis_branch_id"/>
+			</xpath>
+	    </field>
+	</record>
+	
+</odoo>

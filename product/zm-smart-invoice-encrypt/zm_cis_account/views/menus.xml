@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem id="zm_cis_account_parent_menu" name="ZRA / Smart Invoice" parent="account.menu_finance_configuration" sequence="100"/>
+	  <menuitem id="zm_cis_item_classification_account_menu" action="zm_cis.zm_cis_item_classification_action" name="Item Classifications" parent="zm_cis_account_parent_menu" sequence="10"/>
+    
+	<menuitem id="zm_cis_sale_menu" action="zm_cis_account.zm_cis_sale_action" name="Sales Reported" parent="zm_cis.zm_cis_parent_menu" sequence="50"/>
+    <menuitem id="zm_cis_purchase_menu" action="zm_cis_account.zm_cis_purchase_action" name="Purchases Reported" parent="zm_cis.zm_cis_parent_menu" sequence="55"/>
+	
+</odoo>

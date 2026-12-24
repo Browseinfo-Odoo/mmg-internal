@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="update_product_valuation_wizard_form" model="ir.ui.view">
+		<field name="name">update.product.valuation.wizard.form</field>
+		<field name="model">update.product.valuation.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<group>
+					<group colspan="2" groups="base.group_multi_company">
+						<field name="company_id"/>
+					</group>
+					<group>
+						<field name="last_prd_val_date"/>
+					</group>
+					<group>
+						<field name="valuation_date_to"/>
+					</group>
+				</group>
+				<footer>
+					<button string="Update Products Valuation" name="btn_update_product_valuation" type="object" class="oe_highlight" data-hotkey="x"/>
+					<button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="update_product_valuation_wizard_action" model="ir.actions.act_window">
+		<field name="name">Update Products Valuation</field>
+		<field name="res_model">update.product.valuation.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+	
+</odoo>

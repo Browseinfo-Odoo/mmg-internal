@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+manager_access_account_move_export_value_declaration_nature,manager account.move.export.value.declaration.nature,model_account_move_export_value_declaration_nature,ai_mtme_account.export_value_declaration_management_group,1,1,1,1
+internal_access_account_move_export_value_declaration_nature,internal account.move.export.value.declaration.nature,model_account_move_export_value_declaration_nature,base.group_user,1,0,0,0
+
+access_account_move_package_detail,account.move.package.detail,model_account_move_package_detail,account.group_account_invoice,1,1,1,1
+access_account_move_package_detail_line,account.move.package.detail.line,model_account_move_package_detail_line,account.group_account_invoice,1,1,1,1
+
+manager_access_l10n_in_port_code,manager l10n_in_port_code,model_l10n_in_port_code,ai_mtme_account.shipping_details_management_group,1,1,1,1
+internal_access_l10n_in_port_code,internal l10n_in_port_code,model_l10n_in_port_code,base.group_user,1,0,0,0
+
+access_inv_freight_insurance_cost_wizard,acc_user inv.freight.insurance.cost.wizard,model_inv_freight_insurance_cost_wizard,account.group_account_invoice,1,1,1,1
+
+access_inv_import_package_details_wizard,acc_user inv.import.package.details.wizard,model_inv_import_package_details_wizard,account.group_account_invoice,1,1,1,1

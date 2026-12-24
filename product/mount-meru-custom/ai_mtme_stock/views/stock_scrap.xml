@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="stock_scrap_form_view" model="ir.ui.view">
+		<field name="name">stock.scrap.form</field>
+		<field name="model">stock.scrap</field>
+		<field name="inherit_id" ref="stock_move_actual_date.stock_scrap_form_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='actual_date']" position="attributes">
+				<attribute name="required">is_editable_actual_date</attribute>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

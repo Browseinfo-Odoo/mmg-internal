@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+int_access_res_partner_email,int_access res.partner.email,model_res_partner_email,base.group_user,1,1,1,1
+
+int_access_product_group,int_access product.group,model_product_group,base.group_user,1,0,0,0
+admin_access_product_group,admin_access product.group,model_product_group,base.group_system,1,1,1,1

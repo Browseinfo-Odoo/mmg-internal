@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="weighbridge_account_tree" model="ir.ui.view">
+        <field name="name">weighbridge.account.tree</field>
+        <field name="model">weighbridge.account</field>
+        <field name="arch" type="xml">
+            <list string="Weighbridge Account" decoration-muted="state == 'inactive'">
+                <field name="name"/>
+                <field name="url" optional="show"/>
+                <field name="username" optional="hide"/>
+                <field name="company_id" optional="show" groups="base.group_multi_company"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+	
+	<record id="weighbridge_account_form" model="ir.ui.view">
+	    <field name="name">weighbridge.account.form</field>
+	    <field name="model">weighbridge.account</field>
+	    <field name="arch" type="xml">
+	        <form string="Weighbridge Account">
+	        	<header>
+	        		<button name="btn_activate" string="Activate" type="object" class="btn btn-primary" invisible="state == 'active'"/>
+	        		<button name="btn_deactivate" string="Deactivate" type="object" class="btn btn-secondary" invisible="state == 'inactive'"/>
+	        		<field name="state" widget="statusbar" statusbar_visible="inactive,active"/>
+	        	</header>
+	            <sheet>
+	                <group>
+						<group>
+							<field name="name"/>
+							<field name="username" readonly="state == 'active'"/>
+							<field name="company_id" options="{'no_open': True, 'no_create': True}" readonly="state == 'active'" groups="base.group_multi_company"/>
+			            </group>
+			            <group>
+							<field name="url" readonly="state == 'active'"/>
+							<field name="password" readonly="state == 'active'" password="True"/>
+			            </group>
+               		</group>
+	            </sheet>
+	            <chatter/>
+	        </form>
+	    </field>
+	</record>
+	
+	<record id="weighbridge_account_action" model="ir.actions.act_window">
+	    <field name="name">Weighbridge Accounts</field>
+	    <field name="res_model">weighbridge.account</field>
+	    <field name="view_mode">list,form</field>
+	</record>
+    
+</odoo>

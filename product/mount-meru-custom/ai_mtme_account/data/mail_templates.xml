@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+	<record id="contact_interest_chargers_mail_template" model="mail.template">
+		<field name="name">Payment Reminder (With Interest Charges)</field>
+		<field name="model_id" ref="base.model_res_partner"/>
+		<field name="email_from">{{ object._get_followup_responsible().email_formatted }}</field>
+		<field name="subject">{{ (object.company_id or object._get_followup_responsible().company_id).name }} Payment Reminder - {{ object.commercial_company_name }}</field>
+		<field name="body_html" type="html">
+			<field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px;">
+                        <t t-if="object.id != object.commercial_partner_id.id">Dear <t t-out="object.name or ''"/> (<t t-out="object.commercial_partner_id.name or ''"/>),</t>
+                        <t t-else="">Dear <t t-out="object.name or ''"/>,</t>
+                        <br/><br/>
+                        It has come to our attention that you have an outstanding balance of <t t-out="format_amount(object.total_overdue + object.interest_overdue_amount, object.currency_id) or ''"/>
+                        <br/><br/>
+                        <t t-if="object.open_interest_invoice_ids">
+							Interest charges have been applied to the following invoices, please ensure to add these charges to your payment:
+							<br/><br/>
+							<t t-out="object._get_interest_charges_html_table()"/>
+							<br/>
+						</t>
+                        We kindly request that you take necessary action to settle this amount within the next 8 days.
+                        <br/><br/>
+                        <div t-if="object._show_pay_now_button()" class="d-flex">
+                            <a t-att-href="'/my/invoices/overdue'" class="btn btn-primary">Pay now</a>
+                        </div>
+                        If you have already made the payment after receiving this message, please disregard it.
+                        Our accounting department is available if you require any assistance or have any questions.
+                        <br/><br/>
+                        Thank you for your cooperation.
+                        <br/><br/>
+                        Sincerely,
+                        <t t-if="not is_html_empty(object._get_followup_responsible().signature)">
+                            <br/><br/>
+                            <t t-out="object._get_followup_responsible().signature"/>
+                        </t>
+                        <t t-else="">
+                            <br/><br/>
+                            --
+                            <br/><br/>
+                            <t t-out="object._get_followup_responsible().name"/>
+                        </t>
+                    </p>
+                </div>
+            </field>
+		</field>
+		<field name="lang">{{ object.lang }}</field>
+		<field name="auto_delete" eval="False"/>
+	</record>
+	
+	<record id="payment_post_notification_check_mail_template" model="mail.template">
+		<field name="name">Post Dated Check Notification</field>
+		<field name="model_id" ref="account.model_account_payment"/>
+		<field name="partner_to">{{ object.partner_id.id }}</field>
+		<field name="subject">Post Dated Check Notification</field>
+		<field name="body_html" type="html">
+			<field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px;">
+                        Dear <t t-out="object.partner_id.name or ''"/>,
+                        <br/><br/>
+                        bla bla bla... Check amount: <t t-out="format_amount(object.amount, object.currency_id) or ''"/>
+                        <br/><br/>
+                        If you have already made the check deposit after receiving this message, please disregard it.
+                        Our accounting department is available if you require any assistance or have any questions.
+                        <br/><br/>
+                        Thank you for your cooperation.
+                        <br/><br/>
+                        Sincerely,
+                        <t t-if="not is_html_empty(user.signature)">
+				            <br/><br/>
+				            <t t-out="user.signature or ''">--<br/>Mitchell Admin</t>
+				        </t>
+				        <t t-else="">
+				            <br/><br/>
+				            The Mount Meru Team
+				        </t>
+                    </p>
+                </div>
+            </field>
+		</field>
+		<field name="lang">{{ object.partner_id.lang }}</field>
+		<field name="auto_delete" eval="False"/>
+	</record>
+	
+</odoo>

@@ -1,0 +1,153 @@
+<odoo>
+	
+	<record id="view_inventory_valuation_report_form" model="ir.ui.view">
+		<field name="name">inventory.valuation.report.form</field>
+		<field name="model">inventory.valuation.report</field>
+		<field name="arch" type="xml">
+			<form string="Inventory Valuation Report">
+				<sheet>
+					<group>
+						<group>
+							<field name="start_date"/>
+						</group>
+						<group>
+							<field name="end_date"/>
+						</group>
+						<group>
+							<field name="product_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+							<field name="warehouse_ids" widget='many2many_tags' options="{'no_create': True, 'no_create_edit': True}"/>
+						</group>
+						<group>
+						</group>
+					</group>
+				</sheet>
+				<footer>
+					<button name="action_xlsx_report" string="Export XLS" type="object" class="btn-primary"/>
+					<button name="action_cancel" string="Cancel" class="btn-secondary" special="cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+	<record id="view_inventory_quantity_report_form" model="ir.ui.view">
+		<field name="name">inventory.quantity.report.form</field>
+		<field name="model">inventory.quantity.report</field>
+		<field name="arch" type="xml">
+			<form string="Inventory Quantity Report">
+				<sheet>
+					<group>
+						<group>
+							<field name="start_date"/>
+						</group>
+						<group>
+							<field name="end_date"/>
+						</group>
+						<group colspan="2">
+							<field name="date_type"/>
+						</group>
+						<group colspan="2">
+							<field name="product_id" options="{'no_create': True, 'no_create_edit': True}"/>
+						</group>
+						<group colspan="2">
+							<field name="warehouse_id" options="{'no_create': True, 'no_create_edit': True}"/>
+						</group>
+					</group>
+				</sheet>
+				<footer>
+					<button name="action_xlsx_report" string="Export XLS" type="object" class="btn-primary"/>
+					<button name="action_cancel" string="Cancel" class="btn-secondary" special="cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="view_inventory_warehouse_report_form" model="ir.ui.view">
+		<field name="name">inventory.warehouse.report.form</field>
+		<field name="model">inventory.warehouse.report</field>
+		<field name="arch" type="xml">
+			<form string="Warehouse Report">
+				<sheet>
+					<group>
+						<group>
+							<field name="date_type"/>
+							<field name="date"/>
+						</group>
+						<group></group>
+						<group colspan="2">
+							<field name="warehouse_ids" options="{'no_create': True, 'no_create_edit': True}">
+								<list>
+									<field name="name" string="Name"/>
+								</list>
+							</field>
+						</group>
+					</group>
+				</sheet>
+				<footer>
+					<button name="action_xlsx_report" string="Export XLS" type="object" class="btn-primary"/>
+					<button name="action_cancel" string="Cancel" class="btn-secondary" special="cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="view_receipt_landed_cost_form" model="ir.ui.view">
+		<field name="name">inventory.landed.report.form</field>
+		<field name="model">inventory.landed.report</field>
+		<field name="arch" type="xml">
+			<form string="Inventory Landed Cost Report">
+				<sheet>
+					<group>
+						<group>
+							<field name="start_date"/>
+						</group>
+						<group>
+							<field name="end_date"/>
+						</group>
+						<group>
+							<field name="product_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+							<field name="warehouse_ids" widget='many2many_tags' options="{'no_create': True, 'no_create_edit': True}"/>
+						</group>
+					</group>
+				</sheet>
+				<footer>
+					<button name="action_xlsx_report" string="Export XLS" type="object" class="btn-primary"/>
+					<button name="action_cancel" string="Cancel" class="btn-secondary" special="cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="action_inventory_valuation_report" model="ir.actions.act_window">
+		<field name="res_model">inventory.valuation.report</field>
+		<field name="view_mode">form</field>
+		<field name="view_id" ref="view_inventory_valuation_report_form"/>
+		<field name="target">new</field>
+	</record>
+
+	<record id="action_inventory_quantity_report" model="ir.actions.act_window">
+		<field name="res_model">inventory.quantity.report</field>
+		<field name="view_mode">form</field>
+		<field name="view_id" ref="view_inventory_quantity_report_form"/>
+		<field name="target">new</field>
+	</record>
+
+	<record id="action_inventory_warehouse_report" model="ir.actions.act_window">
+		<field name="res_model">inventory.warehouse.report</field>
+		<field name="view_mode">form</field>
+		<field name="view_id" ref="view_inventory_warehouse_report_form"/>
+		<field name="target">new</field>
+	</record>
+	
+	<record id="action_receipt_landed_cost_report" model="ir.actions.act_window">
+		<field name="res_model">inventory.landed.report</field>
+		<field name="view_mode">form</field>
+		<field name="view_id" ref="view_receipt_landed_cost_form"/>
+		<field name="target">new</field>
+	</record>
+	
+	<menuitem name="Valuation Reports" id="mmg_inventory_valuation_reports" parent="stock.menu_warehouse_report" sequence="900"/>
+	<menuitem name="Product Report" id="import_inventory_quantity_report_wizard" action="action_inventory_quantity_report" parent="mmg_inventory_valuation_reports" sequence="11"/>
+	<menuitem name="Warehouse Report" id="import_inventory_warehouse_report_wizard" action="action_inventory_warehouse_report" parent="mmg_inventory_valuation_reports" sequence="12"/>
+	<menuitem name="Landed Cost Report" id="import_receipt_landed_cost_wizard" action="action_receipt_landed_cost_report" parent="mmg_inventory_valuation_reports" sequence="902"/>
+	
+</odoo>

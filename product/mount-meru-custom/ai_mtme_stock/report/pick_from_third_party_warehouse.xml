@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<template id="int_pick_from_third_party_warehouse_document">
+		<t t-call="web.basic_layout">
+			<t t-set="o" t-value="o.with_context(lang=lang)"/>
+			
+			<div t-if="o.picking_type_id.warehouse_id.third_party_management" style="font-family: Arial, sans-serif;">
+				<div style="font-size: 20px;">
+					<div class="row">
+						<div class="col-6">
+							<div>
+								<span>Serial No : </span><b><span t-field="o.name"/></b>
+							</div>
+							<div style="margin-top: 8px;">
+								<address t-field="o.picking_type_id.warehouse_id.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="row">
+								<div class="col-2"/>
+								<div class="col-4">Date</div>
+								<div class="col-6">
+								:   <span t-out="o.scheduled_date.strftime('%d.%m.%Y')"/>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-2"/>
+								<div class="col-4">Loading Point</div>
+								<div class="col-6">
+								:   <span t-field="o.picking_type_id.warehouse_id.name"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div style="margin-top: 40px;">
+					<div style="font-size: 20px;">
+						Please supply the following item(s),
+					</div>
+					
+					<table style="width: 100%; margin-top: 10px; vertical-align: middle; font-size: 18px;">
+						<thead>
+							<tr style="height: 40px;">
+								<th style="font-weight: bold;">Product</th>
+								<th style="font-weight: bold;">Unit of Measure</th>
+								<th style="font-weight: bold;">Quantity</th>
+								<th style="font-weight: bold;">Truck/Trailer No.</th>
+								<th style="font-weight: bold;">Driver Name</th>
+								<th style="font-weight: bold;">Destination</th>
+							</tr>
+						</thead>
+						<tbody style="text-align: center;">
+							<t t-foreach="o.move_ids_without_package" t-as="line">
+								<tr style="height: 40px;">
+									<td><span t-field="line.product_id.name"/></td>
+									<td><span t-field="line.product_uom.name"/></td>
+									<td><span t-out="'%g' % line.product_uom_qty"/></td>
+									<td><span t-field="o.x_studio_vehicle_no"/></td>
+									<td><span t-field="o.driver_name"/></td>
+									<td style="min-width: 130px;"></td>
+								</tr>
+							</t>
+						</tbody>
+					</table>
+					
+					<div style="margin-top: 30px; font-size: 15px;">
+						* Please quote Purchase Order Number in invoices, Advices and Correspondence.
+					</div>
+				</div>
+				
+				<div style="margin-top: 80px; font-size: 20px;">
+					<div class="row">
+						<div class="col-3">
+							<div style="font-weight: bold;">Prepared By</div>
+							<div style="margin-top: 20px;" t-field="o.user_id.name"/>
+						</div>
+						<div class="col-3" style="font-weight: bold;">
+							<div>Authorized By</div>
+							<div>Terminal Manager</div>
+							<div style="position: relative;" t-if="o.picking_type_id.warehouse_id.user_id.sign_signature">
+								<img t-att-src="image_data_uri(o.picking_type_id.warehouse_id.user_id.sign_signature)" style="position: absolute; top: 0.3cm; left: -1.9cm; height: 3cm; width: 8.3cm;"/>
+							</div>
+							<div t-if="o.picking_type_id.warehouse_id.user_id" t-field="o.picking_type_id.warehouse_id.user_id.name" style="margin-top: 3.5cm;"/>
+						</div>
+						<div class="col-6"/>
+					</div>
+				</div>
+				
+				<div style="margin-top: 80px; font-size: 20px;">
+					<div class="row">
+						<div class="col-4" style="padding-left: 20px;">
+							<div>Quantity Loaded</div>
+							<div>@ 20°C</div>
+						</div>
+						<div class="col-8">
+							<table style="width: 8cm;">
+								<tr style="height: 2cm;"><td style="width: 100%;"></td></tr>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</t>
+	</template>
+	
+	<template id="int_pick_from_third_party_warehouse_report">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-set="lang" t-value="o._get_report_lang()"/>
+				<t t-call="ai_mtme_stock.int_pick_from_third_party_warehouse_document" t-lang="lang"/>
+			</t>
+		</t>
+	</template>
+	
+	<record id="int_pick_from_third_party_warehouse_paperformat" model="report.paperformat">
+		<field name="name">Third Party Management Picking Paper Format</field>
+		<field name="default" eval="True"/>
+		<field name="format">A4</field>
+		<field name="page_height">0</field>
+		<field name="page_width">0</field>
+		<field name="orientation">Portrait</field>
+		<field name="margin_top">30</field>
+		<field name="margin_bottom">15</field>
+		<field name="margin_left">10</field>
+		<field name="margin_right">10</field>
+		<field name="header_line" eval="False"/>
+		<field name="header_spacing">0</field>
+		<field name="dpi">90</field>
+	</record>
+	
+	<record id="int_pick_from_third_party_warehouse_action" model="ir.actions.report">
+		<field name="name">Delivery Slip From 3P Warehouse</field>
+		<field name="model">stock.picking</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">ai_mtme_stock.int_pick_from_third_party_warehouse_report</field>
+		<field name="report_file">ai_mtme_stock.int_pick_from_third_party_warehouse_report</field>
+		<field name="print_report_name">'%s %s' % (object.picking_type_id.warehouse_id.name, object.name)</field>
+		<field name="binding_model_id" ref="model_stock_picking"/>
+		<field name="binding_type">report</field>
+		<field name="paperformat_id" ref="ai_mtme_stock.int_pick_from_third_party_warehouse_paperformat"/>
+	</record>
+	
+</odoo>

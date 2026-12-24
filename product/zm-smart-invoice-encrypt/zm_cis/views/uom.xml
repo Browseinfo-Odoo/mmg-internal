@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="product_uom_tree_view" model="ir.ui.view">
+        <field name="name">uom.uom.tree</field>
+        <field name="model">uom.uom</field>
+        <field name="inherit_id" ref="uom.product_uom_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="inside">
+				<field name="zm_cis_code_id"/>
+				<field name="active"/>
+			</xpath>
+        </field>
+    </record>
+	
+    <record id="product_uom_form_view" model="ir.ui.view">
+        <field name="name">uom.uom.form</field>
+        <field name="model">uom.uom</field>
+        <field name="inherit_id" ref="uom.product_uom_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='category_id']" position="after">
+				<field name="zm_cis_code_id"/>
+			</xpath>
+        </field>
+    </record>
+    
+    <record id="uom.product_uom_form_action" model="ir.actions.act_window">
+        <field name="domain">['|',('active','=',False),('active','=',True)]</field>
+    </record>
+    
+    <record id="product_uom_categ_form_view" model="ir.ui.view">
+        <field name="name">uom.category.form</field>
+        <field name="model">uom.category</field>
+        <field name="inherit_id" ref="uom.product_uom_categ_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='uom_ids']/list" position="inside">
+				<field name="zm_cis_code_id"/>
+			</xpath>
+        </field>
+    </record>
+    
+</odoo>

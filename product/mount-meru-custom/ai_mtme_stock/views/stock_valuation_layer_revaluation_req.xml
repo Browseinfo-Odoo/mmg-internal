@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="stock_valuation_layer_revaluation_req_list" model="ir.ui.view">
+		<field name="name">stock.valuation.layer.revaluation.req.list</field>
+		<field name="model">stock.valuation.layer.revaluation.req</field>
+		<field name="arch" type="xml">
+			<list create="false">
+				<field name="product_id"/>
+				<field name="lot_id"/>
+				<field name="added_value"/>
+				<field name="reason"/>
+				<field name="date"/>
+				<field name="state"/>
+				<field name="currency_id" column_invisible="True"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="stock_valuation_layer_revaluation_req_form" model="ir.ui.view">
+		<field name="name">stock.valuation.layer.revaluation.req.form</field>
+		<field name="model">stock.valuation.layer.revaluation.req</field>
+		<field name="arch" type="xml">
+			<form string="Product Revaluation" create="false">
+				<header>
+					<button name="action_validate_revaluation" string="Revalue" type="object" class="btn-primary" data-hotkey="q" invisible="state != 'draft'"/>
+					<field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+				</header>
+				<sheet>
+					<group>
+						<field name="product_id" invisible="not product_id" readonly="True" force_save="1"/>
+						<field name="lot_id" invisible="not lot_id" readonly="True" force_save="1"/>
+						
+						<label for="current_value_svl" string="Current Value"/>
+						<div class="o_row">
+							<span>
+							<field name="current_value_svl" class="oe_inline" widget="monetary"/> for <field name="current_quantity_svl" class="oe_inline"/> <field name="product_uom_name" class="oe_inline"/>
+							</span>
+						</div>
+						<label for="added_value" string="Added Value" readonly="state != 'draft'"/>
+						<div class="o_row">
+							<span><field name="added_value" class="oe_inline"/> = <field name="new_value" class="oe_inline"/> (<field name="new_value_by_qty" class="oe_inline ms-1"/> by <field name="product_uom_name" class="oe_inline me-1"/>)
+							<small class="mx-2 fst-italic">Use a negative added value to record a decrease in the product value</small></span>
+						</div>
+						<field name="company_id" invisible="1"/>
+						<field name="currency_id" invisible="1"/>
+					</group>
+					<group>
+						<field name="property_valuation" invisible="1"/>
+						<group>
+							<field name="reason" readonly="state != 'draft'"/>
+							<field name="account_journal_id" readonly="state != 'draft'" invisible="property_valuation != 'real_time'" required="property_valuation == 'real_time'"/>
+						</group>
+						<group>
+							<field name="account_id" readonly="state != 'draft'" invisible="property_valuation != 'real_time'" required="property_valuation == 'real_time'"/>
+							<field name="date" readonly="state != 'draft'" invisible="property_valuation != 'real_time'"/>
+						</group>
+					</group>
+				</sheet>
+				<chatter/>
+			</form>
+		</field>
+	</record>
+	
+    <record id="stock_valuation_layer_revaluation_req_action" model="ir.actions.act_window">
+        <field name="name">Stock Revaluations</field>
+        <field name="res_model">stock.valuation.layer.revaluation.req</field>
+        <field name="view_mode">list,form</field>
+    </record>
+	
+</odoo>

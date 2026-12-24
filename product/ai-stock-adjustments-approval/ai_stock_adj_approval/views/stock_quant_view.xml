@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_stock_quant_tree_inventory_editable" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.list.editable</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//button[@name='action_apply_all']" position="before">
+        		<button name="btn_approve_all" string="Approve All" type="object" class="btn btn-secondary" invisible="not context.get('inventory_mode') or context.get('inventory_report_mode')" display="always" groups="ai_stock_adj_approval.approve_stock_adj"/>
+            </xpath>
+        	<xpath expr="//button[@name='stock.action_stock_inventory_adjustement_name']" position="before">
+                <button name="btn_approve" string="Approve" type="object" class="btn btn-secondary" groups="ai_stock_adj_approval.approve_stock_adj"/>
+            </xpath>
+            <xpath expr="//button[@name='action_apply_all']" position="attributes">
+                <attribute name="groups">ai_stock_adj_approval.approve_stock_adj</attribute>
+            </xpath>
+            <xpath expr="//button[@name='stock.action_stock_inventory_adjustement_name']" position="attributes">
+                <attribute name="groups">ai_stock_adj_approval.approve_stock_adj</attribute>
+            </xpath>
+            <xpath expr="//field[@name='inventory_quantity']" position="attributes">
+                <attribute name="readonly">is_approve_custom</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="approver_user_id" optional="hide" options="{'no_open': True}"/>
+            </xpath>
+            <xpath expr="//button[@name='action_inventory_history']" position="after">
+                <field name="is_approve_custom" column_invisible="True"/>
+                <button name="btn_approve" type="object" class="btn btn-link text-info" groups="ai_stock_adj_approval.approve_stock_adj" string="Approve" icon="fa-check" invisible="not inventory_quantity_set or is_approve_custom"/>
+            </xpath>
+            <xpath expr="//button[@name='action_apply_inventory']" position="attributes">
+                <attribute name="groups">ai_stock_adj_approval.approve_stock_adj</attribute>
+                <attribute name="invisible">not inventory_quantity_set or not is_approve_custom</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_clear_inventory_quantity']" position="attributes">
+                <attribute name="invisible">not inventory_quantity_set or (is_approve_custom and not is_approve_custom)</attribute>
+            </xpath>
+        </field>
+    </record>
+	
+    <record id="quant_to_approve_search_view" model="ir.ui.view">
+        <field name="name">stock.quant.approve.search.custom</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.quant_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='to_apply']" position="after">
+                <filter string="To Approve" name="is_approve_custom" domain="[('inventory_quantity_set', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+	
+    <record model="ir.actions.server" id="action_view_approve_quants_tree_custom">
+        <field name="name">Approve</field>
+        <field name="model_id" ref="model_stock_quant"/>
+        <field name="binding_model_id" ref="stock.model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('ai_stock_adj_approval.approve_stock_adj'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_approve_inventory_quantity_custom()
+        </field>
+    </record>
+	
+</odoo>

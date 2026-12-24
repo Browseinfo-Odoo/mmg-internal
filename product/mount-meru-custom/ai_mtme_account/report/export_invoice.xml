@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<template id="report_export_invoice_document">
+		<t t-set="o" t-value="o.with_context(lang=lang)"/>
+		<t t-set="company" t-value="o.company_id.sudo()"/>
+
+		<div class="header"></div>
+
+		<div class="article" style="font-family: Arial, Helvetica, sans-serif; font-size: 18px;">
+			<!-- Page 1 -->
+
+			<div style="font-family: Arial, Helvetica, sans-serif; font-size: 18px;">
+				<div class="row" style="border-bottom: 1px solid #ebdfe0; padding-bottom: 5px;">
+					<div class="col-8">
+						<div>Mount Meru India Pvt Ltd</div>
+						<div>Times Square Business Park D - Wing 9th Floor Unit 3 &amp; 4</div>
+						<div>Andheri East, Marol</div>
+						<div>Mumbai Maharashtra (IN) 400059</div>
+						<div>CIN NO: U74999MH2012PTC235476</div>
+						<div>GSTIN: 27AAICM1610M1ZF</div>
+						<div>PAN: AAICM1610M</div>
+						<div>Ph: +91 22 4004 3260</div>
+						<div>E-mail: info@mountmerugroup.com</div>
+						<div>Website: https://www.mountmerugroup.com</div>
+					</div>
+					<div class="col-4">
+						<img src="/ai_mtme_base/static/img/mme_logo.jpeg" alt=""
+							 style="width: 6cm; height: 6cm; margin-left: 1cm; margin-top: -1cm;"/>
+					</div>
+				</div>
+			</div>
+
+			<div style="text-align: center; font-weight: bold; margin-top: 0.4cm;">
+				<div>Commercial Invoice</div>
+				<div style="margin-top:5px;">ISSUED UNDER SECTION 31(1) OF THE CGST ACT 2017 R/W RULE 46 OF CGST RULE,
+					2017
+				</div>
+			</div>
+
+			<div class="row" style="margin-top: 0.5cm;">
+
+				<div class="col-6" style="border:0px;">
+					<span style="font-weight: bold;">Invoice No.:</span>
+					<span t-field="o.name"/>
+				</div>
+				<div class="col-6">
+					<span style="font-weight: bold;">Invoice Date:</span>
+					<span t-out="o.invoice_date and o.invoice_date.strftime('%d-%b-%Y') or ''"/>
+				</div>
+
+			</div>
+			  <div class="row" style="margin-top: 0.2cm;">
+					<span style="font-weight: bold;">Sale Order No.:</span>
+					<span t-field="o.sale_order_id.name"/>
+				</div>
+
+			<div class="row" style="margin-top: 0">
+				<div class="col-6" style="padding-right: 1cm;">
+					<div style="font-weight: bold;">Exporter:</div>
+					<t t-if="o.exporter_partner_id">
+						<div style="margin-top: 10px;" t-field="o.exporter_partner_id.partner_details"/>
+					</t>
+				</div>
+				<div class="col-6">
+					<div style="font-weight: bold;">Importer:</div>
+					<t t-if="o.importer_partner_id">
+						<div style="margin-top: 10px;" t-field="o.importer_partner_id.partner_details"/>
+					</t>
+				</div>
+			</div>
+
+			<div class="row" style="margin-top: 0">
+				<div class="col-6" style="padding-right: 1cm;">
+					<div style="font-weight: bold;">Consignee:</div>
+					<div style="margin-top: 10px;" t-field="o.partner_shipping_id.partner_details"/>
+				</div>
+				<div class="col-6" style="padding-right: 1cm;">
+					<div style="font-weight: bold;">Bank Details:</div>
+					<t t-if="o.partner_bank_id">
+						<div style="margin-top: 10px;">
+							<span style="font-weight: bold;">Bank Name:</span>
+							<span t-field="o.partner_bank_id.bank_id.name"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">A/c No.:</span>
+							<span t-field="o.partner_bank_id.acc_number"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">IFSC Code:</span>
+							<span t-field="o.partner_bank_id.ifsc_code"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Authorised Dealer Code:</span>
+							<span t-field="o.partner_bank_id.auth_dealer_code"/>
+						</div>
+					</t>
+				</div>
+			</div>
+
+			<div class="row" style="margin-top: 0.5cm">
+				<div class="col-6" style="padding-right: 1cm;">
+					<div>
+						<span style="font-weight: bold;">Mode Of Transport:</span>
+						<span t-field="o.l10n_in_shipping_port_code_id.type"/>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Vessel/Flight No:</span>
+						<span t-field="o.vessel_flight_code"/>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Port Of Loading:</span>
+						<span t-field="o.port_loading_id.name"/>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Final Destination:</span>
+						<span t-field="o.partner_shipping_id.country_id.name"/>
+					</div>
+				</div>
+				<div class="col-6" style="padding-right: 1cm;">
+					<div>
+						<span style="font-weight: bold;">Pre-Carriage By:</span>
+						<span t-field="o.pre_carriage_by"/>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Place Of Receipt By Pre-Carrier:</span>
+						<span t-field="o.pre_carrier_receipt_place"/>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Port Of Discharge:</span>
+						<span t-field="o.port_discharge_id.name"/>
+					</div>
+				</div>
+			</div>
+
+			<div style="margin-top:0;">
+				<div>
+					<span style="font-weight: bold;">Country Of Origin:</span>
+					<span t-field="company.country_id.name"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">Country Of Final Destination:</span>
+					<span t-field="o.partner_shipping_id.country_id.name"/>
+				</div>
+			</div>
+
+			<div style="page-break-before: always;"/>
+	
+			<!-- Page 2 -->
+			<div style="font-family: Arial, Helvetica, sans-serif; font-size: 18px;">
+				<div class="row" style="border-bottom: 1px solid #ebdfe0; padding-bottom: 5px;">
+					<div class="col-8">
+					</div>
+					<div class="col-4">
+						<img src="/ai_mtme_base/static/img/mme_logo.jpeg" alt="" style="width: 6cm; height: 6cm; margin-left: 1cm; margin-top: -1cm;"/>
+					</div>
+				</div>
+			</div>
+			<t t-set="sr_no" t-value="1"/>
+			<t t-set="invoice_lines" t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)"/>
+			
+			<table style="width: 100%; font-size: 16px;">
+				<tr style="font-weight: bold; color: red;">
+					<td style="padding: 3px; text-align: center;">Sr No</td>
+					<td style="padding: 3px;">Description</td>
+					<td style="padding: 3px;">HSN</td>
+					<td style="padding: 3px;">Quantity</td>
+					<td style="padding: 3px;">UOM</td>
+					<td style="padding: 3px;">Unit Price</td>
+					<td style="padding: 3px;">GST</td>
+					<td style="padding: 3px;" t-if="o.insurance_cost">Insurance</td>
+					<td style="padding: 3px;" t-if="o.freight_cost">Freight</td>
+					<td style="padding: 3px; text-align: center;">Total Amount</td>
+				</tr>
+				<t t-foreach="invoice_lines" t-as="line">
+					<tr>
+						<t t-if="line.display_type == 'product'">
+							<td style="text-align: right;">
+								<span style="padding: 3px;" t-out="sr_no"/>
+							</td>
+							<td>
+								<span style="padding: 3px;" t-field="line.name"/>
+							</td>
+							<td style="text-align: center;">
+								<span style="padding: 3px;" t-field="line.product_id.l10n_in_hsn_code"/>
+							</td>
+							<td style="text-align: right;">
+								<span style="padding: 3px;" t-field="line.quantity"/>
+							</td>
+							<td>
+								<span style="padding: 3px;" t-field="line.product_uom_id.name"/>
+							</td>
+							<td style="text-align: right;">
+								<span style="padding: 3px; text-align: right;" t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+							</td>
+							<td style="text-align: center;">
+								<span style="padding: 3px; text-align: right;" t-out="', '.join(tax.invoice_label for tax in line.tax_ids if tax.invoice_label)"/>
+							</td>
+							<td style="text-align: right;" t-if="o.insurance_cost">
+								<span style="padding: 3px; text-align: right;" t-field="line.insurance_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+							</td>
+							<td style="text-align: right;" t-if="o.freight_cost">
+								<span style="padding: 3px; text-align: right;" t-field="line.freight_cost" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+							</td>
+							<td style="text-align: right;">
+								<span style="padding: 3px; text-align: right;" t-field="line.price_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id, 'precision': 2}"/>
+							</td>
+							
+							<t t-set="sr_no" t-value="sr_no + 1"/>
+						</t>
+						<t t-elif="line.display_type == 'line_section'">
+							<td colspan="99">
+								<span style="padding: 40px; font-weight: bold;" t-field="line.name"/>
+							</td>
+						</t>
+						<t t-elif="line.display_type == 'line_note'">
+							<td colspan="99">
+								<span style="padding: 15px;" t-field="line.name"/>
+							</td>
+						</t>
+					</tr>
+					<!-- <tr style="height: 1.5cm;">
+						<td colspan="99" style="vertical-align: bottom; padding: 5px;">
+							Item Additional Specification: <span style="width: 200px; display: inline-block; border-bottom: 1px solid black;"/>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2" style="font-weight: bold; text-align: center; padding: 3px;">Vendor Name</td>
+						<td style="font-weight: bold; padding: 3px;">HSN</td>
+						<td colspan="2" style="font-weight: bold; text-align: center; padding: 3px;">GSTIN</td>
+						<td colspan="2" style="font-weight: bold; text-align: center; padding: 3px;">Tax Invoice No</td>
+						<td colspan="2" style="font-weight: bold; text-align: center; padding: 3px;">Tax Invoice Date</td>
+					</tr>
+					<tr>
+						<td colspan="2" style="text-align: center;"><span style="padding: 3px;" t-field="line.vendor_bill_id.partner_id.name"/></td>
+						<td style="text-align: center;"><span style="padding: 3px;" t-field="line.product_id.l10n_in_hsn_code"/></td>
+						<td colspan="2" style="text-align: center;"><span style="padding: 3px;" t-field="line.vendor_bill_id.partner_id.vat"/></td>
+						<td colspan="2" style="text-align: center;"><span style="padding: 3px;" t-field="line.vendor_bill_id.ref"/></td>
+						<td colspan="2" style="text-align: center;"><span style="padding: 3px;" t-out="line.vendor_bill_id.invoice_date and line.vendor_bill_id.invoice_date.strftime('%d-%m-%Y') or ''"/></td>
+					</tr>
+					<tr style="height: 0.3cm;"><td colspan="8"/></tr>
+					-->
+				</t>
+				
+				<t t-set="tax_totals" t-value="o.tax_totals"/>
+				
+				<t t-set="colspan_total" t-value="7"/>
+				<t t-if="o.insurance_cost">
+					<t t-set="colspan_total" t-value="colspan_total + 1"/>
+				</t>
+				<t t-if="o.freight_cost">
+					<t t-set="colspan_total" t-value="colspan_total + 1"/>
+				</t>
+				
+				<t t-foreach="tax_totals['subtotals']" t-as="subtotals">
+					<tr style="font-weight: bold;">
+						<td t-att-colspan="colspan_total">
+							<span style="padding: 3px;" t-out="subtotals['name']"/>
+						</td>
+						<td style="text-align: right;">
+							<span style="padding: 3px;" t-out="subtotals['base_amount_currency']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id, 'precision': 2}"/>
+						</td>
+					</tr>
+					<t t-foreach="subtotals['tax_groups']" t-as="tax_vals">
+						<tr style="font-weight: bold;">
+							<td t-att-colspan="colspan_total">
+								<span style="padding: 3px;" t-out="tax_vals['group_name']"/>
+							</td>
+							<td style="text-align: right;">
+								<span style="padding: 3px;" t-out="tax_vals['tax_amount_currency']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id, 'precision': 2}"/>
+							</td>
+						</tr>
+					</t>
+				</t>
+				<tr style="font-weight: bold;">
+					<td t-att-colspan="colspan_total" style="padding: 3px;">Total</td>
+					<td style="text-align: right;">
+						<span style="padding: 3px;" t-out="tax_totals['total_amount_currency']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id, 'precision': 2}"/>
+					</td>
+				</tr>
+				<tr style="font-weight: bold;">
+					<td colspan="99" style="padding: 3px;">
+						Total Invoice Amount (in words):
+						<span t-out="o.currency_id.amount_to_text(tax_totals['total_amount_currency'])"/>
+					</td>
+				</tr>
+			</table>
+
+			<div style="margin-top: 0.5cm;">
+				<t t-set="supplier_details" t-value="o._get_l10n_in_supplier_details(invoice_lines)"/>
+
+				<div>
+					<b>Material in this invoice is supplied by:</b>
+				</div>
+
+				<table style="width: 100%;">
+					<tr style="background-color: #d9e1f2;">
+						<td>Vendor</td>
+						<td>GSTIN</td>
+						<td style="text-align: center;">Invoice No</td>
+						<td style="text-align: center;">Invoice Date</td>
+					</tr>
+					<t t-foreach="supplier_details" t-as="supplier_detail">
+						<tr>
+							<td t-att-rowspan="len(supplier_detail['bills'])" style="vertical-align: middle;">
+								<span style="padding: 3px;" t-field="supplier_detail['supplier'].name"/>
+							</td>
+							<td t-att-rowspan="len(supplier_detail['bills'])" style="vertical-align: middle;">
+								<span style="padding: 3px;" t-field="supplier_detail['supplier'].vat"/>
+							</td>
+							<td style="text-align: center;">
+								<span style="padding: 3px;" t-field="supplier_detail['bills'][0].ref"/>
+							</td>
+							<td style="text-align: center;">
+								<span style="padding: 3px;" t-out="supplier_detail['bills'][0].invoice_date and supplier_detail['bills'][0].invoice_date.strftime('%d-%b-%Y') or ''"/>
+							</td>
+						</tr>
+						<t t-foreach="supplier_detail['bills'][1:]" t-as="extra_bill">
+							<tr>
+								<td style="text-align: center;">
+									<span style="padding: 3px;" t-field="extra_bill.ref"/>
+								</td>
+								<td style="text-align: center;">
+									<span style="padding: 3px;" t-out="extra_bill.invoice_date and extra_bill.invoice_date.strftime('%d-%m-%Y') or ''"/>
+								</td>
+							</tr>
+						</t>
+					</t>
+				</table>
+			</div>
+
+			<div style="margin-top: 0.5cm;">
+				<div>
+					<span style="font-weight: bold;">Incoterm:</span>
+					<span t-field="o.invoice_incoterm_id.name"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">Incoterm Location:</span>
+					<span t-field="o.incoterm_location"/>
+				</div>
+				<div style="margin-top: 0.3cm;">
+					<span style="font-weight: bold;">Terms of Delivery &amp; Payment:</span>
+					<span t-out="o.invoice_payment_term_id.name or 'Immediate Payment'"/>
+				</div>
+				<div t-if="o.narration" style="margin-top: 0.3cm;">
+					<span t-out="o.narration"/>
+				</div>
+			</div>
+
+			<div style="margin-top: 0.5cm;">
+				<div>
+					<span style="font-weight: bold;">Authorised Dealer Code For Export Benefits:</span>
+					<span t-field="o.partner_bank_id.auth_dealer_code"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">DBK:</span>
+					<span t-field="o.dbk_type"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">RODTEP Declaration:</span>
+					<span>WE INTEND TO CLAIM REWARDS UNDER REMISSION OF DUTIES AND TAXES ON EXPORTED PRODUCTS (RODTEP)
+						SCHEME.
+					</span>
+				</div>
+				<div>
+					<span style="font-weight: bold;">End Use Code:</span>
+					<span t-field="o.end_use_code"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">LUT ARN NO.:</span>
+					<span t-field="company.lut_arn_code"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">IEC Code:</span>
+					<span t-field="company.iec_code"/>
+				</div>
+			</div>
+
+			<!-- Page 3 -->
+			
+			<t t-set="l10n_in_einvoice_json" t-value="o._get_l10n_in_edi_response_json()"/>
+			
+			<div>
+				<div>
+					<span style="font-weight: bold;">IRN:</span>
+					<span t-if="l10n_in_einvoice_json" t-esc="l10n_in_einvoice_json.get('Irn', '')"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">Ack. No.:</span>
+					<span t-if="l10n_in_einvoice_json" t-out="l10n_in_einvoice_json.get('AckNo', '')"/>
+				</div>
+				<div>
+					<span style="font-weight: bold;">Ack. Date:</span>
+					<span t-if="l10n_in_einvoice_json" t-out="l10n_in_einvoice_json.get('AckDt', '')"/>
+				</div>
+
+				<div style="margin-top: 0.3cm; page-break-inside: avoid;">
+					<div style="font-weight: bold;">Scan me with E-invoice app.</div>
+					<img t-if="l10n_in_einvoice_json and l10n_in_einvoice_json.get('SignedQRCode')"
+						 t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' %('QR', l10n_in_einvoice_json['SignedQRCode'], 500, 500)"
+						 style="max-height: 200px"/>
+				</div>
+			</div>
+			
+			<div class="row" style="margin-top: 2cm;">
+				<div class="col-8" style="padding-right: 1cm;">
+					<div style="font-weight: bold;">Declaration:</div>
+					<div t-field="o.export_declaration"/>
+				</div>
+				<div class="col-4">
+					<div style="font-weight: bold;">For Mount Meru India Pvt Ltd</div>
+					<div style="font-weight: bold; margin-top: 3.0cm; margin-left: 0.80cm;">Authorized Signature</div>
+				</div>
+			</div>
+			
+			<div style="margin-top: 1cm; font-weight: bold;" t-field="o.signatory"/>
+			
+			<div style="page-break-before: always;"/>
+			
+			
+			<!-- Page 4 Packing List -->
+			
+			<div style="font-family: Arial, Helvetica, sans-serif; font-size: 18px;">
+				<div class="row" style="border-bottom: 1px solid #ebdfe0; padding-bottom: 5px;">
+					<div class="col-8">
+						<div>Mount Meru India Pvt Ltd</div>
+						<div>Times Square Business Park D - Wing 9th Floor Unit 3 &amp; 4</div>
+						<div>Andheri East, Marol</div>
+						<div>Mumbai Maharashtra (IN) 400059</div>
+						<div>CIN NO: U74999MH2012PTC235476</div>
+						<div>GSTIN: 27AAICM1610M1ZF</div>
+						<div>PAN: AAICM1610M</div>
+						<div>Ph: +91 22 4004 3260</div>
+						<div>E-mail: info@mountmerugroup.com</div>
+						<div>Website: https://www.mountmerugroup.com</div>
+					</div>
+					<div class="col-4">
+						<img src="/ai_mtme_base/static/img/mme_logo.jpeg" alt=""
+							 style="width: 6cm; height: 6cm; margin-left: 1cm; margin-top: -1cm;"/>
+					</div>
+				</div>
+			</div>
+			
+			<div style="text-align: center; font-weight: bold;">
+				Packing List
+			</div>
+
+			<div class="row" style="margin-top: 0.5cm; margin-bottom: 0.5cm;">
+				<div class="col-6" style="padding-right: 1cm;">
+					<div>
+						<span style="font-weight: bold;">Invoice No.:</span>
+						<span t-field="o.name"/>
+					</div>
+
+					<div style="font-weight: bold; margin-top: 0.5cm;">Exporter/Shipper:</div>
+					<t t-if="o.exporter_partner_id">
+						<div style="margin-top: 10px;" t-field="o.exporter_partner_id.partner_details"/>
+					</t>
+
+					<div style="margin-top: 0.5cm;">
+						<div>
+							<span style="font-weight: bold;">Country Of Origin:</span>
+							<span t-field="company.country_id.name"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Mode Of Transport:</span>
+							<span t-field="o.l10n_in_mode_view"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Vessel/Flight No:</span>
+							<span t-field="o.vessel_flight_code"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Port Of Loading:</span>
+							<span t-field="o.port_loading_id.name"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Final Destination:</span>
+							<span t-field="o.partner_shipping_id.country_id.name"/>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-6">
+					<div>
+						<span style="font-weight: bold;">Invoice Date:</span>
+						<span t-out="o.invoice_date and o.invoice_date.strftime('%d-%b-%Y') or ''"/>
+					</div>
+
+					<div style="font-weight: bold; margin-top: 0.5cm;">Importer/Buyer:</div>
+					<t t-if="o.importer_partner_id">
+						<div style="margin-top: 10px;" t-field="o.importer_partner_id.partner_details"/>
+					</t>
+
+					<div style="margin-top: 0.5cm;">
+						<div style="font-weight: bold;">Consignee:</div>
+						<div style="margin-top: 10px;" t-field="o.partner_shipping_id.partner_details"/>
+					</div>
+
+					<div style="margin-top: 0.5cm;">
+						<div>
+							<span style="font-weight: bold;">Country Of Final Destination:</span>
+							<span t-field="o.partner_shipping_id.country_id.name"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Pre-Carriage By:</span>
+							<span t-field="o.pre_carriage_by"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Place Of Receipt By Pre-Carrier:</span>
+							<span t-field="o.pre_carrier_receipt_place"/>
+						</div>
+						<div>
+							<span style="font-weight: bold;">Port Of Discharge:</span>
+							<span t-field="o.port_discharge_id.name"/>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div style="page-break-before: always;"/>
+
+			<div style="page-break-inside: avoid;">
+				<div style="font-weight: bold;">Package Details:</div>
+
+				<table style="width:100%; margin-top:0.3cm; border-collapse:collapse; font-family:Arial, sans-serif; font-size:12px;">
+					<tr style="font-weight:bold; color:#b30000;">
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; width:4%;">Package No.</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; width:46%;">Description</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; text-align:center; width:6%;">QTY <br/> UOM</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; text-align:center; width:6%;">L <br/> UOM</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; text-align:center; width:6%;">W <br/> UOM</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; text-align:center; width:6%;">H <br/> UOM</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; width:12%;">Type Of Package</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; width:10%;">Net Weight</td>
+						<td style="border:1px solid #000; padding:3px; vertical-align:middle; width:10%;">Gross Weight</td>
+					</tr>
+					<t t-set="pn" t-value="len(o.package_detail_ids) if o.package_detail_ids else 1"/>
+				  	<t t-foreach="o.package_detail_ids" t-as="package_detail">
+						<!-- Precompute lines and rowspan -->
+						<t t-set="lines" t-value="package_detail.package_detail_line_ids"/>
+						<t t-set="n" t-value="len(lines) if lines else 1"/>
+	
+						<!-- First sub-line row -->
+						<tr style="page-break-inside:avoid;">
+						  <!-- No -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top;text-align:center;">
+							<span t-field="package_detail.package_number"/>
+						  </td>
+	
+						  <!-- Description (line 0) -->
+						  <td style="border:1px solid #000; padding:3px; vertical-align:top;">
+							<t t-if="lines">
+							  <span t-field="lines[0].product_id.name"/>
+							</t>
+							<t t-else="">
+							  <span>—</span>
+							</t>
+						  </td>
+	
+						  <!-- QTY (line 0) -->
+						  <td style="border:1px solid #000; padding:3px; vertical-align:top; text-align:center;">
+							<t t-if="lines">
+							  <span t-field="lines[0].product_qty"/>
+							  <span t-field="lines[0].product_uom_id.name"/>
+							</t>
+							<t t-else="">
+							  <span>—</span>
+							</t>
+						  </td>
+	
+						  <!-- L -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top; text-align:center;">
+							<span t-out="'{0:g}'.format(package_detail.length)"/>
+							<span t-field="package_detail.uom_id.name"/>
+						  </td>
+	
+						  <!-- W -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top; text-align:center;">
+							<span t-out="'{0:g}'.format(package_detail.width)"/>
+							<span t-field="package_detail.uom_id.name"/>
+						  </td>
+	
+						  <!-- H -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top; text-align:center;">
+							<span t-out="'{0:g}'.format(package_detail.height)"/>
+							<span t-field="package_detail.uom_id.name"/>
+						  </td>
+	
+						  <!-- Type Of Package -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top;">
+							<span t-field="package_detail.package_type"/>
+						  </td>
+	
+						  <!-- Net Weight -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top;">
+							<span t-out="'{0:g}'.format(package_detail.weight_net)"/> <span>KGS</span>
+						  </td>
+	
+						  <!-- Gross Weight -->
+						  <td t-att-rowspan="n"
+							  style="border:1px solid #000; padding:3px; vertical-align:top;">
+							<span t-out="'{0:g}'.format(package_detail.weight_gross)"/> <span>KGS</span>
+						  </td>
+						</tr>
+	
+						<!-- Remaining sub-lines (if any) -->
+						<t t-if="n &gt; 1">
+						  <t t-foreach="range(1, n)" t-as="i">
+							<tr style="page-break-inside:avoid;">
+							  <!-- Description (line i) -->
+							  <td style="border:1px solid #000; padding:3px; vertical-align:top;">
+								<span t-field="lines[i].product_id.name"/>
+							  </td>
+							  <!-- QTY (line i) -->
+							  <td style="border:1px solid #000; padding:3px; vertical-align:top; text-align:center;">
+								<span t-field="lines[i].product_qty"/>
+								<span t-field="lines[0].product_uom_id.name"/>
+							  </td>
+							</tr>
+						  </t>
+						</t>
+				  </t>
+				  <tr style="font-weight:bold;">
+					<td colspan="1" style="border:1px solid #000; padding:3px; text-align:center;">
+						<span t-out="'{0:g}'.format(pn)"/></td>
+					<td colspan="6" style="border:1px solid #000; padding:3px; text-align:center;">Total:-</td>
+					<td style="border:1px solid #000; padding:3px;">
+					  <span t-out="'{0:g}'.format(sum(o.package_detail_ids.mapped('weight_net')))"/>
+					</td>
+					<td style="border:1px solid #000; padding:3px;">
+					  <span t-out="'{0:g}'.format(sum(o.package_detail_ids.mapped('weight_gross')))"/>
+					</td>
+				  </tr>
+				</table>
+			</div>
+			
+			<div class="row" style="margin-top: 0.5cm;">
+				<div class="col-8" style="padding-right: 1cm;">
+					<div>
+						<span style="font-weight: bold;">Net WT :-</span>
+						<span t-out="'{0:g}'.format(sum(o.package_detail_ids.mapped('weight_net')))"/>
+						<span>KGS</span>
+					</div>
+					<div>
+						<span style="font-weight: bold;">GR. WT :-</span>
+						<span t-out="'{0:g}'.format(sum(o.package_detail_ids.mapped('weight_gross')))"/>
+						<span>KGS</span>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Total No. :-</span>
+						<span t-out="sum(o.package_detail_ids.mapped('number_of_packages'))"/>
+						<span>PKGS</span>
+					</div>
+				</div>
+				<div class="col-4">
+					<div style="font-weight: bold;">For Mount Meru India Pvt Ltd</div>
+					<div style="font-weight: bold; margin-top: 3.0cm; margin-left: 0.80cm;">Authorized Signature</div>
+				</div>
+			</div>
+
+			<div style="margin-top: 2.5cm; font-weight: bold;" t-field="o.signatory"/>
+			
+			<div style="page-break-before: always;"/>
+			
+			<!-- Page 5 EVD Declaration -->
+			<div style="font-family: Arial, Helvetica, sans-serif; font-size: 18px;">
+				<div class="row" style="border-bottom: 1px solid #ebdfe0; padding-bottom: 5px;">
+					<div class="col-8">
+						<div>Mount Meru India Pvt Ltd</div>
+						<div>Times Square Business Park D - Wing 9th Floor Unit 3 &amp; 4</div>
+						<div>Andheri East, Marol</div>
+						<div>Mumbai Maharashtra (IN) 400059</div>
+						<div>CIN NO: U74999MH2012PTC235476</div>
+						<div>GSTIN: 27AAICM1610M1ZF</div>
+						<div>PAN: AAICM1610M</div>
+						<div>Ph: +91 22 4004 3260</div>
+						<div>E-mail: info@mountmerugroup.com</div>
+						<div>Website: https://www.mountmerugroup.com</div>
+					</div>
+					<div class="col-4">
+						<img src="/ai_mtme_base/static/img/mme_logo.jpeg" alt="" style="width: 6cm; height: 6cm; margin-left: 1cm; margin-top: -1cm;"/>
+					</div>
+				</div>
+			</div>
+
+			<div style="text-align: center; font-weight: bold; margin-top: 0.5cm;">
+				<div>
+					<strong>Annexure-A</strong>
+				</div>
+				<div>
+					<strong>Export Value Declaration</strong>
+				</div>
+				<div>(See Rule 7 of Customs Valuation (Determination of Value of Export Goods) Rules.2007)</div>
+
+			</div>
+			<div class="row" style="margin-top: 0.5cm;">
+				<div class="col-6" style="padding-right: 1cm;">
+					<div>
+						<span style="font-weight: bold;">1. Shipping Bill No:</span>
+						<span t-field="o.sb_code"/>
+					</div>
+					<div style="margin-top: 0.1cm;">
+						<span style="font-weight: bold;">2. Invoice No:</span>
+						<span t-field="o.name"/>
+					</div>
+				</div>
+				<div class="col-6">
+					<div>
+						<span style="font-weight: bold;">Shipping Date:</span>
+						<span t-field="o.sb_date"/>
+					</div>
+					<div style="margin-top: 0.1cm;">
+						<span style="font-weight: bold;">Invoice Date:</span>
+						<span t-field="o.invoice_date"/>
+					</div>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">3. Nature of Transaction :</span>
+					<span t-field="o.nature_of_transaction_id.name"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">4. Method of Valuation :</span>
+					<span t-field="o.valuation_method"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">5. Whether seller and buyer are related :</span>
+					<span t-out="o.related_seller_buyer and 'Yes' or 'No'"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">6. If yes,Whether Relationship has influenced the price:</span>
+					<span t-out="o.price_influence and 'Yes' or 'No'"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">7. Terms of Delivery:</span>
+					<span t-field="o.invoice_payment_term_id.name"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">8. Previous export of identical / similar goods, if any:</span>
+					<span t-out="o.prev_export and 'Yes' or 'No'"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.1cm;">
+				<div>
+					<span style="font-weight: bold;">9. Any Other relevant information (Attach Separate Sheet, if necessary):
+					</span>
+					<span t-field="o.other_info"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.6cm; margin-bottom: 0.2cm;">
+				<div>
+					<span style="font-weight: bold;">Declaration</span>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.2cm; margin-bottom: 0.2cm;">
+				<div>
+					<span t-field="o.export_declaration"/>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.4cm;">
+				<div class="col-8" style="padding-right: 1cm;">
+					<div>
+						<span style="font-weight: bold;">Date:</span>
+						<span t-field="o.invoice_date"/>
+					</div>
+					<div>
+						<span style="font-weight: bold;">Place:</span>
+						<span t-field="o.place"/>
+					</div>
+
+				</div>
+			</div>
+			<div class="row" style="margin-top: 0.4cm;">
+				<div class="col-8" style="padding-right: 1cm;">
+					<div t-field="o.signatory"/>
+				</div>
+				<div class="col-4">
+					<div style="font-weight: bold;">For Mount Meru India Pvt Ltd</div>
+					<div style="margin-top: 2.0cm; margin-left: 1.0cm;">Authorized Signatory</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="footer"></div>
+		
+	</template>
+	
+	<template id="report_export_invoice">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-set="lang" t-value="o.partner_id.lang"/>
+				<t t-call="ai_mtme_account.report_export_invoice_document" t-lang="lang"/>
+			</t>
+		</t>
+	</template>
+	
+	<record id="report_export_invoice_report_paperformat" model="report.paperformat">
+		<field name="name">Export Invoice Paperformat</field>
+		<field name="default" eval="True"/>
+		<field name="format">A4</field>
+		<field name="page_height">0</field>
+		<field name="page_width">0</field>
+		<field name="orientation">Portrait</field>
+		<field name="margin_top">10</field>
+		<field name="margin_bottom">10</field>
+		<field name="margin_left">7</field>
+		<field name="margin_right">7</field>
+		<field name="header_line" eval="False"/>
+		<field name="header_spacing">10</field>
+		<field name="dpi">90</field>
+	</record>
+	
+	<record id="report_export_invoice_action" model="ir.actions.report">
+		<field name="name">Export Invoice (IN)</field>
+		<field name="model">account.move</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">ai_mtme_account.report_export_invoice</field>
+		<field name="report_file">ai_mtme_account.report_export_invoice</field>
+		<field name="print_report_name">'Export Invoice - %s' % (object.name or 'Draft')</field>
+		<field name="attachment"/>
+		<field name="binding_model_id" ref="model_account_move"/>
+		<field name="binding_type">report</field>
+		<field name="domain" eval="[('move_type','=','out_invoice'),('country_code','=','IN')]"/>
+		<field name="paperformat_id" ref="report_export_invoice_report_paperformat"/>
+	</record>
+	
+</odoo>

@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+zm_cis_branch_all_access,zm.cis.branch.all.access,model_zm_cis_branch,base.group_user,1,0,0,0
+
+zm_cis_branch_counter_all_access,zm.cis.branch.counter.all.access,model_zm_cis_branch_counter,base.group_user,1,0,0,0
+
+zm_cis_code_all_access,zm.cis.code.all.access,model_zm_cis_code,base.group_user,1,0,0,0
+
+zm_cis_notice_all_access,zm.cis.notice.all.access,model_zm_cis_notice,base.group_user,1,0,0,0
+
+zm_cis_item_classification_all_access,zm.cis.item.classification.all.access,model_zm_cis_item_classification,base.group_user,1,0,0,0
+zm_cis_item_classification_group_access,zm.cis.item.classification.group.access,model_zm_cis_item_classification,zm_cis.create_custom_item_class_group,1,1,1,1
+
+zm_register_new_branch_wizard_sys_admin_access,zm.register.new.branch.wizard,model_zm_register_new_branch_wizard,base.group_system,1,1,1,1
+
+zm_product_code_all_access,zm.product.code.all.access,model_zm_product_code,base.group_user,1,0,0,0

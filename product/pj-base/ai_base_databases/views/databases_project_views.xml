@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="view_databases_list" model="ir.ui.view">
+		<field name="name">databases.project.list</field>
+		<field name="model">project.project</field>
+		<field name="inherit_id" ref="databases.view_databases_list"/>
+		<field name="arch" type="xml">
+			<xpath expr="/list" position="inside">
+				<button string="Health Check" icon="fa-heartbeat" name="action_get_db_health_check" type="object" invisible="not database_fetch_health_check" groups="databases.group_databases_user" confirm="Confirm that you would like to get the health check report of this database?"/>
+				<field name="database_fetch_health_check" column_invisible="True"/>
+			</xpath>
+		</field>
+	</record>
+
+	<record id="edit_project" model="ir.ui.view">
+		<field name="name">databases.project.form</field>
+		<field name="model">project.project</field>
+		<field name="inherit_id" ref="databases.edit_project"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='database_fetch_tax_returns']/../.." position="inside">
+				<div><field name="database_fetch_health_check"/><span>Health Checks</span></div>
+			</xpath>
+		</field>
+	</record>
+
+</odoo>

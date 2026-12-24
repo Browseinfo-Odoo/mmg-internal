@@ -1,0 +1,38 @@
+
+.meru-page {
+    font-size: 14px;
+    font-family: 'DejaVuSans';
+
+    .table th {
+        background-color: #e9ecef;
+    }
+
+    tbody tr {
+        line-height: 1;
+    }
+
+    .header-section {
+        max-height:150px;
+        height: 120px;
+        font-size: 16px;
+    }
+    
+    .section-title {
+        font-size: 14px;
+        text-align: center;
+        background-color: #e37110;
+        color: #333;
+        padding: 10px;
+        font-weight: bold;
+        border: 1px solid #dee2e6;
+    }
+}
+
+.lpg-header {
+    max-height: 500px;
+    min-height: 490px;
+}
+
+.lpg-footer {
+    margin-top: 10px;
+}

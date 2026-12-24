@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<odoo>
+	
+	<menuitem name="Validators" id="ai_validator_menu" action="ai_validator_action" parent="ai_app.ai_menu_root" sequence="46"/>
+	
+</odoo>

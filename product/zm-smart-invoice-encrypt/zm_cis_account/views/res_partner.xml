@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+		<field name="inherit_id" ref="base.view_partner_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="supplier_rank" invisible="1"/>
+				<field name="zm_cis_active" invisible="1"/>
+			</xpath>
+			
+			<xpath expr="//page[@name='sales_purchases']" position="inside">
+            	<group string="Supplier Pricelist" name="supplier_pricelist" invisible="not supplier_rank">
+                	<field name="supplier_products_ids" colspan="2" nolabel="1">
+                		<list string="Vendor Information" editable="top">
+		                    <field name="sequence" widget="handle"/>
+		                    <field name="product_tmpl_id" string="Product" optional="hide"/>
+		                    <field name="product_id" context="{'default_standard_price': price, 'default_lst_price': 0.0, 'default_uom_po_id': product_uom, 'default_uom_id': product_uom}"/>
+		                    <field name="product_name" optional="show"/>
+		                    <field name="product_code" optional="show"/>
+		                    <field name="zm_cis_suppl_class" optional="show"/>
+		                    <field name="date_start" optional="hide"/>
+		                    <field name="date_end" optional="hide"/>
+		                    <field name="min_qty" optional="hide"/>
+		                    <field name="product_uom" optional="show"/>
+		                    <field name="price" string="Price"/>
+		                    <field name="currency_id" groups="base.group_multi_currency"/>
+		                    <field name="delay" optional="hide"/>
+		                    <field name="company_id" invisible="1"/>
+		                </list>
+                	</field>
+                </group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <menuitem name="Stock Revaluations" action="stock_valuation_layer_revaluation_req_action" id="stock_valuation_layer_revaluation_req_menu" parent="stock.menu_warehouse_report" sequence="260" groups="stock.group_stock_manager"/>
+	
+	<menuitem name="Fuel Density Factors" id="fuel_density_factor_top_menu" parent="stock.menu_stock_config_settings" groups="base.group_no_one" sequence="999"/>
+	  <menuitem name="59B" id="fuel_density_factor_59_menu" action="fuel_density_factor_59_action" parent="fuel_density_factor_top_menu" sequence="10"/>
+	  <menuitem name="60B" id="fuel_density_factor_60_menu" action="fuel_density_factor_60_action" parent="fuel_density_factor_top_menu" sequence="20"/>
+	
+	<menuitem name="Fuel Loss" id="fuel_delivery_report_menu" parent="stock.menu_warehouse_report" action="fuel_delivery_report_action" sequence="400"/>
+	
+</odoo>

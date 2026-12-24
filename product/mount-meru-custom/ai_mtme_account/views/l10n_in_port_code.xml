@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="l10n_in_port_code_form_view" model="ir.ui.view">
+        <field name="name">l10n_in.port.code.form</field>
+        <field name="model">l10n_in.port.code</field>
+        <field name="inherit_id" ref="l10n_in.l10n_in_port_code_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='code']" position="after">
+                <field name="address"/>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="after">
+                <field name="type"/>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

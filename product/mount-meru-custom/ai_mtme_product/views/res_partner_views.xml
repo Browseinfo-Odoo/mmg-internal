@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+    <record id="view_partner_property_form" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="product.view_partner_property_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+            	<field name="pricelist_template" invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='property_product_pricelist']" position="after">
+            	<div style="text-align: center;" class="alert alert-warning" role="alert" invisible="not pricelist_template" colspan="2">
+                    You selected a template pricelist. Once this record is saved it will create a clone of that pricelist for this contact.
+                    Or <button name="btn_dummy" type="object" string="force save" class="btn-link" style="padding: 0; vertical-align: baseline;"/> now to update the pricelist.
+                </div>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

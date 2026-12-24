@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="account_analytic_account_view_list_inherit" model="ir.ui.view">
+		<field name="name">account.analytic.account.list.inherit.budget</field>
+		<field name="model">account.analytic.account</field>
+		<field name="inherit_id" ref="analytic.view_account_analytic_account_list"/>
+		<field name="arch" type="xml">
+			<field name="plan_id" position="after">
+				<field name="account_role" optional="show"/>
+			</field>
+		</field>
+	</record>
+	
+	<record id="account_analytic_account_view_form_inherit" model="ir.ui.view">
+		<field name="name">account.analytic.account.form.inherit.budget</field>
+		<field name="model">account.analytic.account</field>
+		<field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+		<field name="arch" type="xml">
+			<field name="plan_id" position="after">
+				<field name="account_role" widget="radio"/>
+			</field>
+			<notebook position="inside">
+				<page string="Sub-Accounts" invisible="account_role != 'parent'">
+					<group>
+						<field name="sub_account_ids" nolabel="1" widget="many2many_tags" domain="[('account_role', '=', 'child'), ('plan_id', '=', plan_id), ('id','!=',id)]" context="{'default_account_role': 'child', 'default_plan_id': plan_id}" placeholder="Add sub-accounts (child analytic accounts)..."/>
+					</group>
+				</page>
+				<page string="Parent Accounts" invisible="account_role != 'child'">
+					<field name="parent_account_ids" widget="many2many_tags" readonly="1"/>
+				</page>
+			</notebook>
+		</field>
+	</record>
+	
+</odoo>

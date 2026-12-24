@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Module category so it shows as its own section in user settings -->
+    <record id="module_category_mis_reports" model="ir.module.category">
+        <field name="name">MIS Reports</field>
+        <field name="description">Access to MIS Reports module</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Security group -->
+    <record id="group_mis_report_access" model="res.groups">
+        <field name="name">MIS Report Access</field>
+        <field name="category_id" ref="module_category_mis_reports"/>
+        <field name="comment">Grants access to MIS budget reports (P&amp;L, Balance Sheet).</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

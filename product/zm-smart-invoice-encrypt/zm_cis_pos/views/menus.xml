@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem id="zm_cis_item_classification_pos_menu" action="zm_cis.zm_cis_item_classification_action" name="Item Classifications" parent="point_of_sale.pos_config_menu_catalog" sequence="30"/>
+    
+</odoo>

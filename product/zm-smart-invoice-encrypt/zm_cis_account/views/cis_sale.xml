@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_sale_search" model="ir.ui.view">
+        <field name="name">zm.cis.sale.search</field>
+        <field name="model">zm.cis.sale</field>
+        <field name="arch" type="xml">
+            <search string="Smart Invoice Sales">
+                <group expand="1" string="Group By">
+                    <filter string="Transaction Type" name="group_by_salesTyCd" context="{'group_by':'salesTyCd'}"/>
+                    <filter string="Receipt Type" name="group_by_rcptTyCd" context="{'group_by':'rcptTyCd'}"/>
+                    <filter string="Date/Time" name="group_by_vsdcRcptPbctDate_comp" context="{'group_by':'vsdcRcptPbctDate_comp'}"/>
+                    <filter string="Status Code" name="group_by_salesSttsCd" context="{'group_by':'salesSttsCd'}"/>
+                    <filter string="Portal Available" name="group_by_qrCodeUrl_available" context="{'group_by':'qrCodeUrl_available'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+	
+	<record id="zm_cis_sale_tree" model="ir.ui.view">
+        <field name="name">zm.cis.sale.tree</field>
+        <field name="model">zm.cis.sale</field>
+        <field name="arch" type="xml">
+            <list string="Smart Invoice Sale" default_order="invcNo desc">
+                <field name="account_move_id" optional="show"/>
+                <field name="cis_invcNo" optional="show"/>
+                <field name="rcptNo_comp" optional="show"/>
+                <field name="intrlData_comp" optional="show"/>
+                <field name="rcptSign_comp" optional="show"/>
+                <field name="vsdcRcptPbctDate_comp" optional="show"/>
+                <field name="totAmt" sum="Sum Total Amount" optional="show"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="qrCodeUrl_available" optional="hide"/>
+                <field name="request_time" avg="Average Request Time" optional="show" groups="base.group_no_one"/>
+            </list>
+        </field>
+    </record>
+	
+	<record id="zm_cis_sale_form" model="ir.ui.view">
+	    <field name="name">zm.cis.sale.form</field>
+	    <field name="model">zm.cis.sale</field>
+	    <field name="arch" type="xml">
+	        <form string="Smart Invoice sale">
+	        	<field name="currency_id" invisible="1"/>
+	        	
+	            <sheet>
+	            	<group string="Sale Documents" id="sales_documents">
+	            		<field name="account_move_id" invisible="not account_move_id"/>
+	            	</group>
+	            	
+	                <group string="SDC Information">
+	                	<group>
+	                		<field name="invcNo"/>
+	                		<field name="intrlData_comp"/>
+	                		<field name="mrcNo"/>
+	                		<field name="vsdcRcptPbctDate_comp"/>
+	                		<field name="qrCodeUrl" widget="url"/>
+	                	</group>
+	                	<group>
+	                		<field name="rcptNo_comp"/>
+		                    <field name="rcptSign_comp"/>
+		                    <field name="sdcId"/>
+		                    <field name="salesSttsCd_comp"/>
+	                	</group>
+	                </group>
+	                
+	                <group string="Technical" groups="base.group_no_one">
+	                	<field name="totAmt"/>
+	                	<field name="si_totAmt" invisible="not si_totAmt"/>
+	                	<field name="fx_rate" invisible="fx_rate == 1.0"/>
+	                	<field name="vsdc_response_code"/>
+	                	<field name="request_time"/>
+	                	<field name="request_payload"/>
+	                </group>
+	            </sheet>
+	        </form>
+	    </field>
+	</record>
+	
+	<record id="zm_cis_sale_action" model="ir.actions.act_window">
+	    <field name="name">Smart Invoice Sales</field>
+	    <field name="res_model">zm.cis.sale</field>
+	    <field name="view_mode">list,form</field>
+	</record>
+    
+</odoo>

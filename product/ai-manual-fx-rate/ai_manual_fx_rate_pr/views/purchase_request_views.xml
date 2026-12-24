@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_purchase_request_form" model="ir.ui.view">
+        <field name="name">purchase.request.form</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+                <field name="company_currency_id" invisible="True"/>
+            </xpath>
+            
+            <xpath expr="//field[@name='picking_type_id']" position="after">
+            	<field name="currency_id" readonly="state != 'draft'"/>
+            	
+                <field name="apply_manual_exchange" invisible="state != 'draft' or company_currency_id == currency_id"/>
+                <div invisible="not apply_manual_exchange or company_currency_id == currency_id" name="exchange_div" class="d-flex" colspan="2" style="margin-left: 25px;">
+                    <field style="width:25%" name="base_per_unit" readonly="state != 'draft'"/>
+                    <span class="oe_inline o_form_label mx-3"> Per </span>
+                    <field style="width:25%" name="transaction_currency_id" readonly="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+                </div>
+                <div invisible="not apply_manual_exchange or company_currency_id == currency_id" name="exchange_div_inverted" class="d-flex" colspan="2" style="margin-left: 25px;">
+                    <field style="width:25%" name="manual_exchange_rate" required="apply_manual_exchange" readonly="state != 'draft'"/>
+                    <span class="oe_inline o_form_label mx-3"> Per </span>
+                    <field style="width:25%" name="base_currency_id" readonly="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

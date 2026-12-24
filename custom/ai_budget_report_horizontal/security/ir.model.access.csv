@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_budget_report_wizard,budget.report.wizard,model_budget_report_wizard,ai_budget_report_horizontal.group_mis_report_access,1,1,1,1

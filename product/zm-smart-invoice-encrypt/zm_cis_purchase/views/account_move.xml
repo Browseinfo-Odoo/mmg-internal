@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form</field>
+        <field name="model">account.move</field>
+		<field name="inherit_id" ref="purchase.view_move_form_inherit_purchase"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form/header/button[last()]" position="after">
+	            <button name="%(link_bill_to_po_wizard_action)s" type="action"
+	                    string="Link To Purchase Order" groups="account.group_account_user,purchase.group_purchase_manager"
+	                    invisible="state == 'cancel' or po_id or move_type != 'in_invoice'"
+	                    help="Link the bill to an existing purchase order or create a new purchase order from this bill."/>
+			</xpath>
+			<xpath expr="//page[@id='other_tab']//field[@name='company_id']" position="after">
+				<field name="po_id" invisible="not po_id"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

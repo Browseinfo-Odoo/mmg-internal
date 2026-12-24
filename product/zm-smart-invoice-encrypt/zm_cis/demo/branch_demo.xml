@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="main_company_cis_branch" model="zm.cis.branch">
+	    <field name="company_id" ref="base.main_company"/>
+	    <field name="bhfId">000</field>
+	    <field name="dvcSrlNo">maincompanyserial</field>
+	    <field name="tin">108999429</field>
+	</record>
+	
+	<function model="pj.utils" name="set_updatable" eval="[['base.main_company']]"/>
+	
+	<record id="base.main_company" model="res.company">
+		<field name="name">Zambia Sun Ltd</field>
+	    <field name="zm_cis_branch_id" ref="main_company_cis_branch"/>
+	</record>
+	
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="ai_mtme_account.invoicing_security_category" model="ir.module.category">
+		<field name="name">Invoicing</field>
+		<field name="parent_id" ref="base.module_category_accounting"/>
+		<field name="sequence">-1</field>
+	</record>
+	
+	<record id="export_value_declaration_management_group" model="res.groups">
+        <field name="name">Export Value Declaration Management</field>
+        <field name="category_id" ref="ai_mtme_account.invoicing_security_category"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+	
+	<record id="shipping_details_management_group" model="res.groups">
+        <field name="name">Shipping Details Management</field>
+        <field name="category_id" ref="ai_mtme_account.invoicing_security_category"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+	
+	<record id="can_set_account_move_draft_group" model="res.groups">
+		<field name="name">Can Set Account Moves Draft</field>
+		<field name="category_id" ref="ai_mtme_account.invoicing_security_category"/>
+		<field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+	</record>
+	
+	<record id="invoice_follow_ups_group" model="res.groups">
+		<field name="name">Invoice Follow-Ups</field>
+		<field name="category_id" ref="ai_mtme_account.invoicing_security_category"/>
+		<field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+	</record>
+	
+	<record id="change_line_tax_group" model="res.groups">
+		<field name="name">Can Change Line Taxes</field>
+		<field name="category_id" ref="ai_mtme_account.invoicing_security_category"/>
+		<field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+	</record>
+	
+	<record id="edit_invoice_quantity_group" model="res.groups">
+		<field name="name">Edit Invoice Quantity</field>
+		<field name="category_id" ref="ai_mtme_account.invoicing_security_category"/>
+		<field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+	</record>
+	
+</odoo>

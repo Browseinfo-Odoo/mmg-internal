@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="ai_validator_message_wizard_form" model="ir.ui.view">
+		<field name="name">ai.validator.message.wizard.form</field>
+		<field name="model">ai.validator.message.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<field name="blocker" invisible="True" force_save="1"/>
+				<field name="action_data" invisible="True" force_save="1"/>
+				
+				<field name="message" force_save="1"/>
+				
+				<footer>
+					<button string="Ignore Warning And Proceed" name="btn_proceed_warning" type="object" data-hotkey="q" invisible="blocker"/>
+					<button string="Go Back" class="btn btn-primary" special="cancel" data-hotkey="x"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+</odoo>

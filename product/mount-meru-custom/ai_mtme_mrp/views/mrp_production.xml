@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_mrp_production_filter" model="ir.ui.view">
+		<field name="name">mrp.production.search</field>
+		<field name="model">mrp.production</field>
+		<field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+		<field name="arch" type="xml">
+			<xpath expr="//filter[@name='filter_plan_date']" position="after">
+				<filter name="actual_date" date="actual_date" default_period="month"/>
+			</xpath>
+			<xpath expr="//filter[@name='date']" position="after">
+				<filter string="Actual Date" name="groupby_actual_date" context="{'group_by': 'actual_date'}"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="mrp_production_tree_view" model="ir.ui.view">
+		<field name="name">mrp.production.tree</field>
+		<field name="model">mrp.production</field>
+		<field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='date_finished']" position="after">
+				<field name="actual_date" optional="hide"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="mrp_production_form_view" model="ir.ui.view">
+		<field name="name">mrp.production.form</field>
+		<field name="model">mrp.production</field>
+		<field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="is_editable_actual_date" invisible="True"/>
+			</xpath>
+			<xpath expr="//label[@for='date_start'][1]" position="before">
+				<field name="actual_date" required="is_editable_actual_date" readonly="not is_editable_actual_date"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

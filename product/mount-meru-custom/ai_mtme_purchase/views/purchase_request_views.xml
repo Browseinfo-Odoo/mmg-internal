@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_purchase_request_form" model="ir.ui.view">
+        <field name="name">purchase.request.form.mtme.inherit</field>
+        <field name="model">purchase.request</field>
+        <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+                <field name="can_reset" invisible="True"/>
+            </xpath>
+            
+            <xpath expr="/form/header/button[@name='button_draft']" position="attributes">
+                <attribute name="invisible">not can_reset</attribute>
+            </xpath>
+            
+			<xpath expr="//field[@name='group_id']" position="after">
+            	<field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            </xpath>
+			
+			<xpath expr="//field[@name='line_ids']" position="attributes">
+                <attribute name="readonly">not is_editable</attribute>
+            </xpath>
+			<xpath expr="//field[@name='line_ids']/list/field[@name='product_qty']" position="before">
+                <field name="estimated_unit_cost" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='date_required']" position="after">
+                <field name="estimated_lead_time" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='analytic_distribution']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='product_uom_id'][2]" position="attributes">
+            	<attribute name="readonly">True</attribute>
+            	<attribute name="force_save">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_request_line_list_mtme_inherit" model="ir.ui.view">
+        <field name="name">purchase.request.line.list.mtme.inherit</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.purchase_request_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_required']" position="after">
+                <field name="estimated_lead_time" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

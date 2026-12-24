@@ -1,0 +1,12 @@
+Notes when migrating from version 16
+
+1.  Purchase.order apply_manual_exchange_purchase field was renamed to apply_manual_exchange, and manual_exchange_rate_purchase renamed to manual_exchange_rate 
+    Move data by:
+        ALTER TABLE purchase_order RENAME COLUMN apply_manual_exchange_purchase TO apply_manual_exchange;
+        ALTER TABLE purchase_order RENAME COLUMN manual_exchange_rate_purchase TO manual_exchange_rate;
+
+2. Sale.order apply_manual_exchange_sale field was renamed to apply_manual_exchange, and manual_exchange_rate_sale renamed to manual_exchange_rate;
+    Move data by:
+        ALTER TABLE sale_order RENAME COLUMN apply_manual_exchange_sale TO apply_manual_exchange;
+        ALTER TABLE sale_order RENAME COLUMN manual_exchange_rate_sale TO manual_exchange_rate;
+

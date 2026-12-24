@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_account_list" model="ir.ui.view">
+        <field name="name">account.account.list</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/list" position="inside">
+                <field name="super_admin_user" column_invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='code']" position="attributes">
+                <attribute name="readonly">id and not super_admin_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">id and not super_admin_user</attribute>
+            </xpath>
+        </field>
+    </record>
+	
+	<record id="view_account_form" model="ir.ui.view">
+        <field name="name">account.account.form</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+                <field name="super_admin_user" invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='code']" position="attributes">
+                <attribute name="readonly">id and not super_admin_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">id and not super_admin_user</attribute>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

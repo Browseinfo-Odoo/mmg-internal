@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<template id="report_delivery_slip_lubes_document">
+		<t t-set="o" t-value="o.with_context(lang=lang)" />
+		<t t-foreach="[1, 2, 3]" t-as="copy_number">
+			<!-- Header -->
+			<div class="header lpg-header mb-1">
+				<div class="row">
+					<div class="col-12 text-center">
+						<h2 t-if="copy_number == 1">DELIVERY NOTE - MAIN (Page <span class="page"/>)</h2>
+						<h2 t-if="copy_number == 2">DELIVERY NOTE - TRANSPORT (Page <span class="page"/>)</h2>
+						<h2 t-if="copy_number == 3">DELIVERY NOTE - CLIENT (Page <span class="page"/>)</h2>
+						<div t-if="o.lubes_slip_print_count > 1">
+							<strong>(DUPLICATE)</strong>
+						</div>
+						<div t-else="">
+							<strong>(ORIGINAL)</strong>
+						</div>
+					</div>
+				</div>
+				
+				<div class="row border border-dark mb-4">
+					<div class="col-6">
+
+						<div class="row border border-dark">
+							<div class="col-12">
+								<strong>Mount Meru Petroleum (Z) LTD- Lubricant Division</strong><br/>
+								Plot No 255/609A, Zambezi Road Roma<br/>
+								Next to MTN Corporate Office<br/>
+								PO Box NO 34360, Lusaka- Zambia<br/>
+								TPIN: 1001865484<br/>
+								E-Mail: meruheadoffice@mountmeru.co.zm
+							</div>
+						</div>
+						<div class="row border border-dark">
+							<div class="col-12">
+								<strong>Consignee (Ship to)</strong><br/>
+								<span t-field="o.partner_id.name"/><br/>
+								<span t-field="o.partner_id.street"/><br/>
+								<span t-field="o.partner_id.street2"/><br/>
+								<span t-field="o.partner_id.city"/><br/>
+								Customer TPIN: <span t-field="o.partner_id.vat"/>
+							</div>
+						</div>
+						<div class="row border border-dark">
+							<div class="col-12">
+								<strong>Buyer (Bill to)</strong><br/>
+								<span t-field="o.sale_id.partner_invoice_id.name"/><br/>
+								<span t-field="o.sale_id.partner_invoice_id.street"/><br/>
+								<span t-field="o.sale_id.partner_invoice_id.street2"/><br/>
+								<span t-field="o.sale_id.partner_invoice_id.city"/><br/>
+								Customer TPIN: <span t-field="o.sale_id.partner_invoice_id.vat"/>
+							</div>
+						</div>
+					</div>
+					<div class="col-6">
+
+						<div class="row">
+							<div class="col-12">
+								<table class="table table-sm">
+									<tr>
+										<td>
+											<strong>Delivery Note No.</strong><br/>
+											<span t-field="o.name"/>
+										</td>
+										<td>
+											<strong>Dated</strong><br/>
+											<span t-field="o.scheduled_date"/>
+										</td>
+									</tr>
+									<tr>
+										<td>
+
+										</td>
+										<td>
+											<strong>Mode/Terms of Payment</strong><br/>
+											<span t-field="o.sale_id.payment_term_id.name"/>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<strong>Buyer's Order No.</strong><br/>
+											<span t-field="o.name"/>
+										</td>
+										<td>
+											<strong>Dated</strong><br/>
+											<span t-field="o.scheduled_date"/>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<strong>Dispatch Doc No.</strong><br/>
+											<span t-field="o.name"/>
+										</td>
+										<td>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<strong>Dispatched through</strong><br/>
+											<span t-field="o.picking_type_id.warehouse_id.name"/>
+										</td>
+										<td>
+											<strong>Destination</strong><br/>
+											<span t-field="o.partner_id.name"/>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="2 border-bottom-0">
+											<span>Terms of Delivery</span>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+
+			<!-- Body -->
+			<div class="article lpg-body border border-dark">
+				<table class="table table-sm mt-4">
+					<thead>
+						<tr>
+							<th>Sl No.</th>
+							<th>Description of Goods</th>
+							<th class="text-right">Quantity</th>
+							<th class="text-right">Rate</th>
+							<th class="text-right">Per</th>
+							<th class="text-right">Amount</th>
+						</tr>
+					</thead>
+					<tbody>
+						<t t-set="move_counter" t-value="0"/>
+						<t t-set="total_value" t-value="0"/>
+						<tr t-foreach="o.move_ids_without_package" t-as="move">
+							<t t-set="move_counter" t-value="move_counter + 1"/>
+							<td>
+								<span t-out="move_counter"/>
+							</td>
+							<td>
+								<span t-field="move.product_id.display_name"/>
+							</td>
+							<td class="text-right">
+								<t t-if="move.product_id.volume > 0">
+									<span t-out="'%.3f' % (move.quantity * move.product_id.volume)"/> Ltrs<br/>
+									(<span t-out="'%.2f' % move.quantity"/> PCS)
+								</t>
+								<t t-else="">
+									<span t-out="'%.2f' % move.quantity"/> PCS
+								</t>
+							</td>
+							<td>
+								<t t-if="move.sale_line_id">
+									<t t-set="unit_price" t-value="move.sale_line_id.price_reduce_taxinc"/>
+									<t t-set="lst_price" t-value="unit_price * move.quantity"/>
+								</t>
+								<t t-else="">
+									<t t-set="unit_price" t-value="move.product_id.lst_price"/>
+									<t t-set="lst_price" t-value="unit_price * move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id)"/>
+								</t>
+								<span t-out="unit_price" t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+							</td>
+							<td>
+								<span t-field="move.product_uom"/>
+							</td>
+							<td class="text-right">
+								<span t-esc="lst_price"  t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'/>
+								<t t-set="total_value" t-value="total_value + lst_price"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<div class="row mt-4">
+					<div class="col-6">
+						<p>Recd. in Good Condition</p>
+						<br/>
+						<br/>
+						<p>_____________________</p>
+						<p>Customer Signature</p>
+					</div>
+					<div class="col-6 text-right">
+						<p>for Mount Meru Petroleum (Z) LTD- Lubricant Division</p>
+						<br/>
+						<br/>
+						<p>_____________________</p>
+						<p>Authorised Signatory</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Footer -->
+			<div class="footer lpg-footer">
+				<div class="text-center align-bottom" style="height: 100%;">
+					<small>This is a Computer Generated Document</small>
+				</div>
+			</div>
+		</t>
+	</template>
+
+	<template id="lubes_delivery_slip_report">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-call="ai_mtme_stock.report_delivery_slip_lubes_document" t-lang="o._get_report_lang()"/>
+			</t>
+		</t>
+	</template>
+
+	<record id="paperformat_lpg_delivery_slip" model="report.paperformat">
+		<field name="name">A4 - LPG Delivery Slip</field>
+		<field name="default" eval="True" />
+		<field name="format">A4</field>
+		<field name="page_height">0</field>
+		<field name="page_width">0</field>
+		<field name="orientation">Portrait</field>
+		<field name="margin_top">125</field>
+		<field name="margin_bottom">15</field>
+		<field name="margin_left">1</field>
+		<field name="margin_right">1</field>
+		<field name="header_line" eval="False" />
+		<field name="header_spacing">120</field>
+		<field name="dpi">90</field>
+	</record>
+
+	<record id="action_report_delivery_slip_lubes" model="ir.actions.report">
+		<field name="name">LPG/Lubes Delivery Slip</field>
+		<field name="model">stock.picking</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">ai_mtme_stock.lubes_delivery_slip_report</field>
+		<field name="report_file">ai_mtme_stock.lubes_delivery_slip_report</field>
+		<field name="print_report_name">'LPG/Lubes Delivery Slip - %s - %s' % (object.partner_id.name or '', object.name)</field>
+		<field name="paperformat_id" ref="ai_mtme_stock.paperformat_lpg_delivery_slip"/>
+		<field name="binding_model_id" ref="model_stock_picking"/>
+		<field name="binding_type">report</field>
+	</record>
+	
+</odoo>

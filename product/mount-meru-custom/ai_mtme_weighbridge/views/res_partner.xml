@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_partner_form" model="ir.ui.view">
+		<field name="name">res.partner.weighbridge.form</field>
+		<field name="model">res.partner</field>
+		<field name="inherit_id" ref="base.view_partner_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//div[@name='button_box']" position="inside">
+				<field name="weighbridge_active" invisible="True"/>
+			</xpath>
+			<xpath expr="//div[@name='button_box']" position="inside">
+				<button help="Force Report customer to Weighbridge" name="btn_force_report_to_weighbridge" type="object" class="oe_stat_button" icon="fa-gear" invisible="not weighbridge_active">
+	                <div class="o_stat_info">
+	                    <span class="o_stat_text">Report To Weighbridge</span>
+	                </div>
+	            </button>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

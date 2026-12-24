@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<odoo>
+	
+	<record id="ai_validator_list" model="ir.ui.view">
+		<field name="name">ai.validator.list</field>
+		<field name="model">ai.validator</field>
+		<field name="arch" type="xml">
+			<list string="AI Validators">
+				<field name="name"/>
+				<field name="model_id" optional="show"/>
+				<field name="ai_agent_id" optional="show"/>
+				<field name="trigger_method_id" optional="show"/>
+				<field name="log_level" optional="show"/>
+				<field name="group_ids" widget="many2many_tags" optional="show"/>
+				<field name="nv_group_ids" widget="many2many_tags" optional="show"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="ai_validator_form" model="ir.ui.view">
+		<field name="name">ai.validator.form</field>
+		<field name="model">ai.validator</field>
+		<field name="arch" type="xml">
+			<form string="AI Validator">
+				<field name="active" invisible="True"/>
+				<field name="model_name" invisible="True"/>
+				<field name="model_has_chatter" invisible="True"/>
+
+				<header></header>
+
+				<sheet>
+					<widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+
+					<div class="oe_title">
+						<h1><field name="name" placeholder="Set an explicit name"/></h1>
+					</div>
+					<group>
+						<group>
+							<field name="model_id" options="{'no_create': True}"/>
+							<field name="trigger_method_id" invisible="not model_name" options="{'no_create': True, 'no_open': True}"/>
+							<field name="filter_domain" widget="domain" options="{'model': 'model_name', 'in_dialog': True, 'allow_expressions': True}" invisible="not model_name"/>
+							<field name="log_level" invisible="not model_has_chatter" placeholder="No Logs"/>
+						</group>
+						<group>
+							<field name="ai_agent_id" options="{'no_create': True}"/>
+							<field name="group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+							<field name="nv_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+						</group>
+					</group>
+					<group>
+						<field name="ai_action_prompt" widget="ai_prompt" options="{'model_reference_field': 'model_name'}"/>
+					</group>
+				</sheet>
+				<chatter/>
+			</form>
+		</field>
+	</record>
+	
+	<record id="ai_validator_action" model="ir.actions.act_window">
+		<field name="name">AI Validators</field>
+		<field name="res_model">ai.validator</field>
+		<field name="view_mode">list,form</field>
+	</record>
+	
+	
+	<record id="ai_validator_method_search" model="ir.ui.view">
+        <field name="name">ai.validator.method</field>
+        <field name="model">ai.validator.method</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="method_name"/>
+            </search>
+        </field>
+    </record>
+	
+	<record id="ai_validator_method_list" model="ir.ui.view">
+		<field name="name">ai.validator.method.list</field>
+		<field name="model">ai.validator.method</field>
+		<field name="arch" type="xml">
+			<list string="AI Validator Methods">
+				<field name="display_name"/>
+			</list>
+		</field>
+	</record>
+	
+</odoo>

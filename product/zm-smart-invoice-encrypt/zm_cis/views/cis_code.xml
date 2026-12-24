@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_code_search" model="ir.ui.view">
+        <field name="name">zm.cis.code.search</field>
+        <field name="model">zm.cis.code</field>
+        <field name="arch" type="xml">
+            <search string="Smart Invoice Codes">
+                <group expand="1" string="Group By">
+                    <filter string="Classification Category" name="group_by_cdClsNm" context="{'group_by':'cdClsNm'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+	
+	<record id="zm_cis_code_tree" model="ir.ui.view">
+        <field name="name">zm.cis.code.tree</field>
+        <field name="model">zm.cis.code</field>
+        <field name="arch" type="xml">
+            <list string="Smart Invoice Code">
+                <field name="cdClsNm"/>
+                <field name="cd"/>
+                <field name="cdNm"/>
+                <field name="cdDesc"/>
+            </list>
+        </field>
+    </record>
+	
+	<record id="zm_cis_code_form" model="ir.ui.view">
+	    <field name="name">zm.cis.code.form</field>
+	    <field name="model">zm.cis.code</field>
+	    <field name="arch" type="xml">
+	        <form string="Smart Invoice Code">
+	            <sheet>
+	            	<group>
+	            		<field name="cdClsNm"/>
+	            		<field name="cdDesc"/>
+	            	</group>
+	            	<group>
+	            		<group>
+	            			<field name="cd"/>
+	            			<field name="userDfnCd1"/>
+	            			<field name="userDfnCd3"/>
+	            			<field name="useYn"/>
+	            		</group>
+	            		<group>
+	            			<field name="cdNm"/>
+		                    <field name="userDfnCd2"/>
+		                    <field name="srtOrd"/>
+		                    <field name="resultDt"/>
+	            		</group>
+	            	</group>
+	            </sheet>
+	        </form>
+	    </field>
+	</record>
+	
+	<record id="zm_cis_code_action" model="ir.actions.act_window">
+	    <field name="name">Smart Invoice Codes</field>
+	    <field name="res_model">zm.cis.code</field>
+	    <field name="view_mode">list,form</field>
+	    <field name="context">{'search_default_group_by_cdClsNm': 1}</field>
+	</record>
+    
+</odoo>

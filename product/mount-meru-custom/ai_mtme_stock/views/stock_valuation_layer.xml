@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="stock_valuation_layer_tree" model="ir.ui.view">
+        <field name="name">stock.valuation.layer.tree</field>
+        <field name="model">stock.valuation.layer</field>
+        <field name="inherit_id" ref="stock_move_actual_date.stock_valuation_layer_tree"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='actual_date']" position="attributes">
+				<attribute name="name">actual_date_source</attribute>
+				<attribute name="string">Actual Date</attribute>
+			</xpath>
+        </field>
+    </record>
+	
+</odoo>

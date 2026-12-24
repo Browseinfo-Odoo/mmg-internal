@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="product_template_only_form_view" model="ir.ui.view">
+		<field name="name">product.template.product.form</field>
+		<field name="model">product.template</field>
+		<field name="inherit_id" ref="product.product_template_only_form_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="//page[@name='general_information']" position="after">
+				<page string="Smart Invoice Data" invisible="not sale_ok">
+					<group invisible="product_variant_count &gt; 1">
+						<group>
+							<field name="zm_cis_code" string="Product Code"/>
+							<field name="zm_cis_uom_code" string="UoM Code"/>
+							<field name="zm_cis_class_code" string="Category Code"/>
+						</group>
+						<group>
+							<field name="zm_cis_package_code" string="Package Code"/>
+							<field name="zm_cis_price_factor" string="Price Factor"/>
+							<field name="zm_supp_categ_code" string="Supplied Category"/>
+						</group>
+					</group>
+					<p invisible="product_variant_count == 1">
+						For products with multiple variants please set the Smart Invoice configurations on each individual variant.
+					</p>
+				</page>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="product_normal_form_view" model="ir.ui.view">
+		<field name="name">product.product.form</field>
+		<field name="model">product.product</field>
+		<field name="inherit_id" ref="product.product_normal_form_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="//page[@name='general_information']" position="after">
+				<page string="Smart Invoice Data" invisible="not sale_ok">
+					<group>
+						<group>
+							<field name="zm_cis_code" string="Product Code"/>
+							<field name="zm_cis_uom_code" string="UoM Code"/>
+							<field name="zm_cis_class_code" string="Category Code"/>
+						</group>
+						<group>
+							<field name="zm_cis_package_code" string="Package Code"/>
+							<field name="zm_cis_price_factor" string="Price Factor"/>
+							<field name="zm_supp_categ_code" string="Supplied Category"/>
+						</group>
+					</group>
+				</page>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

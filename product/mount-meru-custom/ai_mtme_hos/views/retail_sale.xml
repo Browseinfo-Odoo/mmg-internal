@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="retail_sale_request_log_search" model="ir.ui.view">
+		<field name="name">retail.sale.request.log.search</field>
+		<field name="model">retail.sale.request.log</field>
+		<field name="arch" type="xml">
+			<search string="Accounts">
+				<field name="platform"/>
+				<field name="fail_transactions"/>
+				<field name="endpoint"/>
+				<field name="date_time"/>
+				<field name="http_resp_code"/>
+				<field name="http_resp_msg"/>
+				<field name="payload"/>
+				<group string="Group By">
+					<filter string="Date/Time" name="groupby_date_time" context="{'group_by': 'date_time:day'}"/>
+					<filter string="Platform" name="groupby_platform" context="{'group_by': 'platform'}"/>
+					<filter string="Response Code" name="groupby_http_resp_code" context="{'group_by': 'http_resp_code'}"/>
+					<filter string="Response Message" name="groupby_http_resp_msg" context="{'group_by': 'http_resp_msg'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="retail_sale_request_log_list" model="ir.ui.view">
+		<field name="name">retail.sale.request.log.list</field>
+		<field name="model">retail.sale.request.log</field>
+		<field name="arch" type="xml">
+			<list string="Retail Sale Request Error Logs">
+				<field name="platform"/>
+				<field name="endpoint" optional="hide"/>
+				<field name="fail_transactions" optional="hide"/>
+				<field name="date_time"/>
+				<field name="http_resp_code"/>
+				<field name="http_resp_msg"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="retail_sale_request_log_form" model="ir.ui.view">
+		<field name="name">retail.sale.request.log.form</field>
+		<field name="model">retail.sale.request.log</field>
+		<field name="arch" type="xml">
+			<form string="Retail Sale Request Error Log" create="false" delete="false">
+				<sheet>
+					<group>
+						<group>
+							<field name="platform"/>
+							<field name="http_resp_code"/>
+							<field name="http_resp_msg"/>
+						</group>
+						<group>
+							<field name="date_time"/>
+							<field name="endpoint"/>
+							<field name="full_path_req"/>
+						</group>
+						<group colspan="2">
+							<field name="fail_transactions"/>
+							<field name="payload"/>
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="retail_sale_request_log_action" model="ir.actions.act_window">
+		<field name="name">Retail Sale Request Error Logs</field>
+		<field name="res_model">retail.sale.request.log</field>
+		<field name="view_mode">list,form</field>
+		<field name="context">{'search_default_groupby_date_time': 1, 'search_default_groupby_platform': 1}</field>
+	</record>
+	
+	
+	<record id="retail_sale_order_form" model="ir.ui.view">
+		<field name="name">retail.sale.order.form</field>
+		<field name="model">retail.sale.order</field>
+		<field name="arch" type="xml">
+			<form string="Retail Sale Order" create="false" edit="false" delete="false">
+				<field name="currency_id" invisible="True"/>
+				
+				<sheet>
+					<group>
+						<group>
+							<field name="order_ref"/>
+							<field name="po_code"/>
+							<field name="payment_reference"/>
+							<field name="date"/>
+							<field name="timestamp"/>
+						</group>
+						<group>
+							<field name="source"/>
+							<field name="convenience_fee"/>
+							<field name="delivery_code"/>
+							<field name="company_id" options="{'no_open': True}" groups="base.group_multi_company"/>
+						</group>
+						<group colspan="2" string="Order Lines">
+							<field name="line_ids" nolabel="1" colspan="2"/>
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	
+	<record id="retail_sale_error_tag_list" model="ir.ui.view">
+		<field name="name">retail.sale.error.tag.list</field>
+		<field name="model">retail.sale.error.tag</field>
+		<field name="arch" type="xml">
+			<list string="Retail Sale Error Tags">
+				<field name="name"/>
+				<field name="key" groups="base.group_no_one"/>
+				<field name="color" widget="color_picker"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="retail_sale_error_tag_form" model="ir.ui.view">
+		<field name="name">retail.sale.error.tag.form</field>
+		<field name="model">retail.sale.error.tag</field>
+		<field name="arch" type="xml">
+			<form string="Retail Sale Error Tag" create="false" delete="false">
+				<sheet>
+					<group>
+						<field name="name"/>
+						<field name="key" groups="base.group_no_one"/>
+						<field name="color" widget="color_picker"/>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="retail_sale_error_tag_action" model="ir.actions.act_window">
+		<field name="name">Retail Sale Error Tags</field>
+		<field name="res_model">retail.sale.error.tag</field>
+		<field name="view_mode">list,form</field>
+	</record>
+	
+	
+	<record id="retail_sale_search" model="ir.ui.view">
+		<field name="name">retail.sale.search</field>
+		<field name="model">retail.sale</field>
+		<field name="arch" type="xml">
+			<search string="Accounts">
+				<field name="customer_code" string="Customer Code"/>
+				<field name="smart_invoice_indicator" string="Smart Invoice Indicator"/>
+				<separator/>
+				<filter string="Processed" name="filter_processed" domain="[('processed','=',True)]"/>
+				<filter string="Not Processed" name="filter_not_processed" domain="[('processed','=',False)]"/>
+				<separator/>
+				<filter string="Without Errors" name="filter_no_errors" domain="[('with_error','=',False)]"/>
+				<filter string="With Errors" name="filter_errors" domain="[('with_error','=',True),('processed','=',False)]"/>
+				<separator/>
+				<filter string="Not Ignored" name="filter_not_ignored" domain="[('ignored','=',False)]"/>
+				<filter string="Ignored" name="filter_ignored" domain="[('ignored','=',True)]"/>
+				<separator/>
+				<filter string="Card Sales" name="filter_card_sales" domain="[('sale_type','=','CARD SALE')]"/>
+				<filter string="Cash Sales" name="filter_cash_sales" domain="[('sale_type','=','CASH SALE')]"/>
+				<filter string="Credit Sales" name="filter_credit_sales" domain="[('sale_type','=','CREDIT SALE')]"/>
+				<filter string="Fleet" name="filter_credit_sales" domain="[('sale_type','=','FLEET')]"/>
+				<separator/>
+				<filter string="Middleware Transactions" name="filter_source_middleware" domain="[('source','=','Middleware')]"/>
+				<filter string="MFS Fleet Transactions" name="filter_source_fleet" domain="[('source','=','Fleet')]"/>
+				<filter string="Import Transactions" name="filter_source_fleet" domain="[('source','=','Import')]"/>
+				<filter string="RHT FBS Transactions" name="filter_source_rht_fbs" domain="[('source','=','RHT FBS')]"/>
+				<filter string="Fuelize Transactions" name="filter_source_fuelize" domain="[('source','=','Fuelize')]"/>
+				<filter string="Bahwan HOS Transactions" name="filter_source_bahwan_hos" domain="[('source','=','Bahwan HOS')]"/>
+				<filter string="Bahwan HOS Fleet Transaction" name="filter_source_bahwan_fleet" domain="[('source','=','Bahwan Fleet')]"/>
+				<group string="Group By">
+					<filter string="Order" name="groupby_order_id" context="{'group_by': 'order_id'}"/>
+					<filter string="Warehouse" name="groupby_warehouse_id" context="{'group_by': 'warehouse_id'}"/>
+					<filter string="Transaction Date" name="groupby_date" context="{'group_by': 'date:day'}"/>
+					<filter string="Business Date" name="groupby_business_date" context="{'group_by': 'business_date:day'}"/>
+					<filter string="Sale Type" name="groupby_sale_type" context="{'group_by': 'sale_type'}"/>
+					<filter string="Source" name="groupby_source" context="{'group_by': 'source'}"/>
+					<filter string="Error Tag" name="groupby_error_tag_ids" context="{'group_by': 'error_tag_ids'}"/>
+					<filter string="Company" name="groupby_company_id" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="retail_sale_pivot" model="ir.ui.view">
+		<field name="name">retail.sale.pivot</field>
+		<field name="model">retail.sale</field>
+		<field name="arch" type="xml">
+			<pivot string="Budget Report">
+				<field name="date" type="col"/>
+				<field name="warehouse_id" type="row"/>
+				<field name="total_price" type="measure"/>
+			</pivot>
+		</field>
+	</record>
+	
+	<record id="retail_sale_list" model="ir.ui.view">
+		<field name="name">retail.sale.list</field>
+		<field name="model">retail.sale</field>
+		<field name="arch" type="xml">
+			<list string="Retail Sales" decoration-muted="not with_error and not processed" decoration-danger="with_error and not processed" decoration-warning="ignored">
+				<header>
+					<button string="Validate All" name="btn_validate_all" type="object" display="always" class="btn btn-primary" invisible="True"/>
+					<button string="Process All" name="btn_process_all" type="object" display="always" class="btn btn-primary" invisible="True" confirm="Confirm that you would like to process all unprocessed sales?"/>
+					<button string="Validate Selected" name="btn_validate_selected" type="object" class="btn btn-primary"/>
+					<button string="Process Selected" name="btn_process_selected" type="object" class="btn btn-primary"/>
+				</header>
+				<field name="transaction_id" optional="hide"/>
+				<field name="transaction_ref" optional="show"/>
+				<field name="date" optional="show"/>
+				<field name="timestamp" optional="hide"/>
+				<field name="business_date" optional="hide"/>
+				<field name="order_id" optional="hide"/>
+				<field name="warehouse_code" optional="hide"/>
+				<field name="warehouse_name" optional="show"/>
+				<field name="shift" optional="hide"/>
+				<field name="pump" optional="hide"/>
+				<field name="sale_type" optional="show"/>
+				<field name="customer_code" optional="hide"/>
+				<field name="customer_name" optional="hide"/>
+				<field name="location_code" optional="hide"/>
+				<field name="location_name" optional="hide"/>
+				<field name="card_number" optional="hide"/>
+				<field name="booklet_code" optional="hide"/>
+				<field name="product_code" optional="hide"/>
+				<field name="product_name" optional="show"/>
+				<field name="qty" optional="show" sum="Total Quantity"/>
+				<field name="unit_price" optional="show"/>
+				<field name="total_price" optional="show" sum="Total Price"/>
+				<field name="vehicle_plate" optional="hide"/>
+				<field name="employee_code" optional="hide"/>
+				<field name="smart_invoice_indicator" optional="hide"/>
+				<field name="source" optional="hide"/>
+				<field name="error_tag_ids" optional="show" invisible="not with_error" widget="many2many_tags" options="{'color_field': 'color'}"/>
+				
+				<field name="warehouse_id" optional="hide"/>
+				<field name="partner_id" optional="hide"/>
+				<field name="employee_id" optional="hide"/>
+				<field name="journal_id" optional="hide"/>
+				<field name="product_id" optional="hide"/>
+				<field name="sale_order_id" optional="hide"/>
+				<field name="company_id" optional="show" groups="base.group_multi_company"/>
+				
+				<field name="currency_id" column_invisible="True"/>
+				<field name="with_error" column_invisible="True"/>
+				<field name="processed" column_invisible="True"/>
+				<field name="ignored" column_invisible="True"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="retail_sale_form" model="ir.ui.view">
+		<field name="name">retail.sale.form</field>
+		<field name="model">retail.sale</field>
+		<field name="arch" type="xml">
+			<form string="Retail Sale" create="false" edit="false" delete="false">
+				<field name="currency_id" invisible="True"/>
+				<field name="processed" invisible="True"/>
+				<field name="with_error" invisible="True"/>
+				
+				<sheet>
+					<group>
+						<group colspan="2">
+							<field name="order_id" invisible="not order_id"/>
+						</group>
+						<group>
+							<field name="transaction_id"/>
+							<field name="transaction_ref"/>
+							<field name="warehouse_code"/>
+							<field name="shift"/>
+							<field name="sale_type"/>
+							<field name="customer_code"/>
+							<field name="location_code"/>
+							<field name="product_code"/>
+							<field name="qty"/>
+							<field name="booklet_code"/>
+							<field name="employee_code"/>
+							<field name="vehicle_plate"/>
+							<field name="vat_code"/>
+							<field name="smart_invoice_indicator" invisible="not smart_invoice_indicator"/>
+							<field name="smart_invoice_code" invisible="not smart_invoice_indicator"/>
+						</group>
+						<group>
+							<field name="source"/>
+							<field name="business_date"/>
+							<field name="date"/>
+							<field name="timestamp"/>
+							<field name="warehouse_name"/>
+							<field name="pump"/>
+							<field name="card_number"/>
+							<field name="customer_name"/>
+							<field name="location_name"/>
+							<field name="product_name"/>
+							<field name="unit_price"/>
+							<field name="total_price"/>
+							<field name="discount"/>
+							<field name="fleet_cust_code"/>
+							<field name="company_id" options="{'no_open': True}" groups="base.group_multi_company"/>
+						</group>
+					</group>
+					<group string="Computation Error" invisible="processed or not with_error">
+						<field name="error_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+						<field name="comp_error_message"/>
+					</group>
+					<group invisible="not processed">
+						<group>
+							<field name="warehouse_id"/>
+							<field name="employee_id"/>
+							<field name="journal_id"/>
+						</group>
+						<group>
+							<field name="partner_id"/>
+							<field name="sale_order_id"/>
+							<field name="product_id"/>
+							<field name="company_id" groups="base.group_multi_company"/>
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="retail_sale_action" model="ir.actions.act_window">
+		<field name="name">All Retail Sales</field>
+		<field name="res_model">retail.sale</field>
+		<field name="view_mode">list,pivot,form</field>
+		<field name="context">{'search_default_groupby_warehouse_id': 1, 'search_default_groupby_date': 1}</field>
+	</record>
+	
+	<record id="retail_sale_pending_action" model="ir.actions.act_window">
+		<field name="name">Pending Retail Sales</field>
+		<field name="res_model">retail.sale</field>
+		<field name="view_mode">list,pivot,form</field>
+		<field name="context">{'search_default_filter_not_processed': 1, 'search_default_filter_not_ignored': 1}</field>
+	</record>
+	
+</odoo>

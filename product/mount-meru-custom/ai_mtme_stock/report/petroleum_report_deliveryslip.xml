@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+	<template id="report_delivery_slip_petrol_document">
+		<t t-call="web.basic_layout">
+			<t t-set="o" t-value="o.with_context(lang=lang)"/>
+			<t t-set="picking" t-value="o.picking_id.with_context(lang=lang)"/>
+			<t t-set="company" t-value="o.company_id"/>
+			<t t-set="fuel_parameter" t-value="picking.get_fuel_parameter(o.product_id.id)"/>
+			<t t-foreach="[1,2,3]" t-as="copy_number">
+				<div class="meru-page page border border-dark" style="page-break-after: always;">
+					<div class="header-section row" style="padding: 3px;">
+						<div class="col-4">
+							<div name="company_address" class="float-start mb4">
+								<ul class="list-unstyled" name="company_address_list">
+									<li t-if="company.is_company_details_empty"><span t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'>
+										<div class="bg-light border-1 rounded h-100 d-flex flex-column align-items- justify-content-center p-4 w-100 opacity-100 text-muted text-center">
+											<strong>Company address block</strong>
+											<div>Contains the company address.</div>
+										</div>
+									</span></li>
+									<li t-else="">
+										<span t-field="company.company_details">
+											<div class="bg-light border-1 rounded h-100 d-flex flex-column align-items-center justify-content-center p-4 w-100 opacity-100 text-muted text-center">
+												<strong>Company details block</strong>
+												<div>Contains the company details.</div>
+											</div>
+										</span>
+									</li>
+									<li t-if="not forced_vat"/>
+									<li t-else="">
+										<t t-out="company.country_id.vat_label or 'Tax ID'">Tax ID</t>:
+										<span t-out="forced_vat">US12345671</span>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-4 text-center">
+							<img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="margin-top: 1px; max-width: 148px;" alt="Logo"/>
+						</div>
+						<div class="col-4">
+						</div>
+					</div>
+					
+					<div class="row" style="padding: 3px; margin-bottom: 5px;">
+						<div class="col-8">
+							<table class="table table-borderless" style="width: 390px; border: 0; padding: 0; margin: 0;">
+								<tr style="border: 0; padding: 0; margin: 0;">
+									<td style="border: 0; padding: 0; margin: 0;">
+										<strong>Destination:</strong>
+									</td>
+									<td style="width: 99%; border: 0; padding: 0; margin: 0;">
+										<div style="padding-left: 3px;">
+											<t t-if="picking.picking_type_code in ('incoming', 'internal')">
+												<span t-if="picking.location_dest_id.warehouse_id.code" t-field="picking.location_dest_id.warehouse_id.code"/><span t-if="picking.location_dest_id.warehouse_id.code">-</span><span t-field="picking.location_dest_id.warehouse_id.name"/>
+											</t>
+											<t t-elif="picking.partner_id">
+												<span t-field="picking.partner_id.name"/>
+												<br/>
+												<span t-out="picking.partner_id._get_address()"/>
+											</t>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="col-4" style="text-align: right;">
+							<p><strong>POD Number:</strong> <span t-field="picking.name"/></p>
+						</div>
+					</div>
+					
+					<table class="table table-borderless table-section mb-0">
+						<tbody>
+							<tr>
+								<td style="text-align: center;" class="border border-dark">
+									<h4 t-if="copy_number == 1">PROOF OF DELIVERY - MAIN</h4>
+									<h4 t-if="copy_number == 2">PROOF OF DELIVERY - TRANSPORT</h4>
+									<h4 t-if="copy_number == 3">PROOF OF DELIVERY - CLIENT</h4>
+									<div t-if="picking.petroleum_slip_print_count > 1">
+										<strong>(DUPLICATE)</strong>
+									</div>
+									<div t-else="">
+										<strong>(ORIGINAL)</strong>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+					
+					<!-- Tank Truck Details -->
+					<div class="section-title">1. TANK TRUCK DETAILS</div>
+					<table class="table table-borderless table-section">
+						<tbody>
+							<tr>
+								<td><strong>Truck No:</strong></td><td> <span t-field="picking.x_studio_vehicle_no">AJE 6754</span></td>
+								<td><strong>Driver Name:</strong></td><td> <span t-field="picking.driver_name"/></td>
+							</tr>
+							<tr>
+								<td><strong>Trailer No:</strong></td><td> <span t-field="picking.trailer_no">AJE6760</span></td>
+								<td><strong>Transporter Name:</strong></td><td><span t-field="picking.transporter_name">UNICORN LOGISTICS</span></td>
+							</tr>
+							<tr>
+								<td><strong>Depot:</strong></td><td><span t-out="picking.location_id.warehouse_id.code">ZP50</span></td>
+								<td><strong>CE20/PO/REF. No:</strong></td><td> 0</td>
+							</tr>
+							<tr>
+								<td><strong>TT Type:</strong></td><td> Local</td>
+								<td><strong>Asizing Certificate No:</strong></td><td> 0</td>
+							</tr>
+							<tr>
+								<td><strong>TT In Time:</strong></td><td><span t-field="picking.tt_in_time" t-options='{"widget": "float_time"}'>07:00:00</span></td>
+								<td><strong>TT Out Time:</strong></td><td> <span t-field="picking.tt_out_time" t-options='{"widget": "float_time"}'>11:00:00</span></td>
+							</tr>
+							<tr>
+								<td><strong>Loaded From:</strong></td><td><span t-out="picking.location_id.warehouse_id.name">Lusaka</span></td>
+								<td></td><td></td>
+							</tr>
+						</tbody>
+					</table>
+		
+					<!-- D-Note Details -->
+					<div class="section-title">2. D-NOTE DETAILS</div>
+					<table class="table table-borderless table-section">
+						<tbody>
+							<tr>
+								<td><strong>D-Note Date:</strong></td><td><span t-out="picking.date_done">2024-07-11 00:00:00</span></td>
+								<td><strong>D-Note No:</strong></td><td> <span t-out="picking.name">83976055</span></td>
+							</tr>
+							<tr>
+								<td><strong>Product:</strong></td><td><span t-field="o.product_id">Customizable Desk</span></td>
+								<td><strong>Density @20°C:</strong></td><td><span t-out="fuel_parameter.density_in or ''">0.83</span></td>
+							</tr>
+							<tr>
+								<td><strong>D-Note QTY (lts):</strong></td>
+								<td>
+									<span t-field="o.quantity">3.00</span>
+								</td>
+								<td><strong>D-Note Qty (lts) @20°C:</strong></td><td><span t-out="fuel_parameter.volume_in or ''">12079.00</span></td>
+							</tr>
+							<tr>
+								<td><strong>Type of Load:</strong></td><td> Local</td>
+								<td><strong>D-Note Temp:</strong></td><td><span t-out="fuel_parameter.temperature_in or ''">22.00</span></td>
+							</tr>
+						</tbody>
+					</table>
+		
+					<div class="section-title">3. QUALITY &amp; QUANTITY DETAILS</div>
+					<table class="table table-borderless table-section">
+						<tbody>
+							<tr>
+								<td><strong>Offloading Start Time:</strong></td><td> <span t-out="picking.offloading_start_time" t-options='{"widget": "float_time"}'>08:00:00</span></td>
+								<td><strong>Offloading End Time:</strong></td><td> <span t-out="picking.offloading_end_time" t-options='{"widget": "float_time"}'>10:00:00</span></td>
+							</tr>
+							<tr>
+								<td><strong>Observed Temp °C:</strong></td><td><span t-out="fuel_parameter.temperature_out or ''">26</span></td>
+								<td><strong>Observed Density g/ml:</strong></td><td><span t-out="fuel_parameter.density_out or ''">0.830</span></td>
+							</tr>
+							<tr>
+								<td><strong>Density @20°C g/ml:</strong></td><td><span t-out="fuel_parameter.density_out or ''">0.830</span></td>
+								<td><strong>Topup Qty (lts):</strong></td><td><span t-out="o.product_uom_qty - o.quantity">0.00</span></td>
+							</tr>
+							<tr>
+								<td><strong>Received Qty (lts):</strong></td><td> <span t-field="o.quantity">12079.00</span></td>
+								<td><strong>Received Qty @20°C (lts):</strong></td><td><span t-out="fuel_parameter.volume_out or ''">11921.00</span></td>
+							</tr>
+							<tr>
+								<td><strong>Water Presence:</strong></td><td> No</td>
+								<td><strong>Transit Loss (lts):</strong></td><td> 0.00</td>
+							</tr>
+							<tr>
+								<td><strong>Remarks:</strong></td><td> NIL</td>
+								<td></td><td></td>
+							</tr>
+						</tbody>
+					</table>
+		
+					<!-- Signatures Section -->
+					<div class="row p-3 mt-3 mb-1">
+						<div class="col-3">
+							<p><strong>Station Stamp:</strong></p>
+						</div>
+						<div class="col-9">
+							<p><strong>Driver Name:</strong> <span t-field="picking.driver_name"> CHARLES </span></p>
+							<p>Driver Sign: __________________________</p>
+							<p><strong>SM/SS Name:</strong> <span t-field="picking.sm_ss_name">MULEYA</span></p>
+							<p>SM/SS Sign: __________________________</p>
+						</div>
+					</div>
+				</div>
+			</t>
+		</t>
+	</template>
+	
+	<template id="petroleum_delivery_slip_report">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-call="ai_mtme_stock.report_delivery_slip_petrol_document" t-lang="o.picking_id._get_report_lang()"/>
+			</t>
+		</t>
+	</template>
+	
+	<record id="paperformat_petroleum_delivery_slip" model="report.paperformat">
+		<field name="name">A4 - Petroleum Delivery Slip</field>
+		<field name="default" eval="True"/>
+		<field name="format">A4</field>
+		<field name="page_height">0</field>
+		<field name="page_width">0</field>
+		<field name="orientation">Portrait</field>
+		<field name="margin_top">10</field>
+		<field name="margin_bottom">10</field>
+		<field name="margin_left">1</field>
+		<field name="margin_right">1</field>
+		<field name="header_line" eval="False"/>
+		<field name="header_spacing">20</field>
+		<field name="dpi">90</field>
+		<field name="print_page_height">290</field>
+	</record>
+
+	<record id="action_report_delivery_slip_petroleum" model="ir.actions.report">
+		<field name="name">Petroleum Delivery Slip</field>
+		<field name="model">stock.picking</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">ai_mtme_stock.petroleum_delivery_slip_report</field>
+		<field name="report_file">ai_mtme_stock.petroleum_delivery_slip_report</field>
+		<field name="print_report_name">'Petroleum Delivery Slip - %s - %s' % (object.partner_id.name or '', object.name)</field>
+		<field name="binding_model_id" ref="model_stock_picking"/>
+		<field name="paperformat_id" ref="ai_mtme_stock.paperformat_petroleum_delivery_slip"/>
+		<field name="binding_type">report</field>
+	</record>
+	
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="mrp_bom_form_view" model="ir.ui.view">
+		<field name="name">mrp.bom.form</field>
+		<field name="model">mrp.bom</field>
+		<field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="1"/>
+				<field name="zm_bom_reported" invisible="1"/>
+			</xpath>
+			<xpath expr="//div[@name='button_box']" position="inside">
+				<button name="btn_zm_report_bom" help="Report to Smart Invoice" type="object" class="oe_stat_button" icon="fa-gear" invisible="not zm_cis_active or zm_bom_reported">
+					<div class="o_stat_info">
+						<span class="o_stat_text">Report To SI</span>
+					</div>
+				</button>
+				<button name="btn_zm_report_bom" help="Force report to Smart Invoice" type="object" class="oe_stat_button" icon="fa-gear" invisible="not zm_cis_active or not zm_bom_reported" confirm="This BoM was already reported to Smart Invoice. Want to force report it once again?">
+					<div class="o_stat_info">
+						<span class="o_stat_text">Force Report To SI</span>
+					</div>
+				</button>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

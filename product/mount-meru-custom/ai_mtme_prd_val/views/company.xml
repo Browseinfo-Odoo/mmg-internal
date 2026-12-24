@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="ai_retrospective_cogs_view_company_form" model="ir.ui.view">
+		<field name="name">ai_retrospective_cogs.res.company.form</field>
+		<field name="model">res.company</field>
+		<field name="inherit_id" ref="ai_retrospective_cogs.view_company_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//page[@name='daily_stock_valuation_page']" position="replace"/>
+		</field>
+	</record>
+	
+	<record id="ai_mtme_base_view_company_form" model="ir.ui.view">
+		<field name="name">ai_mtme_base.res.company.form</field>
+		<field name="model">res.company</field>
+		<field name="inherit_id" ref="ai_mtme_base.view_company_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//group[@name='company_confs']" position="inside">
+				<group string="Product Valuation + COGS Rerun">
+					<field name="day_val_product_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Leave blank for all company products to be evaulated."/>
+					<field name="last_prd_val_date"/>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

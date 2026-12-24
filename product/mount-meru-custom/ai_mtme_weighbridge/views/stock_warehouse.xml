@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_warehouse_tree" model="ir.ui.view">
+		<field name="name">stock.warehouse.weighbridge.list</field>
+		<field name="model">stock.warehouse</field>
+		<field name="inherit_id" ref="stock.view_warehouse_tree"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='partner_id']" position="after">
+				<field name="weighbridge_account_id" optional="hide" groups="stock.group_stock_manager"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="view_warehouse" model="ir.ui.view">
+		<field name="name">stock.warehouse.weighbridge.form</field>
+		<field name="model">stock.warehouse</field>
+		<field name="inherit_id" ref="stock.view_warehouse"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='partner_id']" position="after">
+				<field name="weighbridge_account_id" domain="[('company_id','=',company_id),('state','=','active')]" options="{'no_create': True, 'no_open': True}" groups="stock.group_stock_manager"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+zm_cis_sale_all_access,zm.cis.sale.all.access,model_zm_cis_sale,,1,0,0,0
+
+zm_cis_purchase_all_access,zm.cis.purchase.all.access,model_zm_cis_purchase,base.group_user,1,0,0,0
+
+account_manager_access_register_new_branch_wizard,account.zm.register.new.branch.wizard,zm_cis.model_zm_register_new_branch_wizard,account.group_account_manager,1,1,1,1
+
+zm_cis_branch_sale_rep_all_access,zm.cis.branch.sale.rep.all.access,model_zm_cis_branch_sale_rep,base.group_user,1,0,0,0

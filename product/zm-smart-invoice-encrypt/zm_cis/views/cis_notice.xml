@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_notice_tree" model="ir.ui.view">
+        <field name="name">zm.cis.notice.tree</field>
+        <field name="model">zm.cis.notice</field>
+        <field name="arch" type="xml">
+            <list string="Smart Invoice Notices">
+                <field name="title"/>
+                <field name="noticeNo"/>
+                <field name="bhfId"/>
+            </list>
+        </field>
+    </record>
+	
+	<record id="zm_cis_notice_form" model="ir.ui.view">
+	    <field name="name">zm.cis.notice.form</field>
+	    <field name="model">zm.cis.notice</field>
+	    <field name="arch" type="xml">
+	        <form string="Smart Invoice Notice">
+	            <sheet>
+	                <group col="4">
+	                	<field name="noticeNo"/>
+	                	<field name="bhfId"/>
+	                    <field name="title" colpsna="4"/>
+	                    <field name="cont" colpsna="4"/>
+	                    <field name="dtlUrl" colpsna="4" widget="url"/>
+	                    <field name="regrNm"/>
+	                    <field name="regDt"/>
+	                    <field name="resultDt"/>
+	                </group>
+	            </sheet>
+	        </form>
+	    </field>
+	</record>
+	
+	<record id="zm_cis_notice_action" model="ir.actions.act_window">
+	    <field name="name">Smart Invoice Notices</field>
+	    <field name="res_model">zm.cis.notice</field>
+	    <field name="view_mode">list,form</field>
+	</record>
+    
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_picking_form" model="ir.ui.view">
+		<field name="name">stock.picking.weighbridge.form</field>
+		<field name="model">stock.picking</field>
+		<field name="inherit_id" ref="ai_mtme_stock.view_picking_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="weighbridge_active" invisible="True"/>
+				<field name="weighbridge_code" invisible="True"/>
+				<field name="weighbridge_ticket_ids" invisible="True"/>
+				<field name="weighbridge_sync" invisible="True"/>
+			</xpath>
+			<xpath expr="//div[@name='button_box']" position="inside">
+				<button help="Force report delivery to weighbridge" name="btn_force_report_to_weighbridge" type="object" class="oe_stat_button" icon="fa-gear" invisible="not weighbridge_active or not weighbridge_sync or state in ('draft', 'done', 'cancel')">
+	                <div class="o_stat_info">
+	                    <span class="o_stat_text">Report To Weighbridge</span>
+	                </div>
+	            </button>
+				<button help="Requests sent to the weighbridge for this delivery" name="action_view_weighbridge_sync_logs" type="object" class="oe_stat_button" icon="fa-list" invisible="not weighbridge_active and not weighbridge_code" groups="stock.group_stock_manager">
+	                <div class="o_stat_info">
+	                    <span class="o_stat_text">Weighbridge Logs</span>
+	                </div>
+	            </button>
+			</xpath>
+			
+			<xpath expr="//field[@name='backorder_id']/../field[@name='weight_expected']" position="after">
+				<field name="weight_final" invisible="not weighbridge_ticket_ids"/>
+			</xpath>
+			<xpath expr="//field[@name='backorder_id']/../field[@name='weight_uom_id']" position="after">
+				<field name="weight_difference" invisible="not weighbridge_ticket_ids"/>
+			</xpath>
+			
+			<xpath expr="//field[@name='date_deadline']/.." position="inside">
+				<field name="weighbridge_sync" invisible="(not weighbridge_active or (picking_type_code == 'internal' and not weighbridge_code) or state == 'cancel' )" readonly="state in ('done', 'cancel')" groups="ai_mtme_weighbridge.can_change_records_sync_group"/>
+			</xpath>
+			<xpath expr="//group[@name='other_infos']" position="inside">
+				<field name="weighbridge_code" invisible="not weighbridge_code"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

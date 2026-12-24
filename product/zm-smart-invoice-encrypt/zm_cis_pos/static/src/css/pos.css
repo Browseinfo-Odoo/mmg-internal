@@ -1,0 +1,9 @@
+
+.pos .sdc_qrcode > img{
+	display: block;
+    margin: 0 auto;
+}
+
+.pos .white_space_separator{
+	height: 3px;
+}

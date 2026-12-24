@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_picking_form" model="ir.ui.view">
+		<field name="name">effective.date.change</field>
+		<field name="model">stock.picking</field>
+		<field name="inherit_id" ref="stock.view_picking_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="effective_date_warning" invisible="True"/>
+			</xpath>
+			
+			<xpath expr="//button[@name='button_validate'][1]" position="attributes">
+				<attribute name="context">{'make_effective_date_done_set_check': True}</attribute>
+			</xpath>
+			<xpath expr="//button[@name='button_validate'][2]" position="attributes">
+				<attribute name="context">{'make_effective_date_done_set_check': True}</attribute>
+			</xpath>
+			
+			<xpath expr="/form/sheet/div[hasclass('oe_title')]" position="after">
+				<div style="text-align: center; margin: 20px 0;" class="alert alert-warning" role="alert" invisible="not effective_date_warning">
+					The actual delivery/received date is set in the <b>past</b>! Please make sure this date is correct before validating the picking.
+				</div>
+			</xpath>
+			<xpath expr="//field[@name='date_done']" position="after">
+				<field name="effective_date_done" readonly="state == 'done'" options="{'warn_future': true}"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

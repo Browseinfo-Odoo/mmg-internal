@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_tax_tree" model="ir.ui.view">
+        <field name="name">account.tax.tree</field>
+        <field name="model">account.tax</field>
+		<field name="inherit_id" ref="account.view_tax_tree"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='company_id']" position="after">
+				<field name="zm_tax_type_code" optional="hide"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="view_tax_form" model="ir.ui.view">
+        <field name="name">account.tax.form</field>
+        <field name="model">account.tax</field>
+		<field name="inherit_id" ref="account.view_tax_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="True"/>
+				<field name="zm_tax_type_key" invisible="True"/>
+			</xpath>
+			<xpath expr="//page[@name='advanced_options']" position="inside">
+				<group string="Smart Invoice Configurations" invisible="not zm_cis_active">
+					<field name="zm_cis_tax_id" string="VAT/TOT Tax" options="{'no_open': True, 'no_create': True}" invisible="zm_cis_ipl_id or zm_cis_tl_id or zm_cis_excise_id"/>
+					<field name="zm_cis_ipl_id" string="Insurance Premium Levy" options="{'no_open': True, 'no_create': True}" invisible="zm_cis_tax_id or zm_cis_tl_id or zm_cis_excise_id"/>
+					<field name="zm_cis_tl_id" string="Tourism Levy" options="{'no_open': True, 'no_create': True}" invisible="zm_cis_tax_id or zm_cis_ipl_id or zm_cis_excise_id"/>
+					<field name="zm_cis_excise_id" string="Excise Duties" options="{'no_open': True, 'no_create': True}" invisible="zm_cis_tax_id or zm_cis_ipl_id or zm_cis_tl_id"/>
+					<field name="zm_tax_type_key" invisible="not zm_tax_type_key" groups="base.group_no_one"/>
+					<field name="zm_tax_type_code" string="Tax Code" invisible="not zm_tax_type_code" groups="base.group_no_one"/>
+					<field name="zm_lpo_tax" invisible="not zm_tax_type_code" groups="base.group_no_one"/>
+					<field name="zm_export_tax" invisible="not zm_tax_type_code" groups="base.group_no_one"/>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="purchase_order_form" model="ir.ui.view">
+        <field name="name">view.purchase.form.mtme.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="ai_mtme_purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="department_id" invisible="not user_id" options="{'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

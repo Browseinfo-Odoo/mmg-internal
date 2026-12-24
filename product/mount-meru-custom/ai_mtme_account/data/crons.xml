@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    
+  	<record id="invoices_interest_amount_calc_cron" model="ir.cron">
+        <field name="name">Invoices Interest Amount Computation</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=2, minute=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_invoices_interest_amount_update()</field>
+    </record>
+	
+	<record id="payment_post_notification_check_cron" model="ir.cron">
+        <field name="name">Post Dated Check Notification</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=12, minute=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_post_notification_check()</field>
+    </record>
+	
+</odoo>

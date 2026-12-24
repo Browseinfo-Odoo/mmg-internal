@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+	<record id="zm_cis_customs_declaration_search" model="ir.ui.view">
+		<field name="name">zm.cis.customs.declaration.search</field>
+        <field name="model">zm.cis.customs.declaration</field>
+        <field name="arch" type="xml">
+        	<search string="Zambia Customs Declarations">
+				<field name="dcl_no"/>
+				<field name="dcl_de"/>
+				<field name="picking_id"/>
+				<field name="company_id" groups="base.group_multi_company"/>
+				<group  expand='0' string='Group by...'>
+                   	<filter string='State' name="group_by_state" context="{'group_by': 'state'}"/>
+				</group>
+            </search>
+        </field>
+    </record>
+    
+    <record id="zm_cis_customs_declaration_tree" model="ir.ui.view">
+        <field name="name">zm.cis.customs.declaration.tree</field>
+        <field name="model">zm.cis.customs.declaration</field>
+        <field name="arch" type="xml">
+            <list string="Zambia Customs Declarations" create="false" delete="false" decoration-muted="state == 'pending'">
+                <field name="dcl_no"/>
+                <field name="dcl_de"/>
+                <field name="import_prd_ids"/>
+                <field name="picking_id"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    
+	<record id="zm_cis_customs_declaration_form" model="ir.ui.view">
+	    <field name="name">zm.cis.customs.declaration.form</field>
+	    <field name="model">zm.cis.customs.declaration</field>
+	    <field name="arch" type="xml">
+	        <form string="Zambia Customs Declaration" create="false" delete="false">
+	        	<field name="company_id" invisible="True"/>
+	        	
+	            <header>
+	                <button string="Update Import Items" name="btn_update_import_items" type="object" class="oe_highlight" invisible="state == 'done'"/>
+	            	<field name="state" widget="statusbar" statusbar_visible="pending,done" statusbar_colors='{"pending":"blue","done":"black"}'/>
+	            </header>
+	            <sheet string="Customs Declaration">
+	            	<table style="width: 100%;">
+	            		<tr>
+	            			<td>
+	            				<label for="dcl_no" style="font-weight: bold;"/>
+	            				<h1><field name="dcl_no"/></h1>
+	            			</td>
+	            			<td style="float: right;">
+	            				<label for="dcl_de" style="font-weight: bold; display: block; text-align: right;"/>
+	            				<h1><field name="dcl_de"/></h1>
+	            			</td>
+	            		</tr>
+	            		<tr>
+	            			<td>
+	            				<div groups="base.group_multi_company">
+	             				<label for="company_id" style="font-weight: bold;"/>
+	             				<h2><field name="company_id" options='{"no_open":True}'/></h2>
+	            				</div>
+	            			</td>
+	            			<td style="float: right;">
+	            				<label for="result_dt" style="font-weight: bold; display: block; text-align: right;"/>
+	            				<h2><field name="result_dt"/></h2>
+	            			</td>
+	            		</tr>
+	            	</table>
+	            	
+	            	<div style="text-align: center; margin: 20px 0;" class="alert alert-warning" role="alert" invisible="state != 'done' or picking_state in ('done', 'cancel')">
+	                    The custom declaration has been reported to Smart Invoice but the incoming shipment is still not validated. Please do so to complete the custom declaration process and update the stock levels of the received imported stock.
+	                </div>
+	            	
+	            	<group col="4">
+	            		<field name="spplr_nm"/>
+	            		<field name="agnt_nm"/>
+	            		<field name="orgn_nat_id" options='{"no_open":True}'/>
+	            		<field name="expt_nat_id" options='{"no_open":True}'/>
+	            		<field name="picking_id"/>
+	            		<field name="picking_state" invisible="state != 'done'"/>
+	            	</group>
+	            	<group>
+	            		<field name="import_prd_ids" nolabel="1" colspan="2">
+	            			<list string="Import Items" create="false" delete="false">
+				                <field name="item_nm"/>
+				                <field name="hs_cd"/>
+				                <field name="qty" sum="Product Total Quantity"/>
+				                <field name="qty_unit_id" options='{"no_open":True}'/>
+				                <field name="tot_wt" sum="Total Gross Weight"/>
+				                <field name="net_wt" sum="Total Net Weight"/>
+		                       	<field name="invc_fcur_amt" string="Inv. Amount" sum="Total Inv. Amount"/>
+				            	<field name="invc_fcur_id" invisible="1"/>
+				            	<field name="import_state_id"/>
+			            	</list>
+		            		<form string="Import Item">
+				            	<sheet>
+				            		<group>
+				            			<group>
+				            				<field name="item_nm"/>
+				            				<field name="item_seq"/>
+				            				<field name="qty"/>
+				            				<field name="pkg"/>
+				            				<field name="dcl_no"/>
+				            				<field name="orgn_nat_id" options="{'no_open': True}"/>
+				            				<field name="tot_wt"/>
+				            				<field name="spplr_nm"/>
+				            				<field name="invc_fcur_amt"/>
+				            				<field name="invc_fcur_excrt"/>
+				            			</group>
+				            			<group>
+				            				<field name="hs_cd"/>
+				            				<field name="task_cd"/>
+				            				<field name="qty_unit_id"/>
+				            				<field name="pkg_unit_id"/>
+				            				<field name="dcl_de"/>
+				            				<field name="expt_nat_id" options="{'no_open': True}"/>
+				            				<field name="net_wt"/>
+				            				<field name="agnt_nm"/>
+				            				<field name="invc_fcur_id" options="{'no_open': True}"/>
+				            			</group>
+				            		</group>
+					             	
+					             	<group invisible="not import_state_id">
+					             		<group>
+					             			<field name="product_id" readonly="1"/>
+					             			<field name="product_code" readonly="1"/>
+					             			<field name="import_remark" readonly="1"/>
+					             		</group>
+					             		<group>
+					             			<field name="zm_cis_class_id" readonly="1"/>
+					             			<field name="import_state_id" readonly="1"/>
+					             		</group>
+					             	</group>
+								</sheet>
+			            	</form>
+						</field>
+					</group>
+				</sheet>
+		        <chatter/>
+	        </form>
+	    </field>
+	</record>
+	
+	<record id="zm_cis_import_item_tree" model="ir.ui.view">
+	    <field name="name">zm.cis.import.item.tree</field>
+	    <field name="model">zm.cis.import.item</field>
+	    <field name="arch" type="xml">
+	        <list string="Import Items" create="false" delete="false">
+	        	<field name="declaration_id"/>
+	            <field name="item_nm"/>
+	            <field name="hs_cd"/>
+	            <field name="qty" sum="Product Total Quantity"/>
+	            <field name="qty_unit_id"/>
+	            <field name="tot_wt" sum="Total Gross Weight"/>
+	            <field name="net_wt" sum="Total Net Weight"/>
+	            <field name="invc_fcur_amt" string="Inv. Amount" sum="Total Inv. Amount"/>
+	        	<field name="invc_fcur_id" invisible="1"/>
+	        </list>
+	    </field>
+	</record>
+	
+	<record id="zm_cis_customs_declaration_action" model="ir.actions.act_window">
+	    <field name="name">Zambia Customs Import Declarations</field>
+	    <field name="res_model">zm.cis.customs.declaration</field>
+	    <field name="view_mode">list,form</field>
+	</record>
+    
+</odoo>

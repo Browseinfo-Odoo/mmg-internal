@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <menuitem name="Retail Sales" id="retail_sale_parent_menu" parent="sale.sale_order_menu" sequence="100"/>
+      <menuitem name="Pending Transactions" action="retail_sale_pending_action" id="retail_sale_pending_menu" parent="retail_sale_parent_menu" sequence="10"/>
+      <menuitem name="All Transactions" action="retail_sale_action" id="retail_sale_all_menu" parent="retail_sale_parent_menu" sequence="20"/>
+	  <menuitem name="Import" action="upload_retail_sales_wizard_action" id="upload_retail_sales_wizard_menu" parent="retail_sale_parent_menu" sequence="30"/>
+	  <menuitem name="Fail Request Logs" action="retail_sale_request_log_action" id="retail_sale_request_log_menu" parent="retail_sale_parent_menu" sequence="40" groups="base.group_no_one"/>
+	
+	<menuitem name="Retail Sales" id="retail_sale_config_menu" parent="sale.menu_sale_config" sequence="100"/>
+	  <menuitem name="Error Tags" action="retail_sale_error_tag_action" id="retail_sale_error_tag_menu" parent="retail_sale_config_menu" sequence="10"/>
+	
+	<menuitem name="Localization Report" id="localization_report_config_menu" parent="account.menu_finance_configuration" sequence="110"/>
+	  <menuitem name="Retail Sales Report Block" action="block_sale_localization_report_action" id="block_sale_localization_report_menu" parent="localization_report_config_menu" sequence="10"/>
+	
+</odoo>

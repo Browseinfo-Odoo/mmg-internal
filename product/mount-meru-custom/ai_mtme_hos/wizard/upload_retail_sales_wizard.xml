@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="upload_retail_sales_wizard_form" model="ir.ui.view">
+		<field name="name">upload.retail.sales.wizard.form</field>
+		<field name="model">upload.retail.sales.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<field name="state" invisible="True"/>
+				
+				<group invisible="state != '1'">
+					<field name="import_file" options="{'accepted_file_extensions': '.xlsx'}"/>
+				</group>
+				
+				<group string="Import Errors" invisible="state != '2'">
+					<field name="error_message" nolabel="1" colspan="2"/>
+				</group>
+				
+				<footer invisible="state != '1'">
+					<button string="Import File" name="btn_import_file" type="object" class="oe_highlight" data-hotkey="q"/>
+					<button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+				</footer>
+				
+				<footer invisible="state != '2'">
+					<button string="Done" class="oe_highlight" special="cancel" data-hotkey="x"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="upload_retail_sales_wizard_action" model="ir.actions.act_window">
+		<field name="name">Import Retail Sales</field>
+		<field name="res_model">upload.retail.sales.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+	
+</odoo>

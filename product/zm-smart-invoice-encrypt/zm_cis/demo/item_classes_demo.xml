@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="cis_demo_item_class_3018150017" model="zm.cis.item.classification">
+	    <field name="itemClsCd">3018150017</field>
+		<field name="itemClsNm">Massage</field>
+		<field name="itemClsLvl">5</field>
+		<field name="taxTyCd">B</field>
+		<field name="mjrTgYn">Y</field>
+		<field name="useYn">Y</field>
+		<field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_item_class_50202203" model="zm.cis.item.classification">
+	    <field name="itemClsCd">50202203</field>
+		<field name="itemClsNm">Wine</field>
+		<field name="itemClsLvl">4</field>
+		<field name="taxTyCd"></field>
+		<field name="mjrTgYn"></field>
+		<field name="useYn">Y</field>
+		<field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_item_class_5020220301" model="zm.cis.item.classification">
+	    <field name="itemClsCd">5020220301</field>
+		<field name="itemClsNm">Red Wine</field>
+		<field name="itemClsLvl">5</field>
+		<field name="taxTyCd">B</field>
+		<field name="mjrTgYn">N</field>
+		<field name="useYn">Y</field>
+		<field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_item_class_7814150001" model="zm.cis.item.classification">
+	    <field name="itemClsCd">7814150001</field>
+		<field name="itemClsNm">Relocations services</field>
+		<field name="itemClsLvl">5</field>
+		<field name="taxTyCd">B</field>
+		<field name="mjrTgYn">N</field>
+		<field name="useYn">N</field>
+		<field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_item_class_5020230500" model="zm.cis.item.classification">
+	    <field name="itemClsCd">5020230500</field>
+		<field name="itemClsNm">Fresh juice</field>
+		<field name="itemClsLvl">5</field>
+		<field name="taxTyCd">B</field>
+		<field name="mjrTgYn">N</field>
+		<field name="useYn">Y</field>
+		<field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_item_class_1017170201" model="zm.cis.item.classification">
+	    <field name="itemClsCd">1017170201</field>
+		<field name="itemClsNm">Fungicides</field>
+		<field name="itemClsLvl">5</field>
+		<field name="taxTyCd">A</field>
+		<field name="mjrTgYn">N</field>
+		<field name="useYn">Y</field>
+		<field name="resultDt">20220901000000</field>
+	</record>
+	
+</odoo>

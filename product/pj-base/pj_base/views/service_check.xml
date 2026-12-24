@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="service_check_search" model="ir.ui.view">
+		<field name="name">service.check.search</field>
+		<field name="model">service.check</field>
+		<field name="arch" type="xml">
+			<search string="Service Check">
+				<field name="name"/>
+				<field name="url"/>
+				<filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+				<group expand="1" string="Group By">
+					<filter string="Contact" name='group_by_partner_ids' context="{'group_by':'partner_ids'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="service_check_list" model="ir.ui.view">
+		<field name="name">service.check.list</field>
+		<field name="model">service.check</field>
+		<field name="arch" type="xml">
+			<list string="Service Check" decoration-danger="state == 'inactive'">
+				<field name="name"/>
+				<field name="url"/>
+				<field name="state"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="service_check_form" model="ir.ui.view">
+		<field name="name">service.check.form</field>
+		<field name="model">service.check</field>
+		<field name="arch" type="xml">
+			<form string="Service Check">
+				<field name="active" invisible="True"/>
+				
+				<header>
+					<button name="btn_check" string="Perform Check" class="oe_highlight" type="object" invisible="not active"/>
+					<field name="state" widget="statusbar" invisible="not id"/>
+				</header>
+				<sheet>
+					<widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+					
+					<group>
+						<group>
+							<field name="name"/>
+						</group>
+						<group>
+							<field name="url" widget="url"/>
+						</group>
+					</group>
+					<group string="Contacts To Send Email">
+						<field name="partner_ids" nolabel="1" colspan="2" required="True">
+							<list>
+								<field name="name"/>
+								<field name="email"/>
+							</list>
+						</field>
+					</group>
+					<group string="Service Failure Logs">
+						<field name="log_ids" nolabel="1" colspan="2">
+							<list>
+								<field name="start_datetime"/>
+								<field name="end_datetime"/>
+								<field name="duration"/>
+							</list>
+						</field>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="service_check_action" model="ir.actions.act_window">
+		<field name="name">Service Checks</field>
+		<field name="res_model">service.check</field>
+		<field name="view_mode">list,form</field>
+		<field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new service check or check the ones archived
+            </p>
+        </field>
+	</record>
+	
+</odoo>

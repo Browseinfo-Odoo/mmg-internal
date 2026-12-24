@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="mm_in_report_purchaseorder_document" inherit_id="purchase_stock.report_purchaseorder_document" primary="True">
+		<xpath expr="//t[@t-set='address']" position="replace"/>
+		
+		<xpath expr="//t[@t-set='layout_document_title']" position="replace">
+			<t t-if="not o" t-set="o" t-value="doc"/>
+			<t t-set="company" t-value="o.company_id.sudo()"/>
+			
+			<t t-call="ai_mtme_base.mount_meru_external_header"/>
+			
+			<div class="mt-4" style="text-align: center; font-size: 32px;">
+				<strong>
+					<t t-if="o.state != 'cancel'">PURCHASE ORDER</t>
+					<t t-if="o.state == 'cancel'">CANCELLED PURCHASE ORDER</t>
+				</strong>
+			</div>
+			
+			<div class="mb-4 mt-4" style="font-size: 24px;">
+				<span>Purchase Order:</span> <span t-field="o.name"/>
+			</div>
+			
+			<div class="mb-4 row">
+				<div class="col-6">
+					<div>
+						<div><strong>Bill To:</strong></div>
+						<div t-field="o.company_id.partner_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+						<div><strong>GSTIN:</strong> <span t-field="o.company_id.partner_id.vat"/></div>
+					</div>
+				</div>
+				
+				<div class="col-6">
+					<div>
+						<div><strong>Bill From:</strong></div>
+						<div t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+						<div><strong>GSTIN:</strong> <span t-field="o.partner_id.vat"/></div>
+					</div>
+					
+					<div t-if="o.vendor_bank_account_id or o.dest_address_id" class="mt-4">
+						<div t-if="o.vendor_bank_account_id">
+							<div><strong>Vendor Bank Details:</strong></div>
+							<div><strong>Beneficiary Name:</strong> <span t-field="o.vendor_bank_account_id.partner_id.name"/></div>
+							<div><strong>Beneficiary Bank:</strong> <span t-field="o.vendor_bank_account_id.bank_id.name"/></div>
+							<div><strong>Account Number:</strong> <span t-field="o.vendor_bank_account_id.acc_number"/></div>
+							<div><strong>Branch:</strong> <span t-field="o.vendor_bank_account_id.branch_name"/></div>
+							<div><strong>IFSC:</strong> <span t-field="o.vendor_bank_account_id.ifsc_code"/></div>
+							<div><strong>Swift Code:</strong> <span t-field="o.vendor_bank_account_id.swift"/></div>
+						</div>
+						<div t-if="o.dest_address_id" t-att-class="'mt-4' if o.vendor_bank_account_id else ''">
+							<div><strong>Importer Details:</strong> <span t-field="o.dest_address_id.name"/><t t-if="o.dest_address_id.country_id">, <span t-field="o.dest_address_id.country_id.name"/></t></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</xpath>
+		
+		<xpath expr="//p[@t-field='o.date_approve']/.." position="attributes">
+			<attribute name="class">col-3 bm-2</attribute>
+		</xpath>
+		<xpath expr="//p[@t-field='o.date_planned']/.." position="attributes">
+			<attribute name="class">col-3 bm-2</attribute>
+		</xpath>
+		
+		<xpath expr="//div[@t-if='o.user_id']" position="replace"/>
+		
+		<xpath expr="//table[hasclass('o_main_table')]" position="replace">
+			<t t-set="sr_no" t-value="0"/>
+			<t t-set="any_discount" t-value="any(o.order_line.mapped('discount'))"/>
+			
+			<table style="page-break-inside: avoid;" class="o_has_total_table table o_main_table">
+				<thead style="display: table-row-group">
+					<tr>
+						<th name="th_counter" class="text-start" style="padding-left: 5px;"><strong>Sr.No.</strong></th>
+						<th name="th_prd_name" class="text-start"><strong>Product Name</strong></th>
+						<th name="th_description" class="text-start"><strong>Product Description</strong></th>
+						<th name="th_hsn_sac" class="text-start"><strong>HSN</strong></th>
+						<th name="th_taxes_perc" class="text-end" style="white-space: nowrap;"><strong>Tax %</strong></th>
+						<th name="th_taxes" class="text-end" style="white-space: nowrap;"><strong>Tax</strong></th>
+						<th name="th_quantity" class="text-end"><strong>Quantity</strong></th>
+						<th name="th_price_unit" class="text-end"><strong>Unit Price</strong></th>
+						<th name="th_discount" t-if="any_discount" class="text-end" style="white-space: nowrap;"><strong>Discount %</strong></th>
+						<th name="th_subtotal" class="text-end" style="padding-right: 5px;"><strong>Value</strong></th>
+					</tr>
+				</thead>
+				<tbody>
+					<t t-set="current_subtotal" t-value="0"/>
+					
+					<t t-foreach="o.order_line" t-as="line">
+						<t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+						
+						<tr t-att-class="'fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+							<t t-if="not line.display_type">
+								<t t-set="sr_no" t-value="sr_no + 1"/>
+								
+								<td id="sr_no" class="text-start">
+									<span style="padding-left: 5px;" t-out="sr_no"/>
+								</td>
+								<td id="prd_name" class="text-start">
+									<span t-field="line.product_id.name"/>
+								</td>
+								<td id="description" class="text-start">
+									<span t-field="line.name"/>
+								</td>
+								<td id="hsn_sac" class="text-start">
+									<span t-field="line.product_id.l10n_in_hsn_code"/>
+								</td>
+								<td id="tax_perc" class="text-start">
+									<span t-out="', '.join([tax.name for tax in line.taxes_id])"/>
+								</td>
+								
+								<td id="tax_amount" class="text-end">
+									<span t-field="line.price_tax" t-options='{"widget": "monetary", "display_currency": o.currency_id}' style="padding-right: 5px;"/>
+									<!--
+									<t t-foreach="line._get_tax_totals().get('subtotals', [])" t-as="tax_total">
+										<t t-foreach="tax_total.get('tax_groups', [])" t-as="tax_group">
+											<div style="white-space: nowrap;">
+												<span t-out="tax_group.get('group_name') + str(tax_group.get('tax_amount_currency'))"/>
+											</div>
+										</t>
+									</t>
+									 -->
+								</td>
+								<td id="quantity" class="text-end" style="white-space: nowrap;">
+									<span t-out="'{0:f}'.format(line.product_qty).rstrip('0').rstrip('.')"/>
+									<span t-field="line.product_uom.name" groups="uom.group_uom"/>
+									<span t-if="line.product_packaging_id">(<span t-field="line.product_packaging_qty" t-options='{"widget": "integer"}'/> <span t-field="line.product_packaging_id"/>)</span>
+								</td>
+								<td id="unit_price" class="text-end">
+									<span t-field="line.price_unit"/>
+								</td>
+								<td id="discount" class="text-end" t-if="any_discount">
+									<span class="text-align-bottom"><span t-out="'{0:g}'.format(line.discount)"/>%</span>
+								</td>
+								<td id="price_subtotal" class="text-end">
+									<span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}' style="padding-right: 5px;"/>
+								</td>
+							</t>
+							<t t-if="line.display_type == 'line_section'">
+								<td colspan="99" id="section"><span t-field="line.name"/></td>
+								<t t-set="current_section" t-value="line"/>
+								<t t-set="current_subtotal" t-value="0"/>
+							</t>
+							<t t-if="line.display_type == 'line_note'">
+								<td colspan="99" id="note">
+									<span t-field="line.name"/>
+								</td>
+							</t>
+						</tr>
+						<t t-if="current_section and (line_last or o.order_line[line_index+1].display_type == 'line_section')">
+							<tr class="is-subtotal text-end">
+								<td colspan="99" id="subtotal">
+									<strong class="mr16">Subtotal</strong>
+									<span t-out="current_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+								</td>
+							</tr>
+						</t>
+					</t>
+				</tbody>
+				
+			</table>
+		</xpath>
+		
+		<xpath expr="//p[@t-field='o.notes']" position="replace"/>
+		<xpath expr="//strong[contains(text(),'Payment Terms:')]" position="replace"/>
+		<xpath expr="//span[@t-field='o.payment_term_id']" position="replace"/>
+		
+		<xpath expr="//div[@id='total']" position="after">
+			<div class="mt-4"><strong>Amount in words:</strong> <span t-out="o.currency_id.amount_to_text((tax_totals or o.tax_totals)['total_amount'])"/></div>
+			
+			<div style="page-break-inside: avoid;">
+				<div style="margin-top: 1.5cm;" class="row">
+					<div class="col-8"/>
+					<div class="col-4">
+						<div><strong>For Mount Meru India Pvt Ltd</strong></div>
+						<div style="margin-top: 1.5cm;">*Sd/-</div>
+						<div>Authorized Signatory</div>
+					</div>
+				</div>
+				<div style="margin-top: 0.5cm;"><strong>*It is computer generated Purchase Order and therefore does not require any signature.</strong></div>
+			</div>
+			
+			<div style="page-break-inside: avoid; margin-top: 1.5cm;">
+				<div class="row" t-if="o.packing_and_forwarding">
+					<div class="col-3"><strong>Packing &amp; Forwarding:</strong></div>
+					<div class="col-9"><span t-field="o.packing_and_forwarding"/></div>
+				</div>
+				<div class="row" t-if="o.incoterm_id">
+					<div class="col-3"><strong>Delivery Terms (Incoterm):</strong></div>
+					<div class="col-9"><span t-field="o.incoterm_id.display_name"/></div>
+				</div>
+				<div class="row" t-if="o.incoterm_location">
+					<div class="col-3"><strong>Delivery Location:</strong></div>
+					<div class="col-9"><span t-field="o.incoterm_location"/></div>
+				</div>
+				<div class="row" t-if="o.payment_term_id">
+					<div class="col-3"><strong>Payment Terms:</strong></div>
+					<div class="col-9"><span t-field="o.payment_term_id"/></div>
+				</div>
+				<div class="row" t-if="o.notes">
+					<div class="col-3"><strong>Special Terms:</strong></div>
+					<div class="col-9"><span t-field="o.notes"/></div>
+				</div>
+			</div>
+			
+			<div t-if="o.standard_terms" t-field="o.standard_terms" style="page-break-inside: avoid; margin-top: 1.5cm;"/>
+		</xpath>
+		
+	</template>
+	
+	<template id="report_purchaseorder" inherit_id="purchase.report_purchaseorder">
+		<xpath expr="//t[@t-call='purchase.report_purchaseorder_document']" position="replace">
+			<t t-if="o.company_id.country_id.code == 'IN'">
+				<t t-set="avoid_external_layout_header" t-value="True"/>
+				<t t-set="avoid_external_layout_footer" t-value="True"/>
+				<t t-call="ai_mtme_purchase.mm_in_report_purchaseorder_document" t-lang="o.partner_id.lang"/>
+			</t>
+			<t t-else="">
+				<t t-set="avoid_external_layout_header" t-value="False"/>
+				<t t-set="avoid_external_layout_footer" t-value="False"/>
+				<t t-call="purchase.report_purchaseorder_document" t-lang="o.partner_id.lang"/>
+			</t>
+		</xpath>
+	</template>
+
+</odoo>

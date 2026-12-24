@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_stock_quant_tree_inventory_editable" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.list.editable</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="ai_stock_adj_approval.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/list" position="inside">
+        		<field name="can_approve" column_invisible="True"/>
+        		<field name="can_apply" column_invisible="True"/>
+            </xpath>
+            
+        	<xpath expr="/list/header/button[@name='btn_approve_all']" position="attributes">
+        		<attribute name="groups"></attribute>
+            </xpath>
+        	<xpath expr="/list/header/button[@name='btn_approve']" position="attributes">
+        		<attribute name="groups"></attribute>
+            </xpath>
+            <xpath expr="/list/header/button[@name='action_apply_all']" position="attributes">
+                <attribute name="groups"></attribute>
+            </xpath>
+            <xpath expr="/list/header/button[@name='stock.action_stock_inventory_adjustement_name']" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="type">object</attribute>
+                <attribute name="name">action_apply_inventory</attribute>
+            </xpath>
+			<xpath expr="/list/button[@name='btn_approve']" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">not can_approve</attribute>
+            </xpath>
+            <xpath expr="/list/button[@name='action_apply_inventory']" position="attributes">
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">not can_apply</attribute>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

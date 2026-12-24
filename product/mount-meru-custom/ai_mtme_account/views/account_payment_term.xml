@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_payment_term_form" model="ir.ui.view">
+        <field name="name">account.payment.term.form</field>
+        <field name="model">account.payment.term</field>
+        <field name="inherit_id" ref="account.view_payment_term_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='early_discount']/.." position="inside">
+                <field name="interest_charge" placeholder="No Interest Charge"/>
+                <field name="daily_fixed" invisible="interest_charge != 'daily_fixed'"  required="interest_charge == 'daily_fixed'"/>
+                
+                <label for="yearly_percentage" invisible="interest_charge != 'yearly_percentage'"/>
+                <div invisible="interest_charge != 'yearly_percentage'">
+                	<field name="yearly_percentage" required="interest_charge == 'yearly_percentage'" class="oe_inline"/><span class="oe_inline">%</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+	<record id="product_category_search_view" model="ir.ui.view">
+        <field name="name">product.category.search</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_search_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='parent_id']" position="after">
+            	<filter string="Generates Codes" name="filter_generates_code" domain="[('generates_code','=',True)]"/>
+            	<filter string="Doesn't Generate Codes" name="filter_not_generates_code" domain="[('generates_code','=',False)]"/>
+            </xpath>
+        </field>
+    </record>
+	
+	<record id="product_category_list_view" model="ir.ui.view">
+        <field name="name">product.category.list</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_list_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/list" position="inside">
+            	<field name="generates_code" optional="show"/>
+            	<field name="division" optional="show"/>
+            	<field name="company_ids" widget="many2many_tags" groups="base.group_multi_company" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+	
+    <record id="product_category_form_view" model="ir.ui.view">
+        <field name="name">product.category.form</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+            	<field name="parent_generates_code" invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='parent_id']" position="before">
+            	<field name="product_type" placeholder="Miscellaneous"/>
+            	<field name="division"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="after">
+            	<field name="company_ids" widget="many2many_tags" options="{'no_create': True}" groups="base.group_multi_company" placeholder="Leave empty to allow all companies to access this category..."/>
+            </xpath>
+            <xpath expr="//group[@name='first']" position="after">
+            	<group>
+	            	<group string="Auto Generate Product Code">
+	            		<field name="generate_code" readonly="parent_generate_code" invisible="parent_generate_code"/>
+	            		<field name="parent_generate_code"  readonly="not parent_generates_code or generate_code" invisible="generate_code"/>
+	            		
+	            		<field name="generate_code_prefix" required="generate_code" readonly="not generate_code or generate_code_counter" invisible="not generate_code"/>
+	            		<label for="generate_code_start" string="Code Range" invisible="not generate_code"/>
+	            		<div invisible="not generate_code">
+	            			<field name="generate_code_start" required="generate_code" readonly="not generate_code or generate_code_counter" class="oe_inline"/> / <field name="generate_code_end" required="generate_code" readonly="not generate_code or generate_code_counter" class="oe_inline"/>
+	            		</div>
+	            		<field name="generate_code_counter" invisible="not generate_code" groups="base.group_no_one"/>
+	            	</group>
+	            </group>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

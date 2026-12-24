@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_pos_pos_form" model="ir.ui.view">
+        <field name="name">pos.order.form</field>
+        <field name="model">pos.order</field>
+	    <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="/form" position="inside">
+				<field name="zm_cis_sale_id" invisible="1"/>
+			</xpath>
+			
+	        <xpath expr="//group[@name='order_total']" position="after">
+	        	<div class="page">
+                	<div class="row" id="hash_header">
+                		<div class="col-8">
+                			<group invisible="not zm_cis_sale_id" style="margin-top: -100px;">
+			           			<div colspan="2" style="width: 100%; height: 10px; border-bottom: 1px solid #dddddd; text-align: center; margin-bottom: 30px;">
+			                    	<span style="font-size: 16px; padding: 0 15px; background-color: white; font-weight: bold;">
+			                           SMART INVOICE SDC INFORMATION
+			                        </span>
+			                    </div>
+			                    
+			                    <group>
+			                    	<field name="zm_cis_sale_rcptNo" string="SI Invoice Number" readonly="1"/>
+			                    </group>
+			                    <group>
+			           				<field name="zm_cis_sale_cis_invcNo" string="CIS Invoice Number" readonly="1" invisible="not zm_cis_sale_rcptNo"/>
+			                    </group>
+			                    <group colspan="2">
+			           				<field name="zm_cis_sale_intrlData" string="Internal Data" readonly="1" invisible="not zm_cis_sale_intrlData"/>
+			                    </group>
+			                    <group>
+			           				<field name="zm_cis_sale_rcptSign" string="Receipt Signature" readonly="1" invisible="not zm_cis_sale_rcptSign"/>
+			           				<field name="zm_cis_sale_vsdcRcptPbctDate" string="Cert. Date/Time" readonly="1" invisible="not zm_cis_sale_vsdcRcptPbctDate"/>
+			                    </group>
+			                    <group>
+			           				<field name="zm_cis_sale_mrcNo" string="MRC Number" readonly="1" invisible="not zm_cis_sale_mrcNo"/>
+			           				<field name="zm_cis_sale_sdcId" string="SDC ID" readonly="1" invisible="not zm_cis_sale_sdcId"/>
+			                    </group>
+			                    
+			           			<div colspan="4" style="width: 100%; border-bottom: 1px solid #dddddd; margin-top: 10px; margin-bottom: 10px;"/>
+			           		</group>
+                		</div>
+	        		</div>
+	        	</div>
+	        </xpath>
+	        
+	        <xpath expr="/form/sheet/notebook" position="inside">
+				 <page id="zm_cis_con_tab" string="Smart Invoice Connections" invisible="not zm_cis_sale_id" groups="base.group_no_one">
+				 	<field name="zm_cis_sale_ids">
+				 		<list>
+				 			<field name="invcNo"/>
+				 			<field name="rcptNo_comp"/>
+				 			<field name="intrlData_comp"/>
+				 			<field name="rcptSign_comp"/>
+				 			<field name="vsdcRcptPbctDate_comp"/>
+				 			<field name="request_time"/>
+				 		</list>
+				 	</field>
+                 </page>
+			</xpath>
+	        
+	    </field>
+	</record>
+    
+</odoo>

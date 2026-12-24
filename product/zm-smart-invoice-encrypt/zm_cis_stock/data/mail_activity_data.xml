@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    
+	<record id="check_customs_declaration_activity_type" model="mail.activity.type">
+	    <field name="name">Check Customs Declaration</field>
+	    <field name="res_model">zm.cis.customs.declaration</field>
+	    <field name="icon">fa-tasks</field>
+	    <field name="delay_count">0</field>
+	    <field name="sequence">40</field>
+	</record>
+    
+</odoo>

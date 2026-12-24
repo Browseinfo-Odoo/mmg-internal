@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    
+  	<record id="zm_cis_update_codes_list_cron" model="ir.cron">
+        <field name="name">ZM/CIS Codes List Update</field>
+        <field name="model_id" ref="model_zm_cis_cron"/>
+        <field name="state">code</field>
+        <field name="code">model.update_codes_list(force_update_existing=False, last_req_datetime=None)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority" eval="1"/>
+    </record>
+    
+    <record id="zm_cis_update_item_classification_list_cron" model="ir.cron">
+        <field name="name">ZM/CIS Item Classifications List Update</field>
+        <field name="model_id" ref="model_zm_cis_cron"/>
+        <field name="state">code</field>
+        <field name="code">model.update_item_classification_list(force_update_existing=False, last_req_datetime=None)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority" eval="1"/>
+    </record>
+	
+	<record id="zm_cis_update_notice_list_cron" model="ir.cron">
+        <field name="name">ZM/CIS Notices List Update</field>
+        <field name="model_id" ref="model_zm_cis_cron"/>
+        <field name="state">code</field>
+        <field name="code">model.update_notice_list(force_update_existing=False, last_req_datetime=None)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="priority" eval="1"/>
+    </record>
+    
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_partner_bank_form" model="ir.ui.view">
+		<field name="name">res.partner.bank.form</field>
+		<field name="model">res.partner.bank</field>
+		<field name="inherit_id" ref="ai_mtme_base.view_partner_bank_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='nostro']" position="after">
+				<field name="ifsc_code"/>
+			</xpath>
+			<xpath expr="//field[@name='swift']" position="after">
+				<field name="auth_dealer_code"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

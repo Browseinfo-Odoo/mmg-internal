@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_order_form" model="ir.ui.view">
+		<field name="name">sale.order.weighbridge.form</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale.view_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="weighbridge_active" invisible="True"/>
+			</xpath>
+			<xpath expr="//group[@name='partner_details']" position="inside">
+				<field name="number_of_trucks" readonly="state not in ('draft', 'sent')" invisible="not weighbridge_active"/>
+			</xpath>
+			<xpath expr="//group[@name='order_details']" position="inside">
+				<field name="weighbridge_sync" readonly="state not in ('draft', 'sent')" invisible="not weighbridge_active" groups="ai_mtme_weighbridge.can_change_records_sync_group"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

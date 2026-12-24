@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+sys_admin_access_weighbridge_account,sys_admin_access weighbridge.account,model_weighbridge_account,base.group_system,1,1,1,1
+internal_user_access_weighbridge_account,internal_user_access weighbridge.account,model_weighbridge_account,base.group_user,1,0,0,0
+
+internal_user_access_weighbridge_customer,internal_user_access weighbridge.customer,model_weighbridge_customer,base.group_user,1,0,0,0
+
+internal_user_access_weighbridge_product,internal_user_access weighbridge.product,model_weighbridge_product,base.group_user,1,0,0,0
+
+stock_user_access_weighbridge_ticket,stock_user_access weighbridge.ticket,model_weighbridge_ticket,stock.group_stock_user,1,0,0,0
+
+stock_user_access_weighbridge_ticket_line,stock_user_access weighbridge.ticket.line,model_weighbridge_ticket_line,stock.group_stock_user,1,0,0,0
+sys_admin_access_weighbridge_sync_log,sys_admin_access weighbridge.sync.log,model_weighbridge_sync_log,base.group_system,1,0,0,1
+stock_manager_access_weighbridge_sync_log,stock_manager_access weighbridge.sync.log,model_weighbridge_sync_log,stock.group_stock_manager,1,0,0,0

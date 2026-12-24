@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+   	<record id="zm_cis_branch_comp_rule" model="ir.rule">
+        <field name="name">ZM Smart Invoice Branch Company Rule</field>
+        <field name="model_id" ref="model_zm_cis_branch"/>
+        <field name="domain_force">[('company_id', 'parent_of', company_ids)]</field>
+    </record>
+    
+    <record id="zm_cis_notice_comp_rule" model="ir.rule">
+        <field name="name">ZM Smart Invoice Notice Company Rule</field>
+        <field name="model_id" ref="model_zm_cis_notice"/>
+        <field name="domain_force">[('company_id', 'parent_of', company_ids)]</field>
+    </record>
+   	
+   	<record id="item_class_no_custom_restriction" model="ir.rule">
+	    <field name="model_id" ref="model_zm_cis_item_classification"/>
+	    <field name="name">ZM Smart Invoice Item Classes No Custom Restriction</field>
+	    <field name="domain_force">[('custom_class','=',True)]</field>
+	    <field name="perm_read" eval="False"/>
+	    <field name="perm_write" eval="True"/>
+	    <field name="perm_create" eval="True"/>
+	    <field name="perm_unlink" eval="True"/>
+	</record>
+   	
+</odoo>

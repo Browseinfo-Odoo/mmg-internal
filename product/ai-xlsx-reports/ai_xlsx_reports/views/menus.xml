@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem id="xlsx_report_layout_menu" action="xlsx_report_layout_action" name="Excel Report Layouts" parent="base.reporting_menuitem" sequence="10"/>
+    
+</odoo>

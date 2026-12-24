@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_account_journal_form" model="ir.ui.view">
+        <field name="name">account.journal.form</field>
+        <field name="model">account.journal</field>
+		<field name="inherit_id" ref="account.view_account_journal_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="1"/>
+			</xpath>
+			<xpath expr="//field[@name='type']" position="after">
+				<field name="zm_cis_pay_id" invisible="type not in ('bank','cash') or not zm_cis_active" required="type in ('bank','cash') and zm_cis_active" options="{'no_open': True}"/>	
+				<field name="invoice_label" invisible="type not in ('bank','cash') or not zm_cis_active"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

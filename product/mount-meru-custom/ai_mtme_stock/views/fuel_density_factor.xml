@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="fuel_density_factor_59_pivot" model="ir.ui.view">
+		<field name="name">fuel.density.factor.59.pivot</field>
+		<field name="model">fuel.density.factor.59</field>
+		<field name="arch" type="xml">
+			<pivot string="Fuel Density Factor 59B" disable_linking="1">
+				<field name="temperature" type="col"/>
+				<field name="density" type="row"/>
+				<field name="index" type="measure"/>
+			</pivot>
+		</field>
+	</record>
+	
+	<record id="fuel_density_factor_59_action" model="ir.actions.act_window">
+		<field name="name">Fuel Density Factor 59B</field>
+		<field name="res_model">fuel.density.factor.59</field>
+		<field name="view_mode">pivot</field>
+	</record>
+	
+	<record id="fuel_density_factor_60_pivot" model="ir.ui.view">
+		<field name="name">fuel.density.factor.60.pivot</field>
+		<field name="model">fuel.density.factor.60</field>
+		<field name="arch" type="xml">
+			<pivot string="Fuel Density Factor 60B" disable_linking="1">
+				<field name="temperature" type="col"/>
+				<field name="density" type="row"/>
+				<field name="index" type="measure"/>
+			</pivot>
+		</field>
+	</record>
+	
+	<record id="fuel_density_factor_60_action" model="ir.actions.act_window">
+		<field name="name">Fuel Density Factor 60B</field>
+		<field name="res_model">fuel.density.factor.60</field>
+		<field name="view_mode">pivot</field>
+	</record>
+		
+</odoo>

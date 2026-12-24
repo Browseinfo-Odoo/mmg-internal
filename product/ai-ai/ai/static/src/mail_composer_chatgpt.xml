@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-inherit="mail.MailComposerChatGPT" t-inherit-mode="extension">
+        <xpath expr="//button" position="replace">
+            <button class="btn btn-light px-1" data-hotkey="c"
+                t-on-click="onOpenChatGPTPromptDialogBtnClick"
+                title="Ask AI">
+                <img src="/ai/static/description/icon.png" style="height: 22px;"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

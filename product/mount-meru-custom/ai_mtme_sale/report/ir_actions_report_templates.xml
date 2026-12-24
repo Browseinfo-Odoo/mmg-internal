@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="ai_mtme_sale.report_saleorder_document" inherit_id="sale.report_saleorder_document">
+		<xpath expr="//t[@t-set='taxes']" position="attributes">
+			<attribute name="t-value">', '.join([(tax.invoice_label or tax.name) for tax in line.tax_id]) if doc.company_id.country_code != 'IN' else ', '.join(tax.invoice_label for tax in line.tax_id if tax.invoice_label)</attribute>
+		</xpath>
+		
+		<xpath expr="//p[@id='fiscal_position_remark']" position="after">
+			<p t-if="doc.bank_account_id">
+				<div class="oe_structure"/>
+				
+				<div name="bank_details_container">
+					<div><strong>Bank Details:</strong></div>
+					<div><strong>Account Number:</strong> <span t-field="doc.bank_account_id.acc_number"/></div>
+					<div t-if="doc.bank_account_id.bank_id"><strong>Bank:</strong> <span t-field="doc.bank_account_id.bank_id.name"/></div>
+					<div t-if="doc.bank_account_id.branch_code"><strong>Bank Branch Code:</strong> <span t-field="doc.bank_account_id.branch_code"/></div>
+					<div t-if="doc.bank_account_id.branch_name"><strong>Bank Branch Name:</strong> <span t-field="doc.bank_account_id.branch_name"/></div>
+					<div t-if="doc.bank_account_id.iban"><strong>IBAN Number:</strong> <span t-field="doc.bank_account_id.iban"/></div>
+					<div t-if="doc.bank_account_id.swift"><strong>SWIFT Number:</strong> <span t-field="doc.bank_account_id.swift"/></div>
+					<div t-if="doc.bank_account_id.micr"><strong>MICR Number:</strong> <span t-field="doc.bank_account_id.micr"/></div>
+					<div t-if="doc.bank_account_id.nostro"><strong>Nostro A/C Number:</strong> <span t-field="doc.bank_account_id.nostro"/></div>
+					<div t-if="doc.bank_account_id.branch_address"><strong>Branch Address:</strong> <span t-field="doc.bank_account_id.branch_address"/></div>
+				</div>
+			</p>
+	    </xpath>
+	</template>
+	
+</odoo>

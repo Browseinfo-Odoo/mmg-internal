@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    
+  	<record id="rset_wh_code_not_found" model="retail.sale.error.tag">
+        <field name="name">Warehouse With HOS Code Not Found</field>
+        <field name="key">wh_code_not_found</field>
+    </record>
+	
+	<record id="rset_wh_no_cc" model="retail.sale.error.tag">
+        <field name="name">Warehouse Without Analytic Account</field>
+        <field name="key">wh_no_cc</field>
+    </record>
+	
+	<record id="rset_no_wh_code" model="retail.sale.error.tag">
+        <field name="name">No Warehouse Code</field>
+        <field name="key">no_wh_code</field>
+    </record>
+	
+	<record id="rset_prd_code_not_found" model="retail.sale.error.tag">
+        <field name="name">Product With HOS Code Not Found</field>
+        <field name="key">prd_code_not_found</field>
+    </record>
+	
+	<record id="rset_no_prd_code" model="retail.sale.error.tag">
+        <field name="name">No Product Code</field>
+        <field name="key">no_prd_code</field>
+    </record>
+	
+	<record id="rset_ptn_code_not_found" model="retail.sale.error.tag">
+        <field name="name">No Customer Found With Code</field>
+        <field name="key">ptn_code_not_found</field>
+    </record>
+	
+	<record id="rset_multi_prd_code" model="retail.sale.error.tag">
+        <field name="name">Multiple Products With Same HOS Code</field>
+        <field name="key">multi_prd_code</field>
+    </record>
+	
+	<record id="rset_no_wic" model="retail.sale.error.tag">
+        <field name="name">No Walk-In Customer Found</field>
+        <field name="key">no_wic</field>
+    </record>
+	
+	<record id="rset_no_sale_type" model="retail.sale.error.tag">
+        <field name="name">No Sale Type Received</field>
+        <field name="key">no_sale_type</field>
+    </record>
+	
+	<record id="rset_wh_co_cash_jn" model="retail.sale.error.tag">
+        <field name="name">No Cash Journal Defined On Warehouse</field>
+        <field name="key">wh_co_cash_jn</field>
+    </record>
+	
+	<record id="rset_no_comp_pricel" model="retail.sale.error.tag">
+        <field name="name">No Company Pricelist Defined</field>
+        <field name="key">no_comp_pricel</field>
+    </record>
+	
+	<record id="rset_jn_code_not_found" model="retail.sale.error.tag">
+        <field name="name">No Bank Journal Found With Code</field>
+        <field name="key">jn_code_not_found</field>
+    </record>
+	
+	<record id="rset_ptn_pricel_not_set" model="retail.sale.error.tag">
+        <field name="name">Customer Without Pricelist</field>
+        <field name="key">ptn_pricel_not_set</field>
+    </record>
+	
+	<record id="rset_not_enough_stock" model="retail.sale.error.tag">
+        <field name="name">Not Enough Stock</field>
+        <field name="key">not_enough_stock</field>
+    </record>
+	
+	<record id="rset_no_pay_entry" model="retail.sale.error.tag">
+        <field name="name">Missing Journal Configuration</field>
+        <field name="key">no_pay_entry</field>
+    </record>
+	
+	<record id="rset_unexpected_error" model="retail.sale.error.tag">
+        <field name="name">Unexpected Error</field>
+        <field name="key">unexpected_error</field>
+    </record>
+	
+	<record id="rset_no_qty" model="retail.sale.error.tag">
+        <field name="name">No Quantity</field>
+        <field name="key">no_qty</field>
+    </record>
+	
+</odoo>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_item_classification_search" model="ir.ui.view">
+		<field name="name">zm.cis.item.classification.search</field>
+		<field name="model">zm.cis.item.classification</field>
+		<field name="arch" type="xml">
+			<search string="Item Classes">
+				<field name="itemClsCd" filter_domain="['|', ('itemClsNm','ilike',self), ('itemClsCd','ilike',self)]" string="Name/Code"/>
+			</search>
+		</field>
+	</record>
+	
+	<record id="zm_cis_item_classification_tree" model="ir.ui.view">
+		<field name="name">zm.cis.item.classification.tree</field>
+		<field name="model">zm.cis.item.classification</field>
+		<field name="arch" type="xml">
+			<list string="Smart Invoice Item Classifications">
+				<field name="itemClsCd"/>
+				<field name="itemClsNm"/>
+				<field name="itemClsLvl"/>
+				<field name="taxTyCd"/>
+				<field name="custom_class"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="zm_cis_item_classification_form" model="ir.ui.view">
+		<field name="name">zm.cis.item.classification.form</field>
+		<field name="model">zm.cis.item.classification</field>
+		<field name="priority" eval="10"/>
+		<field name="arch" type="xml">
+			<form string="Smart Invoice Item Classification">
+				<field name="code_len" invisible="1"/>
+				
+				<sheet>
+					<group>
+						<field name="itemClsNm" required="custom_class" readonly="not custom_class"/>
+						<field name="parent_id" options="{'no_create': True}" invisible="not parent_id and not custom_class"/>
+					</group>
+					<group>
+						<group>
+							<field name="itemClsCd" required="custom_class" readonly="not custom_class"/>
+							<field name="itemClsLvl" readonly="not custom_class"/>
+							<field name="useYn" readonly="not custom_class"/>
+							<field name="resultDt" invisible="custom_class" readonly="not custom_class" groups="base.group_no_one"/>
+						</group>
+						<group>
+							<field name="taxTyCd" readonly="not custom_class"/>
+							<field name="mjrTgYn" readonly="not custom_class"/>
+							<field name="custom_class"/>
+						</group>
+					</group>
+				</sheet>
+				<chatter/>
+			</form>
+		</field>
+	</record>
+	
+	<record id="zm_cis_item_classification_wizard_form" model="ir.ui.view">
+		<field name="name">zm.cis.item.classification.form</field>
+		<field name="model">zm.cis.item.classification</field>
+		<field name="priority" eval="100"/>
+		<field name="arch" type="xml">
+			<form string="New Custom Item Classification">
+				<field name="custom_class" invisible="1" readonly="1"/>
+				
+				<group>
+					<field name="parent_id" options="{'no_open': True}"/>
+					<field name="itemClsNm" required="1"/>
+				</group>
+				
+				<group>
+					<group>
+						<field name="itemClsCd" required="1"/>
+						<field name="itemClsLvl"/>
+						<field name="useYn"/>
+					</group>
+					<group>
+						<field name="taxTyCd"/>
+						<field name="mjrTgYn"/>
+					</group>
+				</group>
+				<footer>
+					<button string='Create Custom Item Class' name="btn_dummy" type="object" class="btn-primary"/>
+					<button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="zm_cis_item_classification_action" model="ir.actions.act_window">
+		<field name="name">Smart Invoice Item Classification</field>
+		<field name="res_model">zm.cis.item.classification</field>
+		<field name="view_mode">list,form</field>
+	</record>
+	
+</odoo>

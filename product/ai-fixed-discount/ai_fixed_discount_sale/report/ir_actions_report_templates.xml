@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+		<xpath expr="//t[@t-set='display_discount']" position="before">
+			<t t-set="display_discount_fixed" t-value="any(l.discount_fixed for l in lines_to_report)"/>
+		</xpath>
+		<xpath expr="//t[@t-set='display_discount']" position="attributes">
+			<attribute name="t-value">any(l.discount_percent for l in lines_to_report)</attribute>
+		</xpath>
+		
+		<xpath expr="//th[@name='th_discount']" position="before">
+			<th name="th_discount_fixed" t-if="display_discount_fixed" class="text-end">
+				<span>Fixed Disc.</span>
+			</th>
+		</xpath>
+		
+		<xpath expr="//span[@t-field='line.discount']/.." position="before">
+			<td t-if="display_discount_fixed" class="text-end">
+				<span t-field="line.discount_fixed"/>
+			</td>
+		</xpath>
+		<xpath expr="//span[@t-field='line.discount']" position="attributes">
+			<attribute name="t-field">line.discount_percent</attribute>
+		</xpath>
+	</template>
+	
+</odoo>

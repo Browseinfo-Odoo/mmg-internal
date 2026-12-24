@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Stock Effective Date (Unstable!)',
+    'summary': 'Change Effective Date in Inventory',
+    'description': "Allows to change the effective date of all inventory moves",
+    'author': "Advance Insight",
+    'website': "https://www.advanceinsight.dev",
+    'category': 'Advance Insight Custom',
+    'version': '18.0.1.0.7',
+    'license': 'Other proprietary',
+    'depends': [
+        'stock_account',
+        'sale_management',
+        'purchase',
+    ],
+    'data': [
+        'security/security_groups.xml',
+        'security/ir.model.access.csv',
+        'security/security_rules.xml',
+        'wizard/change_effective_wizard_views.xml',
+        'views/journal_setup.xml',
+        'views/effective_date_change.xml',
+        'views/menu.xml',
+    ],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+    'sequence': -1,
+    'post_init_hook': 'post_init_hook',
+}

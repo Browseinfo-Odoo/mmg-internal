@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	
+	<template id="weighbridge_docs" name="Weighbridge Docs" inherit_id="pj_base.api_docs" primary="True">
+		<xpath expr="//t[@t-set='docs_url']" position="attributes">
+            <attribute name="t-value">'/api-docs-yaml/ai_mtme_weighbridge/static/api_docs/weighbridge_docs.yaml'</attribute>
+        </xpath>
+	</template>
+	
+</odoo>

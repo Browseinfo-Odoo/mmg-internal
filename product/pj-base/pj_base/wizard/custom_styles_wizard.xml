@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="custom_styles_wizard_form" model="ir.ui.view">
+		<field name="name">custom.styles.wizard.form</field>
+		<field name="model">custom.styles.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<field name="company_id" invisible="1"/>
+				<field name="custom_style_id" invisible="1"/>
+				
+				<group>
+					<group string="Custom Styles">
+						<field name="enterprise_color" widget="color"/>
+						<field name="enterprise_action_color" widget="color"/>
+					</group>
+					<group string="Home Background Image">
+						<field name="web_background_image" widget="image" options="{'preview_image': 'image', 'size': [100, 100]}"/>
+					</group>
+				</group>
+				
+				<footer>
+					<button string="Set New Styles" name="btn_set_styles" type="object" class="oe_highlight"/>
+					<button string="Set Default Styles" name="btn_set_default_styles" type="object" confirm="Are you sure you want to reset the styles to the defaults?"/>
+					<button string="Cancel" class="btn btn-secondary" special="cancel"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="custom_styles_wizard_action" model="ir.actions.act_window">
+		<field name="name">Register New CIS Branch</field>
+		<field name="res_model">custom.styles.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+	
+</odoo>

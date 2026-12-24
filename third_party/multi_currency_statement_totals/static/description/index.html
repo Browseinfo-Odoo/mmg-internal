@@ -1,0 +1,76 @@
+<section class="container py-4">
+
+    <div class="text-center mb-5">
+        <h1 style="font-size:2.5rem;">Multi-Currency Statement Totals</h1>
+        <p class="lead" style="font-size:1.75rem;">
+            See exactly how much each customer owes you in every currency they trade in.
+            Adds per-currency subtotals to the Customer Statement report, with no conversion applied.
+        </p>
+        <p style="font-size:1.4rem; font-weight:500;">
+            Ideal for <strong>companies invoicing customers in foreign currencies</strong>.
+            Extends the standard <strong>Customer Statement</strong> report.
+        </p>
+    </div>
+
+    <hr>
+
+    <div class="mb-5">
+        <h2 style="font-size:2rem;">Key Features</h2>
+        <ul style="font-size:1.5rem; line-height:1.7;">
+            <li><strong>Per-currency subtotal lines:</strong> after the standard report total, adds one extra
+                line for every foreign currency found in the customer's transactions, labeled
+                &ldquo;Total (Currency Name)&rdquo;.</li>
+            <li><strong>Original amounts, no conversion:</strong> each subtotal is the sum of
+                <code>amount_currency</code> for that currency, exactly as recorded — no exchange rate is applied
+                and no rounding is introduced.</li>
+            <li><strong>Only foreign currencies are shown:</strong> transactions already in the company currency
+                are left out of these extra totals, since they are already covered by the standard columns.</li>
+            <li><strong>Standard totals stay untouched:</strong> the regular Debit, Credit and Balance columns and
+                totals keep working exactly as before — the new lines only add information, they never
+                replace it.</li>
+            <li><strong>Clean presentation:</strong> currency subtotal lines only fill in the Amount Currency
+                column; the other columns are left blank so the extra totals are easy to tell apart from regular
+                report lines.</li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <div class="mb-5 text-center">
+        <h2 style="font-size:2rem;">How It Works</h2>
+
+        <ul class="text-left" style="font-size:1.5rem; line-height:1.7; display:inline-block;">
+            <li><strong>1. Open the Customer Statement report</strong> for any partner from Accounting or from the
+                contact's own page.</li>
+            <li><strong>2. Review the report as usual</strong> — partner lines, entries and the standard total are
+                generated exactly like in stock Odoo.</li>
+        </ul>
+
+        <div class="my-4">
+            <img class="img-fluid" src="total_currency.jpeg" alt="Per-currency total lines added to the Customer Statement report">
+            <p style="font-size:1.4rem;">
+                <br>
+                <strong>3. Check the currency totals:</strong> added right after the report total, one line per
+                foreign currency used in that partner's transactions, each showing the outstanding amount in its
+                own currency.
+            </p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="mb-5">
+        <h2 style="font-size:2rem;">Use Cases</h2>
+        <ul style="font-size:1.5rem; line-height:1.7;">
+            <li>
+                <strong>Multi-currency invoicing:</strong> instantly see how much a customer owes in USD, EUR, or
+                any other currency they were invoiced in, without exporting data to a spreadsheet.
+            </li>
+            <li><strong>Collections and AR follow-up:</strong> quickly identify which currencies make up a
+                customer's outstanding balance before requesting payment.</li>
+            <li><strong>Multi-currency bookkeeping:</strong> reconcile customer balances per currency while
+                keeping the company's accounting currency as the reporting standard.</li>
+        </ul>
+    </div>
+
+</section>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="default_stock_journal_multicompany_rule" model="ir.rule">
+		<field name="name">Multi-Company Default Stock Journal</field>
+		<field name="model_id" ref="model_journal_setup_effective"/>
+		<field name="domain_force">[('company_id', 'in', company_ids)]</field>
+	</record>
+    
+</odoo>

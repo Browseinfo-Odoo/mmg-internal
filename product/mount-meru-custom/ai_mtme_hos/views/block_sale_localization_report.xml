@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>	
+	
+	<record id="block_sale_localization_report_search" model="ir.ui.view">
+		<field name="name">block.sale.localization.report.search</field>
+		<field name="model">block.sale.localization.report</field>
+		<field name="arch" type="xml">
+			<search string="Accounts">
+				<field name="company_id" groups="base.group_multi_company"/>
+				<field name="source"/>
+				<field name="sale_type"/>
+				<group string="Group By">
+					<filter string="Company" name="groupby_company_id" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+					<filter string="Source" name="groupby_source" context="{'group_by': 'source'}"/>
+					<filter string="Sale Type" name="groupby_sale_type" context="{'group_by': 'sale_type'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="block_sale_localization_report_list" model="ir.ui.view">
+		<field name="name">block.sale.localization.report.list</field>
+		<field name="model">block.sale.localization.report</field>
+		<field name="arch" type="xml">
+			<list string="Block Sales Localization Report" editable="bottom">
+				<field name="company_id" groups="base.group_multi_company"/>
+				<field name="source"/>
+				<field name="sale_type"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="block_sale_localization_report_action" model="ir.actions.act_window">
+		<field name="name">Block Sales Localization Report</field>
+		<field name="res_model">block.sale.localization.report</field>
+		<field name="view_mode">list</field>
+	</record>
+	
+</odoo>

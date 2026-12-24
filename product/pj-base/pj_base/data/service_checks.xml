@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+	<record id="ebm_service_check" model="service.check">
+		<field name="name">EBM (Rwanda)</field>
+		<field name="url">https://api-ebm.rra.gov.rw</field>
+		<field name="active" eval="False"/>
+	</record>
+	
+	<record id="smart_invoice_service_check" model="service.check">
+		<field name="name">Smart Invoice (Zambia)</field>
+		<field name="url">https://smartinvoiceapi.zra.org.zm</field>
+		<field name="active" eval="False"/>
+	</record>
+	
+</odoo>

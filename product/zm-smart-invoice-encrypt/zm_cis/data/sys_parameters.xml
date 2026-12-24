@@ -1,0 +1,8 @@
+<odoo>
+	
+    <record id="zm_cis_version" model="ir.config_parameter">
+        <field name="key">zm_cis_version</field>
+        <field name="value">1.0.0</field>
+    </record>
+    
+</odoo>

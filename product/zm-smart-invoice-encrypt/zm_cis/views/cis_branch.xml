@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_branch_tree" model="ir.ui.view">
+        <field name="name">zm.cis.branch.tree</field>
+        <field name="model">zm.cis.branch</field>
+        <field name="arch" type="xml">
+            <list string="Smart Invoice Branches">
+                <field name="tin"/>
+                <field name="dvcSrlNo"/>
+                <field name="bhfId"/>
+                <field name="sale_counter_id"/>
+            </list>
+        </field>
+    </record>
+	
+	<record id="zm_cis_branch_form" model="ir.ui.view">
+	    <field name="name">zm.cis.branch.form</field>
+	    <field name="model">zm.cis.branch</field>
+	    <field name="arch" type="xml">
+	        <form string="Smart Invoice Branch">
+	        	<header>
+	        		<button name="btn_update_branch_info" string="Get Branch Details" type="object" class="btn btn-secondary" groups="base.group_no_one"/>
+	        		<button name="btn_update_products" string="Update Products" type="object" class="btn btn-secondary" groups="base.group_no_one" confirm="Are you sure you want to proceed! Only confirm if you are absolutely sure of this!"/>
+	        		<button name="btn_update_file_item_classes" string="Update Item Classes From File" type="object" class="btn btn-secondary" groups="base.group_no_one" confirm="Are you sure you want to proceed! Only confirm if you are absolutely sure of this!"/>
+	        		<button name="btn_force_initialize" string="Force Initialize" type="object" class="btn btn-secondary" groups="base.group_no_one" confirm="Are you sure you want to proceed! Only confirm if you are absolutely sure of this!"/>
+	        		<button name="btn_map_uoms" string="Map UoM" type="object" class="btn btn-secondary" groups="base.group_no_one" confirm="Are you sure you want to proceed! Only confirm if you are absolutely sure of this!"/>
+	        	</header>
+	            <sheet>
+	                <group>
+						<group>
+							<field name="tin"/>
+			                <field name="dvcSrlNo"/>
+			                <field name="bhfId"/>
+						</group>
+						<group name="counters_group">
+							<field name="sale_counter_id"/>
+			            </group>
+               		</group>
+               		<group col="4">
+		                <field name="taxprNm"/>
+		                <field name="bsnsActv"/>
+		                <field name="bhfNm"/>
+		                <field name="bhfOpenDt"/>
+		                <field name="bhfSttsCd"/>
+		                <field name="prvncNm"/>
+		                <field name="dstrtNm"/>
+		                <field name="sctrNm"/>
+		                <field name="locDesc"/>
+		                <field name="hqYn"/>
+		                <field name="mgrNm"/>
+		                <field name="mgrTelNo"/>
+		                <field name="mgrEmail"/>
+		                <field name="dvcId"/>
+		                <field name="sdicId"/>
+		                <field name="mrcNo"/>
+		                <field name="intrlKey"/>
+		                <field name="signKey"/>
+		                <field name="cmcKey"/>
+		                <field name="resultDt"/>
+		                <field name="lastSaleInvcNo"/>
+		                <field name="lastPchsInvcNo"/>
+		                <field name="lastSaleRcptNo"/>
+		                <field name="lastInvcNo"/>
+		                <field name="lastTrainInvcNo"/>
+		                <field name="lastProfrmInvcNo"/>
+		                <field name="lastCopyInvcNo"/>
+		                <field name="sdcId"/>
+               		</group>
+	            </sheet>
+	            <chatter/>
+	        </form>
+	    </field>
+	</record>
+	
+	<record id="zm_cis_branch_action" model="ir.actions.act_window">
+	    <field name="name">Smart Invoice Branches</field>
+	    <field name="res_model">zm.cis.branch</field>
+	    <field name="view_mode">list,form</field>
+	</record>
+    
+</odoo>

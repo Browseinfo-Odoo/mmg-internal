@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+	<record id="module_category_sales_payments" model="ir.module.category">
+		<field name="name">Sales Payments</field>
+		<field name="description">For sales users to request payments.</field>
+		<field name="sequence">1</field>
+	</record>
+	
+	<record id="group_register_sale_payment" model="res.groups">
+		<field name="name">Register Sales Payment</field>
+		<field name="category_id" ref="module_category_sales_payments"/>
+		<field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+		<field name="users" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+	</record>
+	
+	<record id="module_category_purchase_payments" model="ir.module.category">
+		<field name="name">Purchases Payments</field>
+		<field name="description">For purchase users to report payments.</field>
+		<field name="sequence">1</field>
+	</record>
+	
+	<record id="group_register_purchase_payment" model="res.groups">
+		<field name="name">Register Purchase Payment</field>
+		<field name="category_id" ref="module_category_purchase_payments"/>
+		<field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]"/>
+		<field name="users" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+	</record>
+	
+</odoo>

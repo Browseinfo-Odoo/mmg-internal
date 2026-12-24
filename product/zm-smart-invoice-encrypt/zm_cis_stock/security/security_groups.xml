@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<odoo noupdate="1">
+	
+    <record id="zm_cis_import_notification" model="res.groups">
+        <field name="name">Receives Import Reception Notification</field>
+        <field name="category_id" ref="zm_cis.zm_cis_notifications_group_categ"/>
+    </record>
+	
+</odoo>

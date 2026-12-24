@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+    <record id="update_user_groups_view_action" model="ir.actions.server">
+	    <field name="name">Update User Groups View</field>
+	    <field name="model_id" ref="base.model_res_groups"/>
+	    <field name="binding_model_id" ref="base.model_res_groups"/>
+	    <field name="groups_id" eval="[(4, ref('base.group_no_one'))]"/>
+	    <field name="binding_view_types">form</field>
+	    <field name="state">code</field>
+	    <field name="code">
+	        records._update_user_groups_view()
+	    </field>
+	</record>
+	
+</odoo>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="account_move_package_detail_view_form" model="ir.ui.view">
+		<field name="name">account.move.package.detail.view.form</field>
+		<field name="model">account.move.package.detail</field>
+		<field name="arch" type="xml">
+			<form string="Account_move_package_detail">
+				<sheet>
+					<group>
+						<group>
+							<field name="package_number"/>
+							<field name="uom_id"/>
+							<field name="length"/>
+							<field name="width"/>
+							<field name="height"/>
+						</group>
+						<group>
+							<field name="package_type"/>
+							<field name="weight_gross"/>
+							<field name="weight_net"/>
+						</group>
+					</group>
+					<group>
+						<field name="package_detail_line_ids" nolabel="1" colspan="2" context="{'default_move_id': move_id}">
+							<list editable="bottom">
+								<field name="account_move_line_id" string="Product" domain="[('move_id','=',parent.move_id), ('product_id.type','=','consu')]"/>
+								<field name="product_uom_id" options="{'no_open': True}"/>
+								<field name="invoice_qty" sum="Total Invoiced Quantity"/>
+								<field name="product_qty" sum="Total Packaged Quantity"/>
+								<field name="product_qty_delivered" sum="Total Quantity Delivered"/>
+								<field name="product_qty_left" sum="Total Quantity Left"/>
+							</list>
+						</field>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="account_move_package_detail_line_view_form" model="ir.ui.view">
+		<field name="name">account.move.package.detail.line.view.form</field>
+		<field name="model">account.move.package.detail.line</field>
+		<field name="arch" type="xml">
+			<form string="Products">
+				<sheet>
+					<group>
+						<group>
+							<field name="account_move_line_id" string="Product" domain="[('move_id', '=', parent.move_id), ('product_id.type','=','consu')]"/>
+							<field name="product_id"/>
+							<field name="invoice_qty"/>
+							<field name="product_qty"/>
+							<field name="product_qty_delivered"/>
+							<field name="product_qty_left"/>
+						</group>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="account_move_package_detail_line_view_list" model="ir.ui.view">
+		<field name="name">account.move.package.detail.line.view.list</field>
+		<field name="model">account.move.package.detail.line</field>
+		<field name="arch" type="xml">
+			<list>
+				<field name="account_move_line_id"/>
+				<field name="product_id"/>
+				<field name="invoice_qty"/>
+				<field name="product_qty"/>
+				<field name="product_qty_delivered"/>
+				<field name="product_qty_left"/>
+			</list>
+		</field>
+	</record>
+	
+</odoo>
