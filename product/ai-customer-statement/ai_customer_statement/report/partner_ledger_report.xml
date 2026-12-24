@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+    <record id="partner_ledger_report_xlsx_action" model="ir.actions.report">
+        <field name="name">Partner Ledger Report (XLSX)</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">ai_customer_statement.report_partner_ledger_xlsx</field>
+        <field name="report_file">ai_customer_statement.report_partner_ledger_xlsx</field>
+        <field name="print_report_name">len(object) == 1 and f'{object.name} Customer Statement' or 'Customers Statement'</field>
+    </record>
+	
+</odoo>

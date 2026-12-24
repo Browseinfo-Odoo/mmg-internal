@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="purchase_order_form" model="ir.ui.view">
+		<field name="name">view.purchase.form.mtme.inherit</field>
+		<field name="model">purchase.order</field>
+		<field name="inherit_id" ref="ai_order_payment.purchase_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="cha_bill_readonly" invisible="True"/>
+			</xpath>
+			
+			<xpath expr="//button[@name='button_draft']" position="attributes">
+				<attribute name="groups">ai_mtme_purchase.can_set_purchase_order_draft_group</attribute>
+			</xpath>
+			
+			<xpath expr="//field[@name='partner_ref']/../field[1]" position="before">
+				<field name="cha_bill" invisible="country_code != 'IN'" readonly="cha_bill_readonly"/>
+			</xpath>
+			
+			<xpath expr="/form/header/button[@name='action_register_payment']" position="attributes">
+				<attribute name="string">Downpayment</attribute>
+			</xpath>
+			<xpath expr="//field[@name='origin']" position="after">
+				<field name="rfq_ref" invisible="not rfq_ref"/>
+				<field name="source_document_pr" readonly="True"/>
+			</xpath>
+			
+			<xpath expr="//field[@name='order_line']/list" position="inside">
+				<field name="can_change_tax" column_invisible="True"/>
+			</xpath>
+			<xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="after">
+				<field name="product_group_id" string="P. Group" placeholder="Product group..." help="Product Group" column_invisible="parent.country_code != 'IN'"/>
+			</xpath>
+			<xpath expr="//field[@name='order_line']/list/field[@name='analytic_distribution']" position="attributes">
+				<attribute name="optional"></attribute>
+				<attribute name="required">not display_type</attribute>
+			</xpath>
+			<xpath expr="//field[@name='order_line']/list/field[@name='product_uom'][last()]" position="after">
+				<field name="weight_expected" optional="show" sum="Total Expected Weight"/>
+				<field name="weight_uom_id" optional="show" options="{'no_open': True, 'no_create': True}" context="{'filter_uom_weights_only': True}"/>
+			</xpath>
+			<xpath expr="//field[@name='order_line']/list/field[@name='taxes_id']" position="attributes">
+				<attribute name="readonly">not can_change_tax</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			<xpath expr="//div[@name='reminder']" position="after">
+				<div class="o_row oe_inline" invisible="not revision_counter">
+					<label for="revision_counter"/>
+					Revision # <field name="revision_counter" readonly="1" class="oe_inline" style="max-width: 30px;"/>
+				</div>
+			</xpath>
+			<xpath expr="//field[@name='order_line']/list/field[@name='product_uom'][2]" position="attributes">
+				<attribute name="readonly">True</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			
+			<xpath expr="//page[@name='purchase_delivery_invoice']//group[@name='invoice_info']" position="inside">
+				<field name="vendor_bank_account_id" readonly="not partner_id or state == 'done'" domain="[('partner_id','=',partner_id)]" context="{'default_partner_id': partner_id}"/>
+				<field name="packing_and_forwarding" readonly="state == 'done'"/>
+				<field name="port_discharge_id" readonly="state == 'done'"/>
+				<field name="weight_expected"/>
+				<field name="weight_uom_id" options="{'no_open': True, 'no_create': True}" context="{'filter_uom_weights_only': True}"/>
+			</xpath>
+			<xpath expr="//page[@name='purchase_delivery_invoice']" position="inside">
+				<group string="Standard Terms And Conditions">
+					<field name="standard_terms" colspan="2" nolabel="1" readonly="state == 'done'"/>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="purchase_order_form_inherit" model="ir.ui.view">
+		<field name="name">purchase.order.form.inherit</field>
+		<field name="model">purchase.order</field>
+		<field name="inherit_id" ref="purchase_requisition.purchase_order_form_inherit"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='alternative_po_ids']/list/field[@name='date_planned']" position="after">
+				<field name="incoterm_id" optional="show"/>
+				<field name="incoterm_location" optional="show"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="purchase_order_tree" model="ir.ui.view">
+		<field name="name">purchase.order.list</field>
+		<field name="model">purchase.order</field>
+		<field name="inherit_id" ref="purchase.purchase_order_tree"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='partner_id']" position="after">
+				<field name="incoterm_id" optional="show"/>
+				<field name="incoterm_location" optional="show"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

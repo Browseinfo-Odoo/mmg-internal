@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<odoo>
+	
+	<function model="pj.utils" name="set_updatable" eval="[['product.product_comp_rule']]"/>
+	<record id="product.product_comp_rule" model="ir.rule">
+		<field name="domain_force"> ['|',('company_ids','in',company_ids),('company_ids','=',False)]</field>
+	</record>
+	<function model="pj.utils" name="set_no_updatable" eval="[['product.product_comp_rule']]"/>
+	
+	<data noupdate="1">
+		
+		<record id="product_categ_comp_rule" model="ir.rule">
+	        <field name="name" >Product Category multi-company</field>
+	        <field name="model_id" ref="product.model_product_category"/>
+	        <field name="domain_force"> ['|',('company_ids','in',company_ids),('company_ids','=',False)]</field>
+	    </record>
+		
+	</data>
+	
+</odoo>

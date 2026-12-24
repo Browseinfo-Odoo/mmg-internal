@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="logger_search" model="ir.ui.view">
+		<field name="name">logger.search</field>
+		<field name="model">logger</field>
+		<field name="arch" type="xml">
+			<search string="Logs">
+				<field name="message"/>
+				<field name="category"/>
+				<filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+				<group expand="1" string="Group By">
+					<filter string="Log Category" name='group_by_category' context="{'group_by':'category'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="logger_tree" model="ir.ui.view">
+		<field name="name">logger.tree</field>
+		<field name="model">logger</field>
+		<field name="arch" type="xml">
+			<list string="Logs" create="false" edit="false">
+				<field name="category"/>
+				<field name="message"/>
+				<field name="create_date"/>
+				<field name="active" invisible="1"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="logger_form" model="ir.ui.view">
+		<field name="name">logger.form</field>
+		<field name="model">logger</field>
+		<field name="arch" type="xml">
+			<form string="Log" create="false" edit="false">
+				<field name="active" invisible="1"/>
+				
+				<header>
+					<button name="archive_category" string="Archive Category" class="oe_highlight" type="object" invisible="active != True" confirm="Confirm category archiving?"/>
+				</header>
+				<sheet>
+					<widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active == True"/>
+					<group col="4">
+						<field name="category"/>
+						<field name="create_date"/>
+					</group>
+					<group>
+						<field name="message"/>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	
+	<record id="logger_action" model="ir.actions.act_window">
+		<field name="name">System Logs</field>
+		<field name="res_model">logger</field>
+		<field name="view_mode">list,form</field>
+		<field name="help" type="html">
+		  <p class="o_view_nocontent_smiling_face">
+			Great!
+		  </p><p>
+			No logs to be looked at...
+		  </p>
+		</field>
+	</record>
+	
+</odoo>

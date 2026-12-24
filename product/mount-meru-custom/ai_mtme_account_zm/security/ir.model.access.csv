@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+acc_book_access_zm_si_account_move_export,acc_book_access zm.si.account.move.export,model_zm_si_account_move_export,account.group_account_user,1,1,1,1

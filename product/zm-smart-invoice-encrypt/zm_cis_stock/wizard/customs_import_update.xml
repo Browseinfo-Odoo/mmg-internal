@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_customs_import_update_wizard_form" model="ir.ui.view">
+	     <field name="name">zm.cis.customs.import.update.wizard.form</field>
+	     <field name="model">zm.cis.customs.import.update.wizard</field>
+	     <field name="arch" type="xml">
+	        <form string="Update Customs Imports">
+	        	<field name="declaration_id" invisible="1"/>
+	        	
+	            <group string="Declaration Import Items">
+	            	<field name="import_item_ids" widget="one2many" colspan="2" nolabel="1" domain="[('declaration_id','=',declaration_id)]">
+						<list string="Import Items" editable="top" create="false" delete="false">
+							<field name="item_nm"/>
+			               	<field name="hs_cd"/>
+			               	<field name="qty"/>
+			               	<field name="product_id" readonly="ebm_reported" options='{"always_reload": True, "no_quick_create": True}'/>
+			               	<field name="zm_cis_class_id" required="1" options="{'no_open': True, 'no_create': True}" readonly="ebm_reported"/>
+			               	<field name="product_code" required="1" readonly="ebm_reported"/>
+			               	<field name="import_state_id" required="1" options="{'no_open': True, 'no_create': True}" readonly="ebm_reported"/>
+			               	<field name="import_remark" readonly="ebm_reported"/>
+			               	<field name="ebm_reported" column_invisible="1"/>
+						</list>
+	            	</field>
+	            </group>
+	            <footer>
+	                <button name="btn_update_import_items" string="Update Import Items" type="object" class="oe_highlight"/>
+	                <button string="Cancel" class="oe_link" special="cancel"/>
+	            </footer>
+	        </form>
+	     </field>
+	</record>
+	
+	<record id="zm_cis_customs_import_update_wizard_action" model="ir.actions.act_window">
+	     <field name="name">Update Customs Imports</field>
+	     <field name="res_model">zm.cis.customs.import.update.wizard</field>
+	     <field name="view_mode">form</field>
+	     <field name="view_id" ref="zm_cis_customs_import_update_wizard_form"/>
+	     <field name="target">new</field>
+	</record>
+	
+</odoo>

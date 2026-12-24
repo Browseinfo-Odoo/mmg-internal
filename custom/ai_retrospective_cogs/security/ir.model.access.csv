@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+account_admin_access_daily_product_valuation,account_admin_access daily.product.valuation,model_daily_product_valuation,account.group_account_manager,1,1,0,1
+
+account_admin_access_update_product_valuation_wizard,account_admin_access update.product.valuation.wizard,model_update_product_valuation_wizard,account.group_account_manager,1,1,1,1

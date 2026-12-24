@@ -1,0 +1,8 @@
+- purchase_deposit
+	- button 'Register Deposit' on PO visible even if locked
+	
+- 3P modules migrated from V17:
+ - base_user_role
+ - purchase_deposit
+ - purchase_request
+ - sh_message

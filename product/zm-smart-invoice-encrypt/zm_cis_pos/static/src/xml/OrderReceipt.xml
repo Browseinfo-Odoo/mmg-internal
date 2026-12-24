@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+	
+	<t t-name="zm_cis_pos.ZmReceiptHeader">
+		<img t-attf-src="/web/image?model=res.company&amp;id={{props.data.company.id}}&amp;field=logo" alt="Logo" class="pos-receipt-logo"/>
+		
+		<div t-if="props.data.trackingNumber and props.data.bigTrackingNumber">
+			<h1 class="tracking-number text-center" style="font-size: 100px" t-esc="props.data.trackingNumber"/>
+			<br/>
+		</div>
+		
+		<h4 class="pos-receipt-center-align" style="margin-top: 0; margin-bottom: 10px;">
+			<t t-esc="props.data.company.name"/>
+		</h4>
+		<div class="pos-receipt-contact">
+			<t t-if="props.data.company.address">
+				<div><t t-esc="props.data.company.address"/></div>
+			</t>
+			<t t-if="props.data.company.phone">
+				<div>Tel:<t t-esc="props.data.company.phone"/></div>
+			</t>
+			<t t-if="props.data.company.vat">
+				<div><t t-esc="props.data.company.country?.vat_label || 'VAT'"/>: <t t-esc="props.data.company.vat"/></div>
+			</t>
+			<t t-if="props.data.company.email">
+				<div><t t-esc="props.data.company.email"/></div>
+			</t>
+			<t t-if="props.data.company.website">
+				<div><t t-esc="props.data.company.website"/></div>
+			</t>
+			
+			<hr style="margin: 10px 0;"/>
+			
+			<t t-if="props.data.header"> <!-- <t t-if="props.data.header || props.data.cashier || (props.data.trackingNumber and !props.data.bigTrackingNumber)"> -->
+				<t t-if="props.data.header">
+					<t t-esc="props.data.header"/>
+				</t>
+				<!--
+				<div class="cashier" t-if="props.data.cashier">
+					<div>Served by <t t-esc="props.data.cashier"/></div>
+				</div>
+				<div t-if="props.data.trackingNumber and !props.data.bigTrackingNumber" class="fw-bolder">
+					<span class="fs-2" t-esc="props.data.trackingNumber"/>
+				</div>
+				 -->
+				<hr style="margin: 10px 0;"/>
+			</t>
+			
+			<div t-if="props.data.receipt.partner_id">
+				<div>Client TPIN: <span t-esc="props.data.receipt.partner_id.vat or ''"/></div>
+				<div>Client Name: <span t-esc="props.data.receipt.partner_id.name or ''"/></div>
+				<div>Client Phone: <span t-esc="(props.data.receipt.partner_id.mobile or props.data.receipt.partner_id.phone) or ''"/></div>
+			</div>
+			<div t-else="">
+				<div>Walk-in Customer</div>
+			</div>
+			<hr style="margin: 10px 0;"/>
+			
+		</div>
+		
+		<div class="white_space_separator"/>
+	</t>
+	
+	<t t-name="zm_cis_pos.ZmOrderWidget">
+        <t t-if="props.lines?.length">
+            <div t-ref="scrollable" class="order-container bg-view overflow-y-auto flex-grow-1 d-flex flex-column text-start">
+                <t t-foreach="props.lines" t-as="line" t-key="line_index">
+                    <t t-slot="default" line="line"/>
+                </t>
+            </div>
+            <div t-if="props.total or props.tax" class="order-summary w-100 py-2 px-3 bg-100 text-end fw-bolder fs-2 lh-sm">
+                Total:
+                <span t-esc="props.total" class="total"/>
+                <div t-if="props.tax" class="fs-6 text-muted subentry">
+                    Taxes: <span t-esc="props.tax" class="tax"/>
+                </div>
+            </div>
+            <t t-slot="details"/>
+        </t>
+        <t t-else="">
+            <CenteredIcon icon="'fa-shopping-cart fa-4x'" text="emptyCartText()"/>
+            <t t-slot="details"/>
+        </t>
+    </t>
+	
+	<t t-name="zm_cis_pos.ZmOrderline">
+        <t t-set="line" t-value="props.line"/>
+        
+        <div t-esc="line.productName"/>
+			
+		<div class="pos-receipt-left-padding">
+			<span t-esc="env.utils.formatCurrency(line.unit_price_without_discount, false)"/>
+			x
+			<span t-esc="line.qty"/> <span t-esc="line.unit"/>
+			
+			<span class="price_display pos-receipt-right-align">
+				<span t-esc="env.utils.formatCurrency(line.total_amount_without_discount, false)"/>
+				<span style="padding-left: 5px;" t-esc="line.vat_label"/>
+			</span>
+		</div>
+		
+		<div class="pos-receipt-left-padding" t-if="line.discount_perc">
+			<span>Discount -<span t-esc="line.discount_perc"/>%</span>
+			<span class="price_display pos-receipt-right-align">
+				<span t-esc="env.utils.formatCurrency(line.total_amount_with_discount, false)"/>
+			</span>
+		</div>
+    </t>
+	
+	<t t-name="zm_cis_pos.ZmOrderReceipt">
+		<div class="pos-receipt">
+			<ZmReceiptHeader data="props.data.headerData"/>
+			
+			<div t-if="props.data.is_refund or props.data.amount_total &lt; 0">
+				<div class="pos-receipt-center-align" style="font-weight: bold; font-size: 120%;">
+					<span t-if="props.data.is_copy">COPY</span> TAX CREDIT NOTE
+				</div>
+				<div>
+					Refunded Invoice Number:
+					<span t-esc="props.data.zm_refunded_receipt" class="pos-receipt-right-align"/>
+				</div>
+				
+				<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+			</div>
+			<div t-else="">
+				<div class="pos-receipt-center-align" style="font-weight: bold; font-size: 120%;">
+					<span t-if="props.data.is_copy">COPY</span> TAX INVOICE
+				</div>
+				
+				<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+			</div>
+			
+			<ZmOrderWidget lines="props.data.orderlines" t-slot-scope="scope">
+                <t t-set="line" t-value="scope.line"/>
+                <ZmOrderline line="omit(scope.line, 'customerNote')" class="{ 'pe-none': true }">
+                    <li t-if="line.customerNote" class="customer-note w-100 p-2 my-1 rounded text-break">
+                        <i class="fa fa-sticky-note me-1" role="img" aria-label="Customer Note" title="Customer Note"/>
+                        <t t-esc="line.customerNote"/>
+                    </li>
+                    <ul t-if="line.pack_lot_lines">
+                        <li t-foreach="line.pack_lot_lines" t-as="lot" t-key="lot.cid">
+                            <t t-if="lot.order_line.product.tracking == 'lot'">
+                                Lot Number <t t-esc="lot.lot_name"/>
+                            </t>
+                            <t t-else="">
+                                SN <t t-esc="lot.lot_name"/>
+                            </t>
+                        </li>
+                    </ul>
+                </ZmOrderline>
+            </ZmOrderWidget>
+			
+			<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+			
+			<div style="padding: 0 16px;">
+				<div style="font-weight: bold; font-size: 120%;">
+					TOTAL
+					<span t-esc="props.formatCurrency(props.data.amount_total)" class="pos-receipt-right-align"/>
+				</div>
+				
+				<t t-if="props.data.total_discount">
+					<div>
+						Total Discount
+						<span t-esc="props.formatCurrency(props.data.total_discount, false)" class="pos-receipt-right-align"/>
+					</div>
+				</t>
+				<t t-foreach="props.data.zm_tax_details" t-as="tax_details" t-key="tax_details.tax.id">
+					<div>
+						Taxable Amount-<t t-esc="tax_details.name"/>
+						<span t-esc="props.formatCurrency(tax_details.base, false)" class="pos-receipt-right-align"/>
+					</div>
+					<div>
+						Total Tax-<t t-esc="tax_details.name"/>
+						<span t-esc="props.formatCurrency(tax_details.amount, false)" class="pos-receipt-right-align"/>
+					</div>
+				</t>
+				<div>
+					Total Tax
+					<span t-esc="props.formatCurrency(props.data.amount_tax, false)" class="pos-receipt-right-align"/>
+				</div>
+			</div>
+			
+			<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+			
+			<div style="padding: 0 16px;">
+				<t t-foreach="props.data.paymentlines" t-as="line" t-key="line_index">
+					<div t-if="line.amount">
+						<t t-esc="line.name"/>
+						<span t-esc="props.formatCurrency(line.amount, false)" class="pos-receipt-right-align"/>
+					</div>
+				</t>
+				<t t-if="props.data.change">
+					<div>
+						CHANGE <span t-esc="props.formatCurrency(props.data.change, false)" class="pos-receipt-right-align"/>
+					</div>
+				</t>
+				<div>
+					ITEMS NUMBER <span t-esc="props.data.orderlines.length" class="pos-receipt-right-align"/>
+				</div>
+			</div>
+			
+			<div t-if="props.data.is_copy">
+				<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+				
+				<div class="pos-receipt-center-align" style="font-weight: bold; font-size: 18px;">COPY</div>
+			</div>
+			
+			<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+			
+			<div t-if="props.data.zm_sdc_info">
+				<div class="pos-receipt-center-align">
+					SDC INFORMATION
+				</div>
+				
+				<div class="white_space_separator"/>
+				
+				<div t-if="props.data.zm_sdc_info.zm_rcpt_dt">
+					<span>
+						Date: <span t-esc="props.data.zm_sdc_info.zm_rcpt_dt.substring(0, 10)"/>
+					</span>
+					<span class="pos-receipt-right-align">
+						Time: <span t-esc="props.data.zm_sdc_info.zm_rcpt_dt.substring(11, 19)"/>
+					</span>
+				</div>
+				
+				<div>
+					<span>SDC ID:</span>
+					<span t-esc="props.data.zm_sdc_info.zm_sdc_id" class="pos-receipt-right-align"/>
+				</div>
+				
+				<div>
+					<span>INVOICE NUMBER:</span>
+					<span t-esc="props.data.zm_sdc_info.zm_rcpt_nb" class="pos-receipt-right-align"/>
+
+				</div>
+				
+				<div class="white_space_separator"/>
+				
+				<div class="pos-receipt-center-align">
+					<div>Internal Data:</div>
+					<div style="font-size: 90%;" t-esc="props.data.zm_sdc_info.zm_int_data"/>
+				</div>
+				
+				<div class="pos-receipt-center-align">
+					<div>Invoice Signature:</div>
+					<div style="font-size: 90%;" t-esc="props.data.zm_sdc_info.zm_rcpt_sig"/>
+				</div>
+				
+				<div class="white_space_separator"/>
+				
+				<div t-if="props.data.zm_sdc_qrcode" class="sdc_qrcode">
+					<img t-att-src="props.data.zm_sdc_qrcode" alt="SDC QRCode"/>
+				</div>
+				
+				<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+				
+				<div>
+					<span>Invoice Number:</span>
+					<span t-esc="props.data.zm_sdc_info.zm_sale_id" class="pos-receipt-right-align"/>
+				</div>
+				
+				<div>
+					<span>
+						Date: <t t-esc="props.data.date.substring(0, 10)"/>
+					</span>
+					<span class="pos-receipt-right-align">
+						Time: <t t-esc="props.data.date.substring(11, 19)"/>
+					</span>
+				</div>
+				
+				<div>
+					<span>MRC:</span>
+					<span t-esc="props.data.zm_sdc_info.zm_mrc" class="pos-receipt-right-align"/>
+				</div>
+			</div>
+			
+			<div class="before-footer"/>
+			
+			<div t-if="props.data.pos_qr_code">
+				<br/><br/>
+				<div class="pos-receipt-order-data mb-2">
+					Scan me to request an invoice for your purchase.
+				</div>
+				<img id="posqrcode" t-att-src="props.data.pos_qr_code" class="pos-receipt-logo"/>
+			</div>
+			
+			<!-- Footer -->
+			<div t-if="props.data.footer">
+				
+				<div class="pos-receipt-contact"><hr style="margin: 10px 0;"/></div>
+				
+				<t t-esc="props.data.footer"/>
+			</div>
+			
+			<div class="after-footer">
+				<t t-foreach="props.data.paymentlines" t-as="line" t-key="line_index">
+					<t t-if="line.ticket">
+						<br/>
+						<div class="pos-payment-terminal-receipt">
+							<pre t-esc="line.ticket"/>
+						</div>
+					</t>
+				</t>
+			</div>
+			
+			<t t-if="props.shippingDate">
+				<br/>
+				<div class="pos-receipt-order-data">
+					Expected delivery:
+					<div><t t-esc="props.shippingDate"/></div>
+				</div>
+			</t>
+			
+			<br/>
+			
+			<div class="pos-receipt-order-data">
+				<div>
+					<span t-esc="props.data.name"/>
+					<span t-if="props.data.zm_lpo_number">
+						| LPO <t t-esc="props.data.zm_lpo_number"/>
+					</span>
+				</div>
+				<div>CIS V<span t-esc="props.data.zm_cis_version"/> <span id="provided_by">Provided By <b t-esc="props.data.odoo_supplier"/></span></div>
+			</div>
+			
+			<div class="after-footer"/>
+		</div>
+	</t>
+	
+</templates>

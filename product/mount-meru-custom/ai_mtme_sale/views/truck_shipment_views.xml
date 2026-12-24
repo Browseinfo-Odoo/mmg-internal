@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="truck_shipment_search" model="ir.ui.view">
+		<field name="name">truck.shipment.search</field>
+		<field name="model">truck.shipment</field>
+		<field name="arch" type="xml">
+			<search string="Truck Shipments">
+				<field name="name"/>
+				<field name="sale_order_id"/>
+				<field name="purchase_order_id"/>
+				<field name="tracking_ref"/>
+				<field name="vessel"/>
+				<field name="origin_warehouse_id"/>
+				<field name="dest_warehouse_id"/>
+				<field name="product_id"/>
+				<field name="transport_partner_id"/>
+				<field name="vehicle_id"/>
+				<field name="trailer_no"/>
+				<field name="driver_name"/>
+				<field name="driver_license"/>
+				<field name="loading_date"/>
+				<separator/>
+				<filter string="Draft" name="filter_state_draft" domain="[('state','=','draft')]"/>
+				<filter string="Loading Truck" name="filter_state_loading" domain="[('state','=','loading')]"/>
+				<filter string="Truck Loaded" name="filter_state_loaded" domain="[('state','=','loaded')]"/>
+				<filter string="En Route" name="filter_state_in_transit" domain="[('state','=','in_transit')]"/>
+				<filter string="Delivered" name="filter_state_done" domain="[('state','=','done')]"/>
+				<filter string="Cancelled" name="filter_state_cancel" domain="[('state','=','cancel')]"/>
+				<separator/>
+				<filter string="Not Cancelled" name="filter_state_not_cancel" domain="[('state','!=','cancel')]"/>
+				<separator/>
+				<filter string="Not Delivered" name="filter_state_not_done" domain="[('state','!=','done')]"/>
+				<group expand="0" string="Group By">
+					<filter string="Sale Order" name="groupby_sale_order_id" domain="[]" context="{'group_by': 'sale_order_id'}"/>
+					<filter string="Purchase Order" name="groupby_purchase_order_id" domain="[]" context="{'group_by': 'purchase_order_id'}"/>
+					<filter string="Origin" name="groupby_origin_warehouse_id" domain="[]" context="{'group_by': 'origin_warehouse_id'}"/>
+					<filter string="Destination" name="groupby_dest_warehouse_id" domain="[]" context="{'group_by': 'dest_warehouse_id'}"/>
+					<filter string="Product" name="groupby_product_id" domain="[]" context="{'group_by': 'product_id'}"/>
+					<filter string="Vehicle" name="groupby_vehicle_id" domain="[]" context="{'group_by': 'vehicle_id'}"/>
+					<filter string="Loading Date" name="groupby_loading_date" domain="[]" context="{'group_by': 'loading_date'}"/>
+					<filter string="Expected Delivery Date" name="groupby_expected_arrival_date" domain="[]" context="{'group_by': 'expected_arrival_date'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="truck_shipment_list" model="ir.ui.view">
+		<field name="name">truck.shipment.list</field>
+		<field name="model">truck.shipment</field>
+		<field name="arch" type="xml">
+			<list string="Truck Shipments" decoration-muted="state == 'draft'" decoration-info="state in ('loaded', 'in_transit')" decoration-danger="state == 'cancel'" decoration-success="state == 'done'">
+				<field name="name"/>
+				<field name="sale_order_id"/>
+				<field name="purchase_order_id" optional="show"/>
+				<field name="origin_warehouse_id" optional="show"/>
+				<field name="dest_warehouse_id" optional="show"/>
+				<field name="product_id" optional="show"/>
+				<field name="quantity" sum="Total Quantity" optional="show"/>
+				<field name="tracking_ref" optional="show"/>
+				<field name="vessel" optional="hide"/>
+				<field name="vehicle_id" optional="hide"/>
+				<field name="driver_name" optional="hide"/>
+				<field name="loading_date" optional="show"/>
+				<field name="expected_arrival_date" optional="show"/>
+				<field name="origin_pick_id" optional="hide"/>
+				<field name="dest_pick_id" optional="hide"/>
+				<field name="state"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="truck_shipment_form" model="ir.ui.view">
+		<field name="name">truck.shipment.form</field>
+		<field name="model">truck.shipment</field>
+		<field name="arch" type="xml">
+			<form string="Truck Shipment">
+				<field name="sale_company_id" invisible="1"/>
+				<field name="purc_company_id" invisible="1"/>
+				<field name="has_sale_company_access" invisible="1"/>
+				<field name="has_purc_company_access" invisible="1"/>
+				<field name="is_fuel_product" invisible="1"/>
+				<field name="product_id" invisible="1"/>
+				<field name="product_tracking" invisible="1"/>
+				<field name="frz_dest_pick_id" invisible="1"/>
+				
+				<header>
+					<button name="action_loading_truck" string="Loading Truck" class="oe_highlight" type="object" data-hotkey="q" invisible="state != 'draft' or not has_sale_company_access"/>
+					<button name="action_truck_loaded" string="Truck Loaded" class="oe_highlight" type="object" data-hotkey="q" invisible="state != 'loading' or not has_sale_company_access" confirm="Confirm that the truck was loaded? This will set the delivery note as done, create the invoice and will create the customer bill. Once confirmed the truck shipment can't be reversed back to draft or cancelled!"/>
+					<button name="action_in_transit" string="En Route" class="oe_highlight" type="object" data-hotkey="q" invisible="state != 'loaded' or not has_sale_company_access"/>
+					<button name="action_done" string="Shipment Received" class="oe_highlight" type="object" data-hotkey="q" invisible="state != 'in_transit' or not has_purc_company_access" confirm="Confirm that the truck has reached the destination and the stock was received?"/>
+					<button name="action_draft" string="Back to Draft" type="object" data-hotkey="w" invisible="state not in ('loading', 'cancel') or not has_sale_company_access"/>
+					<button name="action_cancel" string="Cancel" type="object" data-hotkey="e" invisible="state not in ('draft', 'loading') or not has_sale_company_access" confirm="Are you sure you want to cancel this truck shipment?"/>
+					
+					<field name="state" widget="account_move_statusbar_secured" statusbar_visible="draft,loading,loaded,in_transit,done"/>
+				</header>
+				<sheet>
+					<div class="oe_title">
+						<label for="name"/>
+						<h1>
+							<field name="name" invisible="not name"/>
+							<span invisible="name">Draft</span>
+						</h1>
+					</div>
+					<group>
+						<group>
+							<field name="sale_order_id" options="{'no_create': True}" readonly="sale_order_id and (state != 'draft' or not has_sale_company_access)"/>
+							<field name="origin_warehouse_id"/>
+							<field name="origin_pick_id"/>
+							<field name="sale_partner_id" string="Customer &amp; Delivery Address" invisible="sale_partner_id != sale_partner_shipping_id" context="{'show_address': True}"/>
+							<field name="sale_partner_id" string="Customer" invisible="sale_partner_id == sale_partner_shipping_id" context="{'show_address': True}"/>
+						</group>
+						<group>
+							<field name="purchase_order_id"/>
+							<field name="dest_warehouse_id"/>
+							<field name="dest_pick_id" invisible="not frz_dest_pick_id"/>
+							<field name="sale_partner_shipping_id" string="Delivery Address" invisible="sale_partner_id == sale_partner_shipping_id" context="{'show_address': True}"/>
+						</group>
+					</group>
+					
+					<group string="Product/Quantity">
+						<group>
+							<field name="sale_order_line_id" readonly="state != 'draft' or not has_sale_company_access" options="{'no_create': True, 'no_open': True}" context="{'sol_only_show_product_description': True}"/>
+						</group>
+						<group>
+							<field name="quantity" readonly="state not in ('draft', 'loading') or not has_sale_company_access"/>
+							<field name="remain_qty" invisible="state not in ('draft', 'loading') or not sale_order_line_id"/>
+						</group>
+					</group>
+					
+					<group string="Loading/Arrival Dates">
+						<group>
+							<field name="loading_date" readonly="state != 'draft' or not has_sale_company_access" options="{'warn_future': true}"/>
+							<field name="grn_actual_date" readonly="state == 'done'" invisible="not has_purc_company_access" options="{'warn_future': true}"/>
+						</group>
+						<group>
+							<field name="expected_arrival_date" readonly="state != 'draft' or not has_sale_company_access" required="state == 'draft' and has_sale_company_access"/>
+						</group>
+					</group>
+					
+					<group string="Transport Details">
+						<group colspan="2">
+							<field name="vehicle_id" readonly="state != 'draft' or not has_sale_company_access" options="{'no_create': True}"/>
+						</group>
+						<group>
+							<field name="trailer_no" readonly="state != 'draft' or not has_sale_company_access"/>
+							<field name="transport_partner_id" readonly="state != 'draft' or not has_sale_company_access"/>
+						</group>
+						<group>
+							<field name="driver_name" readonly="state not in ('draft', 'loading') or not has_sale_company_access"/>
+							<field name="driver_license" readonly="state not in ('draft', 'loading') or not has_sale_company_access"/>
+						</group>
+					</group>
+					
+					<group string="Delivery Details">
+						<group>
+							<field name="tracking_ref" readonly="state not in ('draft', 'loading') or not has_sale_company_access"/>
+							<field name="bl_number" invisible="is_fuel_product" readonly="state not in ('draft', 'loading') or not has_sale_company_access"/>
+						</group>
+						<group>
+							<field name="vessel"/>
+						</group>
+					</group>
+					
+					<group string="Fuel Parameters" invisible="not is_fuel_product">
+						<field name="fuel_delivery_ids" invisible="state not in ('draft', 'loading', 'loaded')" readonly="state not in ('draft', 'loading') or not has_sale_company_access" colspan="2" nolabel="1" context="{'default_product_id': product_id, 'default_volume_in': quantity}">
+							<list editable="bottom">
+								<field name="product_id" readonly="True" column_invisible="True" force_save="1"/>
+								<field name="compartment"/>
+								<field name="seal"/>
+								<field name="bl_number"/>
+								<field name="lot_id" column_invisible="parent.product_tracking != 'lot'" placeholder="If left empty, a new lot will be created..."/>
+								<field name="volume_in" string="Volume" sum="Total Volume"/>
+								<field name="density_in" string="Density" avg="Average Density"/>
+								<field name="temperature_in" string="Temperature" avg="Average Temperature"/>
+								<field name="volume_in_correction_factor" avg="Average 20°C Load Factor" optional="hide"/>
+								<field name="volume_in_at_20" sum="Total Load Volume At 20°C" optional="hide"/>
+							</list>
+						</field>
+						<field name="fuel_delivery_ids" invisible="state in ('draft', 'loading' , 'loaded')" readonly="state != 'in_transit' or not has_purc_company_access" colspan="2" nolabel="1">
+							<list editable="bottom" create="false" delete="false">
+								<field name="product_id" readonly="True" column_invisible="True"/>
+								<field name="compartment" readonly="True"/>
+								<field name="seal" readonly="True"/>
+								<field name="bl_number" readonly="True"/>
+								<field name="lot_id" readonly="True" optional="show" column_invisible="parent.product_tracking != 'lot'"/>
+								<field name="volume_in" readonly="True" sum="Total Volume"/>
+								<field name="density_in" readonly="True" avg="Average Density"/>
+								<field name="temperature_in" readonly="True" avg="Average Temperature"/>
+								<field name="volume_in_correction_factor" avg="Average 20°C Load Factor" optional="hide"/>
+								<field name="volume_in_at_20" sum="Total Load Volume At 20°C" optional="show"/>
+								<field name="volume_out" sum="Total Volume"/>
+								<field name="density_out" avg="Average Density"/>
+								<field name="temperature_out" avg="Average Temperature"/>
+								<field name="volume_out_correction_factor" avg="Average 20°C Off-Load Factor" optional="hide"/>
+								<field name="volume_out_at_20" sum="Total Off-Load Volume At 20°C" optional="show"/>
+								<field name="volume_gain_loss_at_20" sum="Total Gain / Loss at 20°C" optional="show"/>
+								<field name="volume_gain_loss_normal" sum="Total Normal Gain / Loss" optional="show"/>
+								<field name="claimable_loss" sum="Total Abnormal / Claimable Loss" optional="show"/>
+								<field name="billed_received_variance" sum="Total Billed Vs Received Variance" optional="show"/>
+								<field name="temperature_variance" sum="Total Temperature Variance" optional="show"/>
+							</list>
+						</field>
+					</group>
+					
+					<group string="Shipment Notes">
+						<field name="note" colspan="2" nolabel="1" placeholder="Shipment notes..." readonly="state not in ('draft', 'loading', 'loaded') or not has_sale_company_access"/>
+					</group>
+				</sheet>
+				<chatter/>
+			</form>
+		</field>
+	</record>
+	
+	<record id="truck_shipment_action" model="ir.actions.act_window">
+		<field name="name">Truck Shipments</field>
+		<field name="res_model">truck.shipment</field>
+		<field name="view_mode">list,form</field>
+		<field name="context">{'search_default_filter_state_not_cancel': 1, 'search_default_filter_state_not_done': 1}</field>
+	</record>
+	
+</odoo>

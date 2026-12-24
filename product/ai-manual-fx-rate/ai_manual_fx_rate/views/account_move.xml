@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="ai_view_invoice_form_exchange_rate_field_add_inherit" model="ir.ui.view">
+		<field name="name">ai.view.invoice.form.exchange.rate.field.add.inherit</field>
+		<field name="model">account.move</field>
+		<field name="inherit_id" ref="account.view_move_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="lines_currency_id" invisible="True"/>
+			</xpath>
+			<xpath expr="//div[@name='currency_conversion_div']" position="attributes">
+				<attribute name="invisible">currency_id == company_currency_id or apply_manual_exchange</attribute>
+			</xpath>
+			
+			<xpath expr="//group[@id='header_right_group']" position="inside">
+				 <field name="apply_manual_exchange" readonly="state in ['posted','cancel']" invisible="company_currency_id == currency_id or (state != 'draft' and not apply_manual_exchange)"/>
+				 <div invisible="not apply_manual_exchange or company_currency_id == currency_id" name="exchange_div" class="d-flex" colspan="2" style="margin-left: 25px;">
+					 <field style="width:25%" name="base_per_unit" readonly="state in ['posted','cancel']"/>
+					 <span class="oe_inline o_form_label mx-3" invisible="move_type == 'entry'"> Per </span>
+					 <field style="width:25%" name="transaction_currency_id" readonly="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+				 </div>
+				 <div invisible="not apply_manual_exchange or company_currency_id == currency_id" name="exchange_div_inverted" class="d-flex" colspan="2" style="margin-left: 25px;">
+					 <field style="width:25%" name="manual_exchange_rate" required="apply_manual_exchange" readonly="state in ['posted','cancel']"/>
+					 <span class="oe_inline o_form_label mx-3" invisible="move_type == 'entry'"> Per </span>
+					 <field style="width:25%" name="base_currency_id" readonly="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+				 </div>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

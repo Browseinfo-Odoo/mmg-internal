@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="ai_mtme_account_view_company_form" model="ir.ui.view">
+        <field name="name">ai_mtme_account.res.company.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="ai_mtme_base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="lut_arn_code" invisible="country_code != 'IN'"/>
+                <field name="iec_code" invisible="country_code != 'IN'"/>
+            </xpath>
+            
+            <xpath expr="//group[@name='company_confs']" position="after">
+				<group string="Intercompany Accounting" invisible="not id" groups="account.group_account_manager">
+					<group string="Intercompany Received Goods in Transit">
+						<field name="intercompany_goods_transit_in_id" string="Received Goods Account" domain="[('company_ids','=',id)]"/>
+					</group>
+					<group string="Intercompany Delivered Goods in Transit">
+						<field name="intercompany_goods_transit_out_id" string="Delivered Goods Account" domain="[('company_ids','=',id)]"/>
+					</group>
+				</group>
+			</xpath>
+        </field>
+    </record>
+	
+</odoo>

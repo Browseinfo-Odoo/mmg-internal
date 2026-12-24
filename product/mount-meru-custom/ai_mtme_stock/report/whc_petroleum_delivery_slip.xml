@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<template id="whc_petroleum_delivery_slip_report_document">
+		<t t-set="o" t-value="o.with_context(lang=lang)"/>
+		<t t-set="is_beira_warehouse" t-value="bool('Beira Petroleum Terminal' in o.picking_type_id.warehouse_id.name)"/>
+		
+		<div class="header">
+			<div style="text-align: center; border: 1px solid black; padding: 6px;">
+				<h3 style="margin: 0; font-weight: bold;">
+					<t t-if="is_beira_warehouse">
+						Mount Meru Petroleum Terminal
+					</t>
+					<t t-else="">
+						ACER PETROLEUM (T) LTD
+					</t>
+				</h3>
+				<p style="margin: 2px 0; font-size: 14px;">
+					<t t-if="is_beira_warehouse">
+						Próximo a Munhava Matope<br/>
+						Rua 2348<br/>
+						Munhava Beira (Município) Cidade da Beira
+					</t>
+					<t t-else="">
+						P.O Box No 78845, Dar Es Salaam, Tanzania<br/>
+						Tel: 022 2136805/6, Email: info@acerpetroleum.co.tz<br/>
+						ISO 9001:2015, Certificate No 305022111836Q
+					</t>
+				</p>
+			</div>
+			<table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-top: 0; table-layout: fixed;">
+				<tr>
+					<td style="width: 150px; border: 1px solid black; padding: 6px; text-align: center; vertical-align: middle;">
+						<img t-att-src="'/web/binary/company_logo'" style="height: 80px; width: auto; display: block; margin: 0 auto;" alt="Meru Logo"/>
+					</td>
+					<td style="text-align: center; border: 0; padding: 6px;">
+						<h4 style="margin: 0; font-weight: bold;">
+							<t t-if="is_beira_warehouse">
+								Beira Petroleum Terminal (WHC)
+							</t>
+							<t t-else="">
+								Meru Terminal
+							</t>
+						</h4>
+						<p style="margin: 2px 0; font-size: 14px;">
+							<t t-if="is_beira_warehouse">
+								Beira, Mozambique,
+							</t>
+							<t t-else="">
+								Dar es Salaam, Tanzania
+							</t>
+						</p>
+						<p style="margin: 2px 0; font-weight: bold; font-size: 16px;">
+							DELIVERY NOTE
+						</p>
+					</td>
+					<td style="width: 150px; border: 0; padding: 6px;"></td>
+				</tr>
+			</table>
+		</div>
+		
+		<div class="article" style="padding: 10px; margin-bottom: 30px;">
+			<div style="text-align: center; margin: 8px 0 8px 0;">
+				<u><strong style="font-size: 16px;">TRANSIT DELIVERY NOTE</strong></u>
+			</div>
+			
+			<div class="row" style="font-size: 12px; margin-bottom: 30px;">
+				<div class="col-8"/>
+				<div class="col-4">
+					<span style="margin-bottom: 10px;">TIN: <t t-esc="o.company_id.vat or '103-459-701'"/></span><br/>
+					<span style="margin-bottom: 10px;">TRANSIT DELIVERY NOTE NO: <t t-esc="o.name"/></span><br/>
+					<span>DATE: <t t-esc="o.create_date and o.create_date.strftime('%d/%m/%Y') or ''"/></span>
+				</div>
+			</div>
+			
+			<table style="width: 80%; border-collapse: collapse; margin-bottom: 30px; font-size: 10px;">
+				<tr>
+					<td style="border: 1px solid black; padding: 4px; width: 20%;"><strong>CONSIGNED TO</strong></td>
+					<td style="border: 1px solid black; padding: 4px; width: 30%;"><t t-esc="o.partner_id.name"/></td>
+					<td style="border: 1px solid black; padding: 4px;"><t t-esc="o.partner_id.country_id.name"/></td>
+				</tr>
+				<tr><td style="border: 1px solid black; height: 22px;" colspan="3"/></tr>
+				<tr>
+					<td style="border: 1px solid black; padding: 4px;"><strong>T PIN NUMBER</strong></td>
+					<td style="border: 1px solid black; padding: 4px;" colspan="2"><t t-esc="o.partner_id.vat or ''"/></td>
+				</tr>
+			</table>
+			
+			<table style="width: 50%; border-collapse: collapse; margin-bottom: 30px; font-size: 10px;">
+				<tr>
+					<td style="border: 1px solid black; padding: 4px;">
+						<strong>LOADING DEPOT :-</strong> <t t-esc="o.location_id.complete_name"/>
+					</td>
+				</tr>
+				<tr>
+					<td style="border: 1px solid black; padding: 4px;">
+						<strong>TRUCK NO:</strong> <t t-esc="o.x_studio_vehicle_no.display_name"/>
+					</td>
+				</tr>
+				<tr>
+					<td style="border: 1px solid black; padding: 4px;">
+						<strong>DRIVER NAME:</strong> <t t-esc="o.driver_name"/>
+					</td>
+				</tr>
+			</table>
+			
+			<table style="width: 50%; border-collapse: collapse; margin-bottom: 30px; font-size: 10px;">
+				<tr>
+					<td style="border: 1px solid black; padding: 4px; text-align: center; background-color: #e8e8e8;">
+						<strong>TRANSPORTER</strong>
+					</td>
+				</tr>
+				<tr style="height: 22px;">
+					<td style="border: 1px solid black; padding: 4px;">
+						<t t-esc="o.transporter_name"/>
+					</td>
+				</tr>
+			</table>
+			
+			<table style="width: 100%; border-collapse: collapse; font-size: 9px; margin-bottom: 30px;">
+				<thead>
+					<tr style="background-color: #d0d0d0;">
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">PRODUCT</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">PACK</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">VOLUME @ OBS LTRS.</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">TEMP (C)</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">SPECIFIC DENSITY</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">CONVERSION FACTOR</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">VOLUME @ 20 C</th>
+						<th style="border: 1px solid black; padding: 4px; text-align: center;">WEIGHT (MT)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<t t-foreach="o.fuel_delivery_ids" t-as="fuel_line">
+						<tr>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-field="fuel_line.product_id.name"/>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span>BULK</span>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-esc="'{:,.0f}'.format(fuel_line.volume_in)"/>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-field="fuel_line.temperature_in"/>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-field="fuel_line.density_in"/>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-field="fuel_line.volume_in_correction_factor"/>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-esc="'{:,.0f}'.format(fuel_line.volume_in_at_20)"/>
+							</td>
+							<td style="border: 1px solid black; padding: 4px; text-align: center;">
+								<span t-esc="'{:,.0f}'.format(fuel_line.weight_mt_in)"/>
+							</td>
+						</tr>
+					</t>
+				</tbody>
+				<tfoot>
+					<tr>
+						<td style="border: 1px solid black; padding: 4px; text-align: center; font-weight: bold;">GRAND</td>
+						<td style="border: 1px solid black; padding: 4px; text-align: center; font-weight: bold;">TOTAL</td>
+						<td style="border: 1px solid black; padding: 4px; text-align: center; font-weight: bold;">
+							<t t-esc="'{:,.0f}'.format(sum(o.fuel_delivery_ids.mapped('volume_in')))"/>
+						</td>
+						<td style="border: 1px solid black; padding: 4px;" colspan="3"></td>
+						<td style="border: 1px solid black; padding: 4px; text-align: center; font-weight: bold;">
+							<t t-esc="'{:,.0f}'.format(sum(o.fuel_delivery_ids.mapped('volume_in_at_20')))"/>
+						</td>
+						<td style="border: 1px solid black; padding: 4px; text-align: center; font-weight: bold;">
+							<t t-esc="'{:,.0f}'.format(sum(o.fuel_delivery_ids.mapped('weight_mt_in')))"/>
+						</td>
+					</tr>
+				</tfoot>
+			</table>
+						
+			<p t-field="o.note" style="font-size: 10px; margin-top: 15px;"/>
+			
+			<div class="row" style="font-size: 12px; margin-top: 40px; page-break-inside: avoid;">
+				<div class="col-6">
+					<div>
+						<p style="margin: 0;">PREPARED BY NAME: <span t-field="o.create_uid.name"/></p>
+						<p style="margin-top: 40px;">SIGNATURE – ____________________________________________________________</p>
+					</div>
+				</div>
+				<div class="col-6">
+					<p style="margin: 0;">PRODUCTS RECEIVED BY NAME: <t t-esc="o.driver_name"/></p>
+					<p style="margin: 0; font-size: 9px; padding-left: 10px;">(NAME OF DRIVER)</p>
+					<p style="margin-top: 30px;">SIGNATURE ____________________________________________________________</p>
+					<br/><br/>
+					<p style="margin: 0;">AUTHORISED SIGNATORY NAME</p>
+					<p style="margin-top: 40px;">SIGNATURE ____________________________________________________________</p>
+				</div>
+			</div>
+		</div>
+		
+		<div class="footer">
+			<!-- 
+			<div class="o_footer_content border-top pt-2 text-center">
+				<div class="text-muted">Page <span class="page"/> / <span class="topage"/></div>
+			</div>
+			 -->
+		</div>
+	</template>
+	
+	<template id="whc_petroleum_delivery_slip_report">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-call="ai_mtme_stock.whc_petroleum_delivery_slip_report_document" t-lang="o._get_report_lang()"/>
+			</t>
+		</t>
+	</template>
+	
+	<record id="paperformat_whc_petroleum_delivery_slip" model="report.paperformat">
+		<field name="name">A4 - WHC Petroleum Delivery Slip</field>
+		<field name="default" eval="True"/>
+		<field name="format">A4</field>
+		<field name="orientation">Portrait</field>
+		<field name="margin_top">57</field>
+		<field name="margin_bottom">10</field>
+		<field name="margin_left">5</field>
+		<field name="margin_right">5</field>
+		<field name="header_line" eval="False"/>
+		<field name="header_spacing">50</field>
+		<field name="dpi">90</field>
+	</record>
+	
+	<record id="action_report_whc_petroleum_delivery_slip" model="ir.actions.report">
+		<field name="name">WHC Petroleum Delivery Slip</field>
+		<field name="model">stock.picking</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">ai_mtme_stock.whc_petroleum_delivery_slip_report</field>
+		<field name="report_file">ai_mtme_stock.whc_petroleum_delivery_slip_report</field>
+		<field name="print_report_name">'WHC Petroleum Delivery Slip - %s - %s' % (object.partner_id.name or '', object.name)</field>
+		<field name="paperformat_id" ref="ai_mtme_stock.paperformat_whc_petroleum_delivery_slip"/>
+		<field name="binding_model_id" ref="model_stock_picking"/>
+		<field name="binding_type">report</field>
+		<field name="domain" eval="[('company_country_code','=','AE')]"/>
+	</record>
+	
+</odoo>

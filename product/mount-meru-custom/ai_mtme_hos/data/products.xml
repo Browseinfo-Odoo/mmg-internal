@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+	<record id="convenience_fee_product" model="product.product">
+		<field name="name">Convenience Fee</field>
+		<field name="type">service</field>
+		<field name="sale_ok" eval="False"/>
+		<field name="purchase_ok" eval="False"/>
+		<field name="list_price">0.0</field>
+		<field name="invoice_policy">order</field>
+		<field name="company_id" eval="False"/>
+		<field name="active" eval="False"/>
+	</record>
+	
+</odoo>

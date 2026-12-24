@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="purchase_export_report_document">
+		<t t-set="o" t-value="o.with_context(lang=lang)"/>
+		<t t-set="company" t-value="o.company_id.sudo()"/>
+		
+		<div class="header"></div>
+		
+		<div class="article" style="font-family: Arial, Helvetica, sans-serif; font-size: 18px;">
+			<div style="text-align: center; font-weight: bold; margin-top: 1.0cm; text-decoration: underline;">
+				<div>Export Declaration for procuring goods ar concessional GST rate as per Notification No. 41/2017 – Integrated Tax Act,2017 dated 23.10.2017 and Notification No. 40/2017 – Central Tax     Act,2017 dated 23.10.2017</div>
+			</div>
+			
+			<div style="font-family: Arial, Helvetica, sans-serif; font-size: 18px; margin-top: 1.0cm;">
+				<div class="row" style="padding-bottom: 5px;">
+					<div class="col-8">
+						<div>`MOUNT MERU INDIA PVT LTD</div>
+						<div>Unit no. 3, 9th Floor, Wing-D,</div>
+						<div>Times Square Phase -D IT park,</div>
+						<div>Marol, Andheri- Kurla Road,</div>
+						<div>Andheri- East, Mumbai- 400059</div>
+						<div>CIN no.: U74999MH2012PTC235476</div>
+						<div>PAN: AAICM1610M</div>
+						<div>GSTIN: 27AAICM1610M1ZF</div>
+						<div>Website: www.mountmerugroup.com</div>
+						<div>Tel. 022-4004 3260</div>
+					</div>
+					<div class="col-4">
+						<img src="/ai_mtme_base/static/img/mme_logo.jpeg" alt="" style="width: 6cm; height: 6cm; margin-left: 1cm; margin-top: -1cm;"/>
+					</div>
+				</div>
+			</div>
+			
+			<div style="margin-top: 0.4cm;">
+				<div>To</div>
+				<div t-field="o.with_context(partner_details_show_only_address=True).partner_id.partner_details"/>
+			</div>
+			
+			<div style="margin-top: 0.4cm;">
+				Date: <span t-field="o.date_order" t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/>
+			</div>
+			
+			<div style="margin-top: 0.4cm;">
+				We M/s Mount Meru India Pvt Ltd GST NO. 27AAICM1610M1ZF intend to procure goods for export at concessional rate of duty CGST 0.05% &amp; SGST 0.05% / IGST 0.1% from <span t-field="o.partner_id.name"/> having GST NO. <span t-field="o.partner_id.vat"/> and declare that
+			</div>
+			
+			<ol style="margin-top: 0.3cm;" type="1">
+				<li>The procured goods shall be exported within 90 days from the date of issue of Tax Invoice.</li>
+				<li>We will declare suppliers Tax Invoice No, Date and GST NO in shipping bill.</li>
+				<li>The goods will be dispatched from the manufacturer factory to our registered office<t t-if="o.incoterm_location"> <span t-field="o.incoterm_location"/></t>.</li>
+			</ol>
+			
+			<div style="margin-top: 0.4cm;">
+				After export of such procured goods of concessional rate of duty CGST 0.05% &amp; SGST 0.05% / IGST 0.1% from <span t-field="o.partner_id.name"/>, we shall submit shipping bill copy with proof of export documents to <span t-field="o.partner_id.name"/> within 90 days from the date of issue of Tax Invoice.
+			</div>
+			
+			<div style="margin-top: 0.4cm;">
+				<div>
+					If we fail to export within 90days and to provide the confirmation documents to <span t-field="o.partner_id.name"/>, then the concessional GST will be reversed with applicable GST at that time and we Mount Meru India Pvt Ltd, are liable to pay to <span t-field="o.partner_id.name"/> having GST NO. <span t-field="o.partner_id.vat"/>, the excess GST amount along with applicable Interest, penalty or any other dues charges by authorities and paid by the vendor.
+				</div>
+			</div>
+			
+			<div style="margin-top: 0.4cm;">
+				Let us know in case any further compliance from our end is required. <span t-field="company.name"/> shall not be liable in case of any further compliance is excepted but not communicated to us by the vendor in writing prior to the day of shipment.
+			</div>
+			
+			<div style="margin-top: 0.4cm;">
+				<div>Enclosed Documents:</div>
+				<div>Our PO NO. : <span t-field="o.name"/></div>
+				<div>COPY OF IEC</div>
+				<div>COPY OF RCMC</div>
+				<div>COPY OF GST certificate</div>
+			</div>
+		</div>
+		
+		<div class="footer"></div>
+		
+	</template>
+	
+	<template id="purchase_export_report">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-set="lang" t-value="o.partner_id.lang"/>
+				<t t-call="ai_mtme_purchase.purchase_export_report_document" t-lang="lang"/>
+			</t>
+		</t>
+	</template>
+	
+	<record id="purchase_export_report_action" model="ir.actions.report">
+		<field name="name">Export Declaration</field>
+		<field name="model">purchase.order</field>
+		<field name="report_type">qweb-pdf</field>
+		<field name="report_name">ai_mtme_purchase.purchase_export_report</field>
+		<field name="report_file">ai_mtme_purchase.purchase_export_report</field>
+		<field name="print_report_name">'Export Declaration - %s' % object.name</field>
+		<field name="binding_model_id" ref="model_purchase_order"/>
+		<field name="binding_type">report</field>
+		<field name="domain" eval="[('country_code','=','IN')]"/>
+		<field name="paperformat_id" ref="ai_mtme_account.report_export_invoice_report_paperformat"/>
+	</record>
+	
+</odoo>

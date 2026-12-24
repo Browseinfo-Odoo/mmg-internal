@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+user_access_fuel_delivery,fuel.delivery user,model_fuel_delivery,stock.group_stock_user,1,1,1,1
+
+access_stock_valuation_layer_revaluation_req,access stock.valuation.layer.revaluation.req,model_stock_valuation_layer_revaluation_req,stock.group_stock_manager,1,1,1,0
+
+stock_user_access_fuel_density_factor_59,fuel.density.factor.59 stock_user,model_fuel_density_factor_59,stock.group_stock_user,1,0,0,0
+
+stock_user_access_fuel_density_factor_60,fuel.density.factor.60 stock_user,model_fuel_density_factor_60,stock.group_stock_user,1,0,0,0
+
+stock_admin_access_change_actual_date_wizard,change.actual.date.wizard stock_admin,model_change_actual_date_wizard,stock.group_stock_manager,1,1,1,1

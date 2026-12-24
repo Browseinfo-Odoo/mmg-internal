@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventory_valuation_report,access.inventory.valuation.report,model_inventory_valuation_report,stock.group_stock_user,1,1,1,1
+access_inventory_quantity_report,access.inventory.quantity.report,model_inventory_quantity_report,stock.group_stock_user,1,1,1,1
+access_inventory_warehouse_report,access.inventory.warehouse.report,model_inventory_warehouse_report,stock.group_stock_user,1,1,1,1
+access_receipt_landed_cost_report,access.landed.cost.report,model_inventory_landed_report,stock.group_stock_user,1,1,1,1

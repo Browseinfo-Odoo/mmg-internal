@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+accountant_access_link_bill_to_po_wizard,account.link.bill.to.po.wizard,model_link_bill_to_po_wizard,account.group_account_user,1,1,1,1
+purchase_manager_access_link_bill_to_po_wizard,purchase.link.bill.to.po.wizard,model_link_bill_to_po_wizard,purchase.group_purchase_manager,1,1,1,1

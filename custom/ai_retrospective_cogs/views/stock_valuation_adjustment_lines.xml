@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="stock_valuation_adjustment_lines_search" model="ir.ui.view">
+		<field name="name">stock.valuation.adjustment.lines.search</field>
+		<field name="model">stock.valuation.adjustment.lines</field>
+		<field name="arch" type="xml">
+			<search string="Product Landed Costs">
+				<field name="product_id"/>
+				<group string="Group By">
+					<filter string="Product" name="groupby_product_id" context="{'group_by': 'product_id'}"/>
+					<filter string="Date" name="groupby_date" context="{'group_by': 'date:month'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="stock_valuation_adjustment_lines_list" model="ir.ui.view">
+		<field name="name">stock.valuation.adjustment.lines.list</field>
+		<field name="model">stock.valuation.adjustment.lines</field>
+		<field name="arch" type="xml">
+			<list string="Product Landed Costs">
+				<field name="name" optional="show"/>
+				<field name="product_id" optional="hide"/>
+				<field name="cost_id" optional="show"/>
+				<field name="date" optional="show"/>
+				
+				<field name="quantity" optional="hide" sum="Total Quantity"/>
+				<field name="weight" optional="hide" sum="Total Weight"/>
+				<field name="volume" optional="hide" sum="Total Volume"/>
+				
+				<field name="former_cost" optional="hide" sum="Total Original Cost"/>
+				<field name="additional_landed_cost" optional="show" sum="Total Additional Cost"/>
+				<field name="final_cost" optional="hide" sum="Total Final Cost"/>
+				
+				<field name="currency_id" column_invisible="True"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="stock_valuation_adjustment_lines_action" model="ir.actions.act_window">
+		<field name="name">Product Landed Costs</field>
+		<field name="res_model">stock.valuation.adjustment.lines</field>
+		<field name="view_mode">list</field>
+		<field name="view_id" ref="ai_retrospective_cogs.stock_valuation_adjustment_lines_list"/>
+	</record>
+	
+</odoo>

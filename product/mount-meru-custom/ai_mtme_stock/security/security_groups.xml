@@ -1,0 +1,7 @@
+<odoo>
+	
+    <record id="ai_stock_adj_approval.approve_stock_adj" model="res.groups">
+        <field name="name">Approve Inventory Adjustment [Deprecated/Unused]</field>
+    </record>
+    
+</odoo>

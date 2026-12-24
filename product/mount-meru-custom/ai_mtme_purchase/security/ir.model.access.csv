@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+int_user_access_product_landed_cost,product.landed.cost,model_product_landed_cost,base.group_user,1,0,0,0
+purch_admin_access_product_landed_cost,product.landed.cost,model_product_landed_cost,purchase.group_purchase_manager,1,1,1,1

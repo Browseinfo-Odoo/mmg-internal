@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+	<record id="capex_product_group" model="product.group">
+		<field name="name">Capex</field>
+	</record>
+ 
+	<record id="consumable_product_group" model="product.group">
+		<field name="name">Consumable</field>
+	</record>
+	
+	<record id="spare_product_group" model="product.group">
+		<field name="name">Spare</field>
+	</record>
+	
+</odoo>

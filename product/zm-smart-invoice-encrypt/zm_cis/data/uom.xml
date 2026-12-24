@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+    <!-- UOM Categories -->
+    
+    <record id="product_uom_categ_paper_qty" model="uom.category">
+        <field name="name">Paper Quantity</field>
+    </record>
+    <record id="product_uom_categ_proportion" model="uom.category">
+        <field name="name">Proportion</field>
+    </record>
+    <record id="product_uom_categ_power" model="uom.category">
+        <field name="name">Power</field>
+    </record>
+	
+    <!-- UOMs -->
+    <record id="product_uom_gross" model="uom.uom">
+        <field name="name">Gross</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="144"/>
+    </record>
+    <record id="product_uom_pair_4b" model="uom.uom">
+        <field name="name">Pair (4B)</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2"/>
+    </record>
+    <record id="product_uom_pair_pr" model="uom.uom">
+        <field name="name">Pair (PR)</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="2"/>
+    </record>
+    <record id="product_uom_cap" model="uom.uom">
+        <field name="name">Capsule</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_box" model="uom.uom">
+        <field name="name">Box</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_can" model="uom.uom">
+        <field name="name">Can</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_cell" model="uom.uom">
+        <field name="name">Cell</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_bag" model="uom.uom">
+        <field name="name">Bag</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_block" model="uom.uom">
+        <field name="name">Block</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_number" model="uom.uom">
+        <field name="name">Number</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_packet" model="uom.uom">
+        <field name="name">Packet</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_plate" model="uom.uom">
+        <field name="name">Plate</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_reel" model="uom.uom">
+        <field name="name">Reel</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_roll" model="uom.uom">
+        <field name="name">Roll</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_set" model="uom.uom">
+        <field name="name">Set</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_tube" model="uom.uom">
+        <field name="name">Tube</field>
+        <field name="category_id" ref="uom.product_uom_categ_unit"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+	
+	<record id="product_uom_drum" model="uom.uom">
+        <field name="name">Drum</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="208.0"/>
+    </record>
+	<record id="product_uom_barrel" model="uom.uom">
+        <field name="name">Barrel</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="158.987294928"/>
+    </record>
+	<record id="product_uom_bll_barrel" model="uom.uom">
+        <field name="name">BLL Barrel</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="158.987294928"/>
+    </record>
+    <record id="product_uom_litre_ltr" model="uom.uom">
+        <field name="name">Litre (LTR)</field>
+        <field name="category_id" ref="uom.product_uom_categ_vol"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1.0"/>
+    </record>
+	
+	<record id="product_uom_sheet" model="uom.uom">
+        <field name="name">Sheet</field>
+        <field name="category_id" ref="product_uom_categ_paper_qty"/>
+        <field name="factor">1.0</field>
+        <field name="uom_type">reference</field>
+    </record>
+	<record id="product_uom_bundle" model="uom.uom">
+        <field name="name">Bundle</field>
+        <field name="category_id" ref="product_uom_categ_paper_qty"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1000.0"/>
+    </record>
+	
+	<record id="product_uom_carat" model="uom.uom">
+		<field name="name">Carat</field>
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor" eval="5000"/>
+    </record>
+    <record id="product_uom_milligram" model="uom.uom">
+        <field name="category_id" ref="uom.product_uom_categ_kgm"/>
+        <field name="name">mg</field>
+        <field name="uom_type">smaller</field>
+        <field name="factor" eval="1000000"/>
+    </record>
+    
+    <record id="product_uom_metre_mtr" model="uom.uom">
+        <field name="name">Metre (MTR)</field>
+        <field name="category_id" ref="uom.uom_categ_length"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1"/>
+    </record>
+    <record id="product_uom_link" model="uom.uom">
+		<field name="name">Link</field>
+        <field name="category_id" ref="uom.uom_categ_length"/>
+        <field name="uom_type">smaller</field>
+        <field name="factor" eval="4.9709695379"/>
+    </record>
+	
+	<record id="product_uom_ppt" model="uom.uom">
+		<field name="name">Parts Per Thousand</field>
+        <field name="category_id" ref="product_uom_categ_proportion"/>
+        <field name="uom_type">reference</field>
+        <field name="factor" eval="1.0"/>
+    </record>
+	
+	<record id="product_uom_kilowatt" model="uom.uom">
+		<field name="name">Kilowatt</field>
+        <field name="category_id" ref="product_uom_categ_power"/>
+        <field name="uom_type">reference</field>
+        <field name="factor" eval="1.0"/>
+    </record>
+	<record id="product_uom_megawatt" model="uom.uom">
+		<field name="name">Megawatt</field>
+        <field name="category_id" ref="product_uom_categ_power"/>
+        <field name="uom_type">bigger</field>
+        <field name="factor_inv" eval="1000.0"/>
+    </record>
+	
+</odoo>

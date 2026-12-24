@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="mount_meru_external_header">
+		<div class="row" style="padding-bottom: 5px; font-family: Arial, Helvetica, sans-serif;">
+			<div class="col-8">
+				<span t-field="company.company_details" class="text-nowrap"/>
+			</div>
+			<div class="col-4">
+				<img src="/ai_mtme_base/static/img/mme_logo.jpeg" alt="" style="width: 6cm; height: 6cm; margin-left: 1cm; margin-top: -1cm;"/>
+			</div>
+		</div>
+	</template>
+	
+	<template id="mount_meru_external_layout">
+		<div t-if="not avoid_external_layout_header" t-attf-class="o_company_#{company.id}_layout header">
+			<div class="article">
+				<t t-call="ai_mtme_base.mount_meru_external_header"/>
+			</div>
+		</div>
+		
+		<t t-set="layout_background_url"
+		   t-value="'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else
+				'/base/static/img/demo_logo_report.png' if company.layout_background == 'Demo logo' else ''"/>
+		
+		<div t-attf-class="article o_report_layout_standard o_table_standard o_company_#{company.id}_layout o_snail_mail {{'o_report_layout_background' if company.layout_background != 'Blank' else ''}}"
+			 t-attf-style="{{ 'background-image: url(%s);' % layout_background_url if layout_background_url else '' }}"
+			 t-att-data-oe-model="o and o._name"
+			 t-att-data-oe-id="o and o.id"
+			 t-att-data-oe-lang="o and o.env.context.get('lang')">
+			<t t-call="web.address_layout"/>
+			<h2 t-out="layout_document_title"/>
+			<t t-out="0"/>
+		</div>
+		
+		<div t-attf-class="footer o_company_#{company.id}_layout {{report_type != 'pdf' and 'mt-auto'}}">
+			<div class="o_footer_content d-flex pt-2">
+				<div class="flex-grow-1 text-start me-2">
+					<span t-if="not avoid_external_layout_footer" t-field="company.report_footer"/>
+				</div>
+				<div class="text-end" style="margin-right: -40px; margin-top: -10px;">
+					<div t-if="report_type == 'pdf' and display_name_in_footer" t-out="o.name">(document name)</div>
+					<div t-if="report_type == 'pdf'" class="text-nowrap">Page <span class="page"/> / <span class="topage"/></div>
+				</div>
+			</div>
+		</div>
+	</template>
+	
+</odoo>

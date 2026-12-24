@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="inv_freight_insurance_cost_wizard_form" model="ir.ui.view">
+		<field name="name">inv.freight.insurance.cost.wizard.form</field>
+		<field name="model">inv.freight.insurance.cost.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<field name="base_currency_id" invisible="True"/>
+				<field name="company_id" invisible="True"/>
+				
+				<group>
+					<group>
+						<field name="move_id" options="{'no_open': True}" invisible="True"/>
+						<field name="freight_cost" force_update="1"/>
+						<field name="freight_cost_comp" string="Freight Cost ($)" help="Freight cost in sale currency" invisible="base_currency_id == currency_id or not freight_cost"/>
+						<field name="insurance_cost" force_update="1"/>
+						<field name="insurance_cost_comp" string="Insurance Cost ($)" help="Insurance cost in sale currency" invisible="base_currency_id == currency_id or not insurance_cost"/>
+					</group>
+					<group>
+						<field name="currency_id" options="{'no_open': True, 'no_create': True}"/>
+						
+						<field name="apply_manual_exchange" invisible="base_currency_id == currency_id"/>
+						<div invisible="base_currency_id == currency_id" name="exchange_div" class="d-flex" colspan="2" style="margin-left: 25px;">
+							<field style="width:25%" name="base_per_unit"/>
+							<span class="oe_inline o_form_label mx-3"> Per </span>
+							<field style="width:25%" name="transaction_currency_id" readonly="1" force_update="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+						</div>
+						<div invisible="base_currency_id == currency_id" name="exchange_div_inverted" class="d-flex" colspan="2" style="margin-left: 25px;">
+							<field style="width:25%" name="manual_exchange_rate"/>
+							<span class="oe_inline o_form_label mx-3"> Per </span>
+							<field style="width:25%" name="base_currency_id" readonly="1" force_update="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+						</div>
+					</group>
+				</group>
+				<group string="Products To Add Freight/Insurance Costs">
+					<field name="move_line_ids" class="force_create_false force_delete_false" nolabel="1" colspan="2">
+						<list create="False" delete="False" editable="top" open_form_view="False" expand="False">
+							<field name="name" string="Product" readonly="True"/>
+							<field name="quantity" readonly="True"/>
+							<field name="product_uom_id" readonly="True" options="{'no_open': True}" groups="uom.group_uom"/>
+							<field name="original_price_unit"/>
+							<field name="price_unit" force_update="1" string="Unit Price + Costs" readonly="True" optional="hide" groups="base.group_no_one"/>
+							<field name="tax_ids" readonly="True" widget="many2many_tags"/>
+							<field name="discount" readonly="True" groups="sale.group_discount_per_so_line"/>
+							<field name="freight_cost_aux" column_invisible="not parent.freight_cost" sum="Total Freight Cost"/>
+							<field name="insurance_cost_aux" column_invisible="not parent.insurance_cost" sum="Total Insurance Cost"/>
+							<field name="price_total_aux" string="Total Amount" sum="Total Amount"/>
+							<field name="currency_id" column_invisible="True"/>
+						</list>
+					</field>
+				</group>
+				
+				<footer>
+					<button string="Apply Costs" name="btn_add_costs" type="object" class="oe_highlight" data-hotkey="q" invisible="not freight_cost and not insurance_cost"/>
+					<button string="Apply Costs" name="btn_add_costs" type="object" class="oe_highlight disabled" invisible="freight_cost or insurance_cost"/>
+					<button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="inv_freight_insurance_cost_wizard_action" model="ir.actions.act_window">
+		<field name="name">Add Invoice Freight &amp; Insurance Costs</field>
+		<field name="res_model">inv.freight.insurance.cost.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+	
+</odoo>

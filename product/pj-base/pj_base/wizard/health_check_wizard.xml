@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="health_check_wizard_form" model="ir.ui.view">
+		<field name="name">health.check.wizard.form</field>
+		<field name="model">health.check.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<field name="state" invisible="True"/>
+
+				<p name="description" invisible="state != 'draft'">
+					This wizard will analyze your database and will check for issues, warnings or inconsistencies and will present a report when it finishes. This might take a few minutes to complete...
+				</p>
+
+				<field name="message" force_save="1" invisible="state != 'done'"/>
+
+				<footer>
+					<button string="Run Health Check" name="btn_run_health_check" type="object" class="btn btn-primary" data-hotkey="q" invisible="state != 'draft'"/>
+					<button string="Run Again" name="btn_run_again" type="object" class="btn btn-secondary" data-hotkey="1" invisible="state != 'done'" confirm="Confirm that you would like to run the health check again?"/>
+					<button string="Close" name="btn_close" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+
+	<record id="health_check_wizard_action" model="ir.actions.act_window">
+		<field name="name">Database Health Check</field>
+		<field name="res_model">health.check.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="view_id" ref="health_check_wizard_form"/>
+		<field name="target">new</field>
+	</record>
+
+</odoo>

@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "Retrospective COGS Calculation",
+    'summary': "Retrospective COGS Calculation",
+    'description': "Retrospective COGS Calculation",
+    'author': "Advance Insight",
+    'website': "http://www.advanceinsight.dev",
+    'category': 'Advance Insight Custom',
+    'version': '18.0.1.0.2',
+    'license': 'Other proprietary',
+    'depends': [
+        'sale_stock',
+        'purchase_stock',
+        'stock_landed_costs',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/security_rules.xml',
+        'wizard/update_product_valuation_wizard.xml',
+        'views/stock_valuation_adjustment_lines.xml',
+        'views/daily_product_valuation.xml',
+        'views/stock_picking.xml',
+        'views/res_company.xml',
+        'views/menus.xml',
+    ],
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+    'sequence': -1,
+}

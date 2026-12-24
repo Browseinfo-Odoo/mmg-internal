@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem name="Default Effective Date Journal" id="menu_configuration_journal_setup" action="action_configuration_default_stock_journal" sequence="0" parent="account.menu_finance_configuration" groups="account.group_account_invoice"/>
+	
+</odoo>

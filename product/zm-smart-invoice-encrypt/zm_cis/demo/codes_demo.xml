@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<function model="pj.utils" name="set_updatable" eval="[['uom.product_uom_unit', 'uom.product_uom_litre', 'uom.product_uom_hour']]"/>
+	
+	<record id="cis_demo_code_uom_u" model="zm.cis.code">
+	    <field name="cdClsNm">Quantity Unit</field>
+	    <field name="cd">U</field>
+	    <field name="cdNm">Pieces/item [Number]</field>
+	    <field name="cdDesc">Pieces/item [Number]</field>
+	    <field name="srtOrd">42</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	<record id="uom.product_uom_unit" model="uom.uom">
+		<field name="zm_cis_code_id" ref="zm_cis.cis_demo_code_uom_u"/>
+	</record>
+	
+	<record id="cis_demo_code_uom_l" model="zm.cis.code">
+	    <field name="cdClsNm">Quantity Unit</field>
+	    <field name="cd">L</field>
+	    <field name="cdNm">Litre</field>
+	    <field name="cdDesc">Litre</field>
+	    <field name="srtOrd">21</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	<record id="uom.product_uom_litre" model="uom.uom">
+		<field name="zm_cis_code_id" ref="cis_demo_code_uom_l"/>
+	</record>
+	
+	<record id="cis_demo_code_uom_no" model="zm.cis.code">
+	    <field name="cdClsNm">Quantity Unit</field>
+	    <field name="cd">NO</field>
+	    <field name="cdNm">Number</field>
+	    <field name="cdDesc">Number</field>
+	    <field name="srtOrd">31</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	<record id="uom.product_uom_hour" model="uom.uom">
+		<field name="zm_cis_code_id" ref="cis_demo_code_uom_no"/>
+	</record>
+	
+
+	
+	<record id="cis_demo_code_refund_reason_01" model="zm.cis.code">
+	    <field name="cdClsNm">Refund Reason</field>
+	    <field name="cd">01</field>
+	    <field name="cdNm">Missing Quantity</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">1</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_refund_reason_03" model="zm.cis.code">
+	    <field name="cdClsNm">Refund Reason</field>
+	    <field name="cd">03</field>
+	    <field name="cdNm">Damaged</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">3</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	
+	
+	<record id="cis_demo_code_stock_in_out_01" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">01</field>
+	    <field name="cdNm">Import</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">1</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_02" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">02</field>
+	    <field name="cdNm">Purchase</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">2</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_03" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">03</field>
+	    <field name="cdNm">Return</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">3</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_04" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">04</field>
+	    <field name="cdNm">Stock Movement</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">4</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_05" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">05</field>
+	    <field name="cdNm">Processing</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">5</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_06" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">06</field>
+	    <field name="cdNm">Adjustment</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">6</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_11" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">11</field>
+	    <field name="cdNm">Sale</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">11</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_12" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">12</field>
+	    <field name="cdNm">Return</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">12</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_13" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">13</field>
+	    <field name="cdNm">Stock Movement</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">13</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_14" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">14</field>
+	    <field name="cdNm">Processing</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">14</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_15" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">15</field>
+	    <field name="cdNm">Discarding</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">15</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_stock_in_out_16" model="zm.cis.code">
+	    <field name="cdClsNm">Stock I/O Type</field>
+	    <field name="cd">16</field>
+	    <field name="cdNm">Adjustment</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">16</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	
+	
+	<record id="cis_demo_code_import_state_1" model="zm.cis.code">
+	    <field name="cdClsNm">Import Item Status</field>
+	    <field name="cd">1</field>
+	    <field name="cdNm">Unsent</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">1</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_import_state_2" model="zm.cis.code">
+	    <field name="cdClsNm">Import Item Status</field>
+	    <field name="cd">2</field>
+	    <field name="cdNm">Waiting</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">2</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_import_state_3" model="zm.cis.code">
+	    <field name="cdClsNm">Import Item Status</field>
+	    <field name="cd">3</field>
+	    <field name="cdNm">Approved</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">3</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_import_state_4" model="zm.cis.code">
+	    <field name="cdClsNm">Import Item Status</field>
+	    <field name="cd">4</field>
+	    <field name="cdNm">Cancelled</field>
+	    <field name="cdDesc"></field>
+	    <field name="srtOrd">4</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	
+	
+	<record id="cis_demo_code_pack_unit_bz" model="zm.cis.code">
+	    <field name="cdClsNm">Packing Unit</field>
+	    <field name="cd">BZ</field>
+	    <field name="cdNm">Bag</field>
+	    <field name="cdDesc">Bag</field>
+	    <field name="srtOrd">13</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_pack_unit_ct" model="zm.cis.code">
+	    <field name="cdClsNm">Packing Unit</field>
+	    <field name="cd">CT</field>
+	    <field name="cdNm">Carton</field>
+	    <field name="cdDesc">Carton</field>
+	    <field name="srtOrd">20</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_code_pack_unit_hh" model="zm.cis.code">
+	    <field name="cdClsNm">Packing Unit</field>
+	    <field name="cd">HH</field>
+	    <field name="cdNm">Hand Baggage</field>
+	    <field name="cdDesc">Hand Baggage</field>
+	    <field name="srtOrd">25</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	
+	
+	<record id="cis_demo_pay_type_01" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">01</field>
+	    <field name="cdNm">CASH</field>
+	    <field name="cdDesc">CASH</field>
+	    <field name="srtOrd">1</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_pay_type_02" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">02</field>
+	    <field name="cdNm">CREDIT</field>
+	    <field name="cdDesc">CREDIT</field>
+	    <field name="srtOrd">2</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_pay_type_03" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">03</field>
+	    <field name="cdNm">CASH/CREDIT</field>
+	    <field name="cdDesc">CASH/CREDIT</field>
+	    <field name="srtOrd">3</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_pay_type_04" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">04</field>
+	    <field name="cdNm">BANK CHECK</field>
+	    <field name="cdDesc">BANK CHECK PAYMENT</field>
+	    <field name="srtOrd">4</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_pay_type_05" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">05</field>
+	    <field name="cdNm">DEBIT&#38;CREDIT CARD</field>
+	    <field name="cdDesc">PAYMENT USING CARD</field>
+	    <field name="srtOrd">5</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_pay_type_06" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">06</field>
+	    <field name="cdNm">MOBILE MONEY</field>
+	    <field name="cdDesc">ANY TRANSACTION USING MOBILE MONEY SYSTEM</field>
+	    <field name="srtOrd">6</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<record id="cis_demo_pay_type_07" model="zm.cis.code">
+	    <field name="cdClsNm">Payment Type</field>
+	    <field name="cd">07</field>
+	    <field name="cdNm">OTHER</field>
+	    <field name="cdDesc">OTHER MEANS OF PAYMENT</field>
+	    <field name="srtOrd">7</field>
+	    <field name="userDfnCd1"></field>
+	    <field name="userDfnCd2"></field>
+	    <field name="userDfnCd3"></field>
+	    <field name="useYn">Y</field>
+	    <field name="resultDt">20220901000000</field>
+	</record>
+	
+	<function model="pj.utils" name="set_no_updatable" eval="[['uom.product_uom_unit', 'uom.product_uom_litre', 'uom.product_uom_hour']]"/>
+	
+</odoo>

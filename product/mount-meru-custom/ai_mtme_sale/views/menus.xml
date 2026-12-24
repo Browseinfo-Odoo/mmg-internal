@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+	<menuitem name="Truck Shipments" id="truck_shipment_menu" action="truck_shipment_action" parent="stock.menu_stock_transfers" sequence="99"/>
+    
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem id="zm_cis_item_classification_stock_menu" action="zm_cis.zm_cis_item_classification_action" name="SI Item Classifications" parent="stock.menu_stock_inventory_control" sequence="10"/>
+	
+	<menuitem id="zm_cis_customs_declaration_menu" name="Zambia Imports" parent="stock.menu_stock_warehouse_mgmt" action="zm_cis_customs_declaration_action" sequence="100"/>
+	
+	<menuitem id="zm_cis_stock_menu" action="zm_cis_stock.zm_cis_stock_action" name="Inventory Reported" parent="zm_cis.zm_cis_parent_menu" sequence="70"/>
+    
+</odoo>

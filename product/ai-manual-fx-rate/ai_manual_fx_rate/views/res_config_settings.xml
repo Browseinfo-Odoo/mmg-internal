@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="res_config_settings_view_form" model="ir.ui.view">
+		<field name="name">res.config.settings.view.form.inherit.account</field>
+		<field name="model">res.config.settings</field>
+		<field name="inherit_id" ref="account.res_config_settings_view_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//block[@name='main_currency_setting_container']" position="inside">
+				<setting id="manual_fx_thresholds" string="Manual FX Thresholds" company_dependent="1" help="Leave the thresholds as 0 to deactivate them.">
+					<div class="content-group mt-2">
+						<div class="row">
+							<label for="manufual_fx_warning_threshold_perc" string="Warn Threshold" class="col-lg-4 o_light_label"/>
+							<field name="manufual_fx_warning_threshold_perc" widget="percentage"/>
+						</div>
+						
+						<div class="row">
+							<label for="manufual_fx_error_threshold_perc" string="Error Threshold" class="col-lg-4 o_light_label"/>
+							<field name="manufual_fx_error_threshold_perc" widget="percentage"/>
+						</div>
+					</div>
+				</setting>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

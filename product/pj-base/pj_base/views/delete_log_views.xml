@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="delete_log_search" model="ir.ui.view">
+		<field name="name">delete.log.search</field>
+		<field name="model">delete.log</field>
+		<field name="arch" type="xml">
+			<search string="Logs">
+				<field name="res_id"/>
+				<field name="model_id"/>
+				<field name="user_id"/>
+				<field name="display_name"/>
+				<separator/>
+                <filter string="Date/Time" name="date_time" date="date_time"/>
+				<group expand="1" string="Group By">
+					<filter string="Model" name='group_by_model_id' context="{'group_by':'model_id'}"/>
+					<filter string="User" name='group_by_user_id' context="{'group_by':'user_id'}"/>
+					<filter string="Date/Time" name='group_by_date_time' context="{'group_by':'date_time'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="delete_log_list" model="ir.ui.view">
+		<field name="name">delete.log.list</field>
+		<field name="model">delete.log</field>
+		<field name="arch" type="xml">
+			<list string="Delete Logs">
+				<field name="model_id"/>
+				<field name="res_id"/>
+				<field name="user_id"/>
+				<field name="date_time"/>
+				<field name="display_name"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="delete_log_action" model="ir.actions.act_window">
+		<field name="name">Delete Logs</field>
+		<field name="res_model">delete.log</field>
+		<field name="view_mode">list</field>
+		<field name="context">{'search_default_group_by_model_id': 1}</field>
+	</record>
+	
+</odoo>

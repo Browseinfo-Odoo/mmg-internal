@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+	<record id="view_partner_form" model="ir.ui.view">
+		<field name="name">res.partner.form</field>
+		<field name="model">res.partner</field>
+		<field name="inherit_id" ref="base.view_partner_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="1"/>
+				<field name="zm_vat_is_foreign" invisible="1"/>
+				<field name="zm_country" invisible="1"/>
+			</xpath>
+			<xpath expr="//div[@name='button_box']" position="inside">
+				<button help="Report customer to Smart Invoice" name="btn_zm_si_report" type="object" groups="account.group_account_invoice" class="oe_stat_button" icon="fa-gear" invisible="not zm_cis_active">
+	                <div class="o_stat_info">
+	                    <span class="o_stat_text">Report To SI</span>
+	                </div>
+	            </button>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

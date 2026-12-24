@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+	
+	<template id="api_docs" name="API Docs">
+		<t t-call="web.layout">
+			<t t-set="head">
+				<meta charset="utf-8"/>
+				<meta name="viewport" content="width=device-width, initial-scale=1"/>
+				<meta name="description" content="SwaggerUI"/>
+				<title>SwaggerUI</title>
+				<link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.19.0/swagger-ui.css"/>
+				<script src="https://unpkg.com/swagger-ui-dist@5.19.0/swagger-ui-bundle.js" crossorigin="anonymous"/>
+			</t>
+		</t>
+		
+		<body>
+			<div id="swagger-ui"/>
+			<t t-set="docs_url" t-value="False"/>  <!-- <t t-set="docs_url" t-value="'https://petstore3.swagger.io/api/v3/openapi.json'"/> -->
+			
+			<t t-if="docs_url">
+				<script>
+					window.onload = () => {
+						window.ui = SwaggerUIBundle({
+					  		url: "<t t-esc='docs_url'/>",
+					  		dom_id: '#swagger-ui',
+					  		supportedSubmitMethods: [],
+						});
+					};
+				</script>
+			</t>
+			<t t-else="">
+				<div>No documentation set!</div>
+			</t>
+		</body>
+	</template>
+	
+</odoo>

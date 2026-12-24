@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		
+	<record id="ai_mtme_base_view_company_form" model="ir.ui.view">
+		<field name="name">ai_mtme_base.res.company.form</field>
+		<field name="model">res.company</field>
+		<field name="inherit_id" ref="ai_mtme_base.view_company_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//group[@name='company_confs']" position="after">
+				<group string="Fuel Variance Accounting" invisible="not id" groups="account.group_account_manager">
+					<group string="Gain/Loss Abnormal">
+						<field name="fuel_abnormal_credit_account_id" string="Credit Account" domain="[('company_ids','=',id)]"/>
+						<field name="fuel_abnormal_debit_account_id" string="Debit Account" domain="[('company_ids','=',id)]"/>
+					</group>
+					<group string="Gain/Loss Normal">
+						<field name="fuel_normal_credit_account_id" string="Credit Account" domain="[('company_ids','=',id)]"/>
+						<field name="fuel_normal_debit_account_id" string="Debit Account" domain="[('company_ids','=',id)]"/>
+					</group>
+					<group string="Temperature Variance">
+						<field name="fuel_temp_var_credit_account_id" string="Credit Account" domain="[('company_ids','=',id)]"/>
+						<field name="fuel_temp_var_debit_account_id" string="Debit Account" domain="[('company_ids','=',id)]"/>
+					</group>
+					<group string="Claimable Variance">
+						<field name="fuel_claim_var_credit_account_id" string="Credit Account" domain="[('company_ids','=',id)]"/>
+						<field name="fuel_claim_var_debit_account_id" string="Debit Account" domain="[('company_ids','=',id)]"/>
+					</group>
+					<group string="Journal">
+						<field name="fuel_journal_id" domain="[('company_id','=',id)]"/>
+					</group>
+					<group string="Analytic Accounts">
+						<field name="fuel_analytic_acccount_ids" string="Analytic Accounts" widget="many2many_tags" domain="[('company_id','=',id)]"/>
+					</group>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

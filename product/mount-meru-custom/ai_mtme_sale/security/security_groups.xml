@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_sales_prices" model="ir.module.category">
+        <field name="name">Prices</field>
+        <field name="parent_id" ref="base.module_category_sales"/>
+        <field name="sequence">10</field>
+    </record>
+	
+    <record id="can_edit_sales_prices_group" model="res.groups">
+        <field name="name">Can Edit Quotes/Sales Prices</field>
+        <field name="category_id" ref="module_category_sales_prices"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+	
+	<record id="can_set_sale_order_draft_group" model="res.groups">
+		<field name="name">Can Set Sale Orders Draft</field>
+		<field name="users" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+	</record>
+	
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="mount_meru_report_layout" model="report.layout">
+		<field name="name">Mount Meru Group</field>
+		<field name="sequence">-1</field>
+		<field name="view_id" ref="ai_mtme_base.mount_meru_external_layout"/>
+	</record>
+	
+</odoo>

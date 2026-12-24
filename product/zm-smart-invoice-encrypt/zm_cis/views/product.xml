@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="product_template_search_view" model="ir.ui.view">
+		<field name="name">product.template.search</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="//field[@name='name']" position="attributes">
+	    		<attribute name="filter_domain">['|', '|', '|', '|', ('zm_cis_code', 'ilike', self), ('default_code', 'ilike', self), ('product_variant_ids.default_code', 'ilike', self),('name', 'ilike', self), ('barcode', 'ilike', self)]</attribute>
+	    	</xpath>
+	    </field>
+	</record>
+	
+	<record id="product_search_form_view" model="ir.ui.view">
+	    <field name="name">product.product.search</field>
+	    <field name="model">product.product</field>
+	    <field name="inherit_id" ref="product.product_search_form_view"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="//field[@name='name']" position="attributes">
+	    		<attribute name="filter_domain">['|', '|', '|', ('zm_cis_code', 'ilike', self), ('default_code', 'ilike', self), ('name', 'ilike', self), ('barcode', 'ilike', self)]</attribute>
+	    	</xpath>
+	    </field>
+	</record>
+	
+	<record id="product_template_tree_view" model="ir.ui.view">
+        <field name="name">product.template.product.tree.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/list" position="inside">
+                <field name="zm_cis_active" column_invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='default_code']" position="after">
+                <field name="zm_cis_code" optional="show" invisible="not zm_cis_active"/>
+            </xpath>
+        </field>
+    </record>
+	
+	<record id="product_product_tree_view" model="ir.ui.view">
+        <field name="name">product.product.product.tree.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/list" position="inside">
+                <field name="zm_cis_active" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="zm_cis_code" optional="show" invisible="not zm_cis_active"/>
+            </xpath>
+        </field>
+    </record>
+	
+	<record id="cis_product_template_form_view" model="ir.ui.view">
+	    <field name="name">product.template.common.form.cis</field>
+	    <field name="model">product.template</field>
+	    <field name="inherit_id" ref="product.product_template_form_view"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="/form" position="inside">
+	        	<field name="zm_cis_active" invisible="1"/>
+	        	<field name="zm_cis_any_reported" invisible="1"/>
+	        	<field name="zm_cis_reported" invisible="1"/>
+	        	<field name="zm_cis_package_code" invisible="1"/>
+	        	<field name="zm_company" invisible="1"/>
+	        </xpath>
+	        <xpath expr="//field[@name='type']" position="before">
+	        	<field name="zm_cis_class_id" options="{'no_create': True}" invisible="not zm_cis_active" required="zm_cis_active"/>
+	        </xpath>
+	        <xpath expr="//field[@name='type']" position="attributes">
+				<attribute name="readonly">zm_cis_any_reported</attribute>
+	        </xpath>
+	        <xpath expr="//field[@name='uom_id']" position="attributes">
+				<attribute name="readonly">zm_cis_any_reported</attribute>
+	        </xpath>
+	        <xpath expr="//group[@name='group_general']" position="inside">
+	        	<label for="zm_cis_package_id" invisible="type != 'consu' or not zm_cis_active"/>
+	        	<div invisible="type != 'consu' or not zm_cis_active">
+	        		<field name="zm_cis_package_qty" invisible="zm_cis_package_code == 'OU'" required="type == 'consu' and zm_cis_active and zm_cis_package_code != 'OU'" class="oe_inline" style="max-width: 25% !important; padding-right: 2%;"/>
+	        		<field name="zm_cis_package_id" required="type == 'consu' and zm_cis_active" readonly="zm_cis_any_reported" placeholder="Select the product package type..." options="{'no_open': True}" class="oe_inline" style="width: 75% !important;"/>
+	        	</div>
+	        	<field name="zm_cis_package_tooltip" string="" class="font-italic text-muted" invisible="not zm_cis_active or zm_cis_package_code == 'OU'"/>
+	        </xpath>
+	    </field>
+	</record>
+    
+    <record id="product_template_only_form_view" model="ir.ui.view">
+	    <field name="name">product.template.common.form.cis</field>
+	    <field name="model">product.template</field>
+	    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+	    <field name="arch" type="xml">
+	        <xpath expr="//field[@name='default_code']" position="before">
+	        	<field name="zm_origin_country_id" options="{'no_create': True, 'no_open': True}" invisible="not zm_company" required="zm_cis_active" readonly="zm_cis_any_reported"/>
+	        	<field name="zm_cis_code_inactive" string="Smart Invoice Product Code" invisible="not zm_company or zm_cis_active or product_variant_count > 1"/>
+	        	
+	        	<label for="zm_cis_code" invisible="not zm_cis_active or product_variant_count > 1"/>
+	        	<div invisible="not zm_cis_active or product_variant_count > 1">
+	        		<field name="zm_cis_code" invisible="not zm_cis_code"/>
+	        		<span invisible="zm_cis_code">The system will generate the code automatically once the product is saved.</span>
+	        	</div>
+	        	<div class="o_td_label" invisible="not zm_cis_code or not zm_cis_active or zm_cis_reported"></div>
+	        	<div style="margin-bottom: 5px;" invisible="not zm_cis_code or not zm_cis_active or zm_cis_reported" class="text-muted d-inline-block">
+                	The product final code will be generated once the product is reported to Smart Invoice by any operation for the first time<span> or you can <button name="btn_force_report" string="force report" type="object" class="oe_link p-0" confirm="After reporting the product to Smart Invoice some fields of the product will not be editable anymore. If a change is required a new product needs to be created. Proceed?"/> it</span>.
+                </div>
+	        </xpath>
+	    </field>
+	</record>
+    
+	<record id="product_normal_form_view" model="ir.ui.view">
+	    <field name="name">product.product.form</field>
+	    <field name="model">product.product</field>
+	    <field name="inherit_id" ref="product.product_normal_form_view"/>
+	    <field name="arch" type="xml">
+	        <xpath expr="//field[@name='default_code']" position="before">
+	        	<field name="zm_origin_country_id" options="{'no_create': True, 'no_open': True}" required="zm_cis_active" readonly="zm_cis_any_reported"/>
+	        	
+	        	<field name="zm_cis_code_inactive" string="Smart Invoice Product Code" invisible="zm_cis_active"/>
+	        	<field name="zm_cis_code" invisible="not zm_cis_active"/>
+	        	
+	        	<div class="o_td_label" invisible="not id or not zm_cis_active or zm_cis_reported"></div>
+	        	<div style="margin-bottom: 5px;" invisible="not id or not zm_cis_active or zm_cis_reported" class="text-muted d-inline-block">
+                	The product final code will be generated once the product is reported to Smart Invoice by any operation for the first time<span> or you can <button name="btn_force_report" string="force report" type="object" class="oe_link" style="padding: 0; color: firebrick;" confirm="After reporting the product to Smart Invoice some fields of the product will not be editable anymore. If a change is required a new product needs to be created. Proceed?"/> it now</span>.
+                </div>
+	        </xpath>
+    	</field>
+	</record>
+    
+    <record id="product_supplierinfo_tree_view" model="ir.ui.view">
+	    <field name="name">product.supplierinfo.tree.view</field>
+	    <field name="model">product.supplierinfo</field>
+	    <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="//field[@name='product_id']" position="after">
+	        	<field name="zm_cis_suppl_class" optional="show"/>
+	        </xpath>
+	    </field>
+	</record>
+    
+    <record id="product_supplierinfo_form_view" model="ir.ui.view">
+	    <field name="name">product.supplierinfo.form.view</field>
+	    <field name="model">product.supplierinfo</field>
+	    <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+	    <field name="arch" type="xml">
+		    <xpath expr="//field[@name='product_id']" position="after">
+	        	<field name="zm_cis_suppl_class"/>
+	        </xpath>
+	    </field>
+	</record>
+    
+</odoo>

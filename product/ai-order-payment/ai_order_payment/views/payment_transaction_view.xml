@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">payment.transaction.form.ai_order_payment</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr='//field[@name="reference"]' position='after'>
+        		<field name="sale_order_id" invisible="not sale_order_id"/>
+        		<field name="purchase_order_id" invisible="not purchase_order_id"/>
+        	</xpath>
+    	</field>
+    </record>
+	
+</odoo>

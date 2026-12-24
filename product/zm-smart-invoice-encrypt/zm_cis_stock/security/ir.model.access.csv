@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+zm_cis_stock_all_access,zm.cis.stock.all.access,model_zm_cis_stock,,1,0,0,0
+
+stock_manager_access_zm_cis_customs_declaration,zm.cis.customs.declaration,model_zm_cis_customs_declaration,stock.group_stock_manager,1,1,0,0
+
+stock_manager_access_zm_cis_import_item,zm.cis.import.item,model_zm_cis_import_item,stock.group_stock_manager,1,1,0,0
+
+stock_manager_access_zm_cis_customs_import_update_wizard,zm.cis.customs.import.update.wizard,model_zm_cis_customs_import_update_wizard,stock.group_stock_manager,1,1,1,1
+
+stock_manager_access_register_new_branch_wizard,stock.register.new.branch.wizard,zm_cis.model_zm_register_new_branch_wizard,stock.group_stock_manager,1,1,1,1

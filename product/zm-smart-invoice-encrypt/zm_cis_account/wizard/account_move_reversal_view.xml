@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_account_move_reversal" model="ir.ui.view">
+		<field name="name">account.move.reversal.form</field>
+		<field name="model">account.move.reversal</field>
+		<field name="inherit_id" ref="account.view_account_move_reversal"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="1"/>
+				<field name="zm_local_operation" invisible="1"/>
+			</xpath>
+			
+			<xpath expr="//field[@name='reason']" position="attributes">
+				<attribute name="invisible">move_type == 'entry' or zm_cis_active</attribute>
+			</xpath>
+			
+			<xpath expr="//field[@name='reason']" position="after">
+				<field name="zm_cis_reason_id" string="Reason" required="zm_cis_active and move_type != 'entry'" invisible="not zm_cis_active or move_type == 'entry'" options="{'no_open': True, 'no_create': True}"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

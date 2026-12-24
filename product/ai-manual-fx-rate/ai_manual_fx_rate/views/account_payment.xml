@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_account_payment_form" model="ir.ui.view">
+		<field name="name">account.payment.form</field>
+		<field name="model">account.payment</field>
+		<field name="inherit_id" ref="account.view_account_payment_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='date']" position="before">
+				 <field name="apply_manual_exchange" readonly="state in ['in_process','paid']" invisible="company_currency_id == currency_id"/>
+				 <!--
+				 <div colspan="2" invisible="company_currency_id == currency_id or not apply_manual_exchange or state in ['in_process','paid']" class="alert alert-info info_icon mt-2 d-flex align-items-center" role="alert">
+					 <span class="fa fa-info fa-2x me-2" />
+					 You can choose to enter the rate per base currency or per transaction currency below.
+				 </div>
+				  -->
+				 <div invisible="not apply_manual_exchange or company_currency_id == currency_id" name="exchange_div" class="d-flex" colspan="2" style="margin-left: 25px;">
+					 <field style="width:25%" name="base_per_unit" readonly="state in ['in_process','paid']"/>
+					 <span class="oe_inline o_form_label mx-3"> Per </span>
+					 <field style="width:25%" name="transaction_currency_id" readonly="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+				 </div>
+				 <div invisible="not apply_manual_exchange or company_currency_id == currency_id" name="exchange_div_inverted" class="d-flex" colspan="2" style="margin-left: 25px;">
+					 <field style="width:25%" name="manual_exchange_rate" required="apply_manual_exchange" readonly="state in ['in_process','paid']"/>
+					 <span class="oe_inline o_form_label mx-3"> Per </span>
+					 <field style="width:25%" name="base_currency_id" readonly="1" options="{'no_open': True}" context="{'search_default_active': 1, 'search_default_inactive': 1}"/>
+				 </div>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

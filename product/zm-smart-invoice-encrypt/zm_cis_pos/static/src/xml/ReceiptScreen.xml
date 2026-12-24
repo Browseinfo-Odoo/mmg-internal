@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+	
+    <t t-name="ReceiptScreen" t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+    	<xpath expr="//OrderReceipt" position="replace">
+        	<t t-if="pos.company.zm_cis_active">
+        		<ZmOrderReceipt data="pos.orderExportForPrinting(pos.get_order())" formatCurrency="env.utils.formatCurrency"/>
+        	</t>
+        	<t t-else="">
+        		<OrderReceipt data="pos.orderExportForPrinting(pos.get_order())" formatCurrency="env.utils.formatCurrency"/>
+        	</t>
+		</xpath>
+    </t>
+	
+</templates>

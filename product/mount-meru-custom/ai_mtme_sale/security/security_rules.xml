@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="truck_shipment_sale_comp_rule" model="ir.rule">
+        <field name="name">Truck Shipment Sale Company Rule</field>
+        <field name="model_id" ref="model_truck_shipment"/>
+        <field name="domain_force">[('sale_company_id','in',company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+	
+	<record id="truck_shipment_purchase_comp_rule" model="ir.rule">
+        <field name="name">Truck Shipment Purchase Company Rule</field>
+        <field name="model_id" ref="model_truck_shipment"/>
+        <field name="domain_force">[('state','!=','draft'), ('purc_company_id','in',company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+	
+</odoo>

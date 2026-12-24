@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+   	<record id="zm_cis_sale_comp_rule" model="ir.rule">
+        <field name="name">Zambia Smart Invoice Sale Company Rule</field>
+        <field name="model_id" ref="model_zm_cis_sale"/>
+        <field name="domain_force">[('company_id', 'parent_of', company_ids)]</field>
+    </record>
+    
+    <record id="zm_cis_purchase_comp_rule" model="ir.rule">
+        <field name="name">Zambia Smart Invoice Purchase Company Rule</field>
+        <field name="model_id" ref="model_zm_cis_purchase"/>
+        <field name="domain_force">[('company_id', 'parent_of', company_ids)]</field>
+    </record>
+	
+</odoo>

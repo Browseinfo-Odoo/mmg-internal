@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+	<data noupdate="1">
+	
+        <record id="ai_no_hf_a4_paperformat" model="report.paperformat">
+            <field name="name">A4 (No Header/Footer)</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">10</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">10</field>
+            <field name="dpi">90</field>
+            <field name="css_margins" eval="True"/>
+        </record>
+        
+    </data>
+	
+	<data noupdate="0">
+	
+		<template id="report_ai_pdf_hf_document">
+			<t t-call="web.html_container">
+				<t t-call="web.external_layout">
+					<div class="page">
+						<t t-out="content"/>
+					</div>
+				</t>
+			</t>
+		</template>
+		
+		<record id="action_report_ai_pdf_hf" model="ir.actions.report">
+			<field name="name">AI Generated PDF</field>
+			<field name="model">ai.agent</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">ai_ai_base.report_ai_pdf_hf_document</field>
+			<field name="paperformat_id" ref="base.paperformat_euro"/>
+		</record>
+		
+		<template id="report_ai_pdf_no_hf_document">
+			<t t-call="web.basic_layout">
+				<div class="page">
+					<t t-out="content"/>
+				</div>
+			</t>
+		</template>
+		
+		<record id="action_report_ai_pdf_no_hf" model="ir.actions.report">
+			<field name="name">AI Generated PDF (No Header/Footer)</field>
+			<field name="model">ai.agent</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">ai_ai_base.report_ai_pdf_no_hf_document</field>
+			<field name="paperformat_id" ref="ai_ai_base.ai_no_hf_a4_paperformat"/>
+		</record>
+		
+	</data>
+	
+</odoo>

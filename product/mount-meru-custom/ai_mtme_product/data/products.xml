@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	
+    <record id="downpayment_product_template" model="product.template">
+        <field name="name">Down Payment</field>
+        <field name="type">service</field>
+        <field name="list_price">0.0</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="active" eval="False"/>
+        <field name="down_payment_product" eval="True"/>
+    </record>
+	
+</odoo>

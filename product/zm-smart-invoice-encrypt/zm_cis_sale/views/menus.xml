@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem id="zm_cis_item_classification_sale_menu" action="zm_cis.zm_cis_item_classification_action" name="SI Item Classifications" parent="sale.product_menu_catalog" sequence="100"/>
+    
+</odoo>

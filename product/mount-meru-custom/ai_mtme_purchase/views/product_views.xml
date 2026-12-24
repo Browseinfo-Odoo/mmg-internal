@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_product_landed_cost_form" model="ir.ui.view">
+		<field name="name">product.template.landed.cost.form</field>
+		<field name="model">product.template</field>
+		<field name="inherit_id" ref="stock_landed_costs.view_product_landed_cost_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='landed_cost_ok']" position="after">
+				<field name="lc_calc_type" string="LC Calculation Type" help="Landed cost calculation type" required="landed_cost_ok" invisible="not landed_cost_ok"/>
+				<field name="lc_currency_id" string="LC Currency" help="Landed cost currency" invisible="not landed_cost_ok" placeholder="Leave empty to use the company currency..."/>
+				<field name="lc_amount" string="LC Default Amount" help="Landed cost default amount" invisible="not landed_cost_ok"/>
+				<field name="lc_account_id" string="LC Account" help="Landed cost account" required="landed_cost_ok" invisible="not landed_cost_ok" options="{'no_create': True}"/>
+			</xpath>
+			<xpath expr="/form/sheet/notebook" position="inside">
+				<page string="Automated Landed Costs" name="lc_page" invisible="type != 'consu'" groups="purchase.group_purchase_manager">
+					<field name="landed_cost_ids">
+						<list editable="bottom">
+							<field name="lc_product_id" options="{'no_create': True}"/>
+							<field name="calc_type" string="LC Calculation Type"/>
+							<field name="description" placeholder="If set empty, the landed cost name will be used."/>
+							<field name="account_id" options="{'no_create': True}"/>
+							<field name="currency_id" options="{'no_create': True, 'no_open': True}"/>
+							<field name="amount"/>
+							<field name="company_id" options="{'no_create': True, 'no_open': True}" groups="base.group_multi_company"/>
+						</list>
+					</field>
+				</page>
+			</xpath>
+			<xpath expr="//group[@name='purchase']" position="inside">
+				<group string="Purchase Validations" groups="purchase.group_purchase_manager">
+					<label for="allowed_cost_price_variance"/>
+					<div>
+						<field name="allowed_cost_price_variance" class="oe_inline"/>
+						<span class="oe_inline">%</span>
+					</div>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

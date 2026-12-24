@@ -1,0 +1,148 @@
+openapi: 3.0.0
+info:
+  description: Odoo integration to communicate with weighbridge system
+  version: 1.0.0
+  title: Mount Meru Weighbridge/Odoo Integration
+  contact:
+    email: hello@advanceinsight.dev
+    name: Advance Insight
+    url: 'https://www.advanceinsight.dev'
+tags:
+  - name: weighbridge-tickets
+    description: Weighbridge Tickets
+
+paths:
+  /weighbridge_ticket:
+    post:
+      tags:
+        - weighbridge-tickets
+      security:
+        - ApiKeyAuth: []
+      summary: Report new weighbridge ticket
+      requestBody:
+        description: Optional description in *Markdown*
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WeighbridgeTicket'
+      operationId: retail_sales
+      description: Odoo will store the received weighbridge ticket and immediately process it. If, during the data validation or during ticket process, there is an issue, the ticket will not be commited to the database.
+      responses:
+        '200':
+          description: Ticket created and successfully processed!
+        '400':
+          description: Bad message format or not possible to compute
+        '401':
+          description: Unauthorized
+        '406':
+          description: No ticket created, already previously posted. The check is done through  the fields Ticket ID (ticket_number) and the Odoo delivery order ID (order_id). If both are found on an existing ticket, 406 code will be returned.
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+  schemas:
+    WeighbridgeTicketItem:
+      type: object
+      required:
+        - product_id
+        - product_name
+        - quantity_total
+        - quantity_balance
+        - quantity
+      properties:
+        product_id:
+          description: Product unique ID. Expected same value as is sent to weighbridge [sales/add_salesorder, purchase/add_purchasorder] as the parameter 'ITEMNO'.
+          type: integer
+          example: 1234567
+        product_name:
+          description: Product name
+          type: string
+          example: 'Refined Soya Oil'
+        rate:
+          description: Unit price in local currency
+          type: number
+          example: 1000.12
+        amount:
+          description: Total monetary value in local currency
+          type: number
+          example: 200024.0
+        quantity_total:
+          description: Total quantity expected
+          type: number
+          example: 200.00
+        quantity_balance:
+          description: Remaining quantity pending
+          type: number
+          example: 100.00
+        quantity:
+          description: Actual quantity weighed
+          type: number
+          example: 199.58
+    WeighbridgeTicket:
+      type: object
+      required:
+        - ticket_number
+        - ticket_type
+        - order_id
+        - gross_weight
+        - tare_weight
+        - net_weight
+        - deduction_weight
+        - final_weight
+      properties:
+        ticket_number:
+          description: Ticket ID
+          type: string
+          example: 'TN1234567'
+        ticket_type:
+          description: Ticket type (sale or purchase)
+          type: string
+          example: 'sale'
+          enum:
+            - sale
+            - purchase
+        order_id:
+          description: Odoo delivery order ID. Expected same value as is sent to weighbridge [sales/add_salesorder, purchase/add_purchasorder] as the parameter 'VOUCHERNO'.
+          type: integer
+          example: 1234
+        contact_name:
+          description: Supplier or customer name
+          type: string
+          example: 'Smile Distributors Limited'
+        truck_plate:
+          description: Truck plate number that performed the delivery
+          type: string
+          example: 'PAE 326'
+        gross_weight:
+          description: Total gross weight recorded in kg
+          type: number
+          example: 12345.67
+        tare_weight:
+          description: Tare weight of truck in kg
+          type: number
+          example: 12000.67
+        net_weight:
+          description: Gross weight minus tare in kg
+          type: number
+          example: 345.00
+        deduction_weight:
+          description: Any additional weight deduction in kg
+          type: number
+          example: 45.00
+        final_weight:
+          description: Final calculated weight after deductions in kg
+          type: number
+          example: 300.00
+        line_items:
+          description: Ticket line items
+          type: array
+          items:
+            $ref: '#/components/schemas/WeighbridgeTicketItem'
+        
+        
+        
+            
+            

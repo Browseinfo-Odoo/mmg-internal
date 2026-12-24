@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="commercial_invoice_external_layout_document">
+		<div t-attf-class="header o_company_#{company.id}_layout">
+			<script>
+				document.addEventListener('DOMContentLoaded', function() {
+					var vars = {};
+					var query_strings = document.location.search.substring(1).split('&amp;');
+					for (var i = 0; i &lt; query_strings.length; i++) {
+						var pair = query_strings[i].split('=', 2);
+						vars[pair[0]] = decodeURI(pair[1]);
+					}
+					if (vars['page'] &amp;&amp; vars['page'] !== '1') {
+						var el = document.getElementById('first_page');
+						if (el) el.style.display = 'none';
+					}
+				});
+			</script>
+			<div class="row" t-attf-style="{{'margin-top: 0.7cm;' if report_type != 'html' else ''}}">
+				<div class="col-6 d-flex justify-content-between align-items-center mb-2" style="align-items: flex-start !important;">
+					<div>
+						<img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="max-height: 3cm;"/>
+					</div>
+				</div>
+				<div class="col-2"/>
+				<div id="first_page" class="col-4" t-attf-style="padding-top: 0.25cm; {{'padding-left: 1.7cm;' if report_type != 'html' else 'padding-left: 0.7cm;'}}">
+					<div>White Horse Commodities FZCO</div>
+					<div>Office No LB 192006,</div>
+					<div>Jebel Ali Dubai,</div>
+					<div>United Arab Emirates</div>
+				</div>
+			</div>
+		</div>
+		
+		<t t-set="layout_background_url" t-value="'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/demo_logo_report.png' if company.layout_background == 'Demo logo' else ''" />
+		<div t-attf-class="article o_report_layout_standard o_table_standard o_company_#{company.id}_layout o_snail_mail {{'o_report_layout_background' if company.layout_background != 'Blank' else ''}}" t-attf-style="{{ 'background-image: url(%s);' % layout_background_url if layout_background_url else '' }}" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">			
+			<t t-call="web.address_layout"/>
+			<h2 t-out="layout_document_title"/>
+			<t t-out="0"/>
+		</div>
+		
+		<div t-attf-class="footer o_company_#{company.id}_layout {{report_type != 'pdf' and 'mt-auto'}}">
+			<div class="o_footer_content d-flex border-top pt-2">
+				<div class="flex-grow-1 text-start me-2" t-field="company.report_footer"/>
+				<div class="text-end text-muted">
+					<div t-if="report_type == 'pdf' and display_name_in_footer" t-out="o.name">(document name)</div>
+					<div t-if="report_type == 'pdf'" class="text-nowrap">Page <span class="page"/> / <span class="topage"/></div>
+				</div>
+			</div>
+		</div>
+	</template>
+	
+	<template id="commercial_invoice_external_layout">
+		<t t-if="not o" t-set="o" t-value="doc"/>
+		
+		<t t-if="not company">
+			<t t-if="company_id">
+				<t t-set="company" t-value="company_id"/>
+			</t>
+			<t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+				<t t-set="company" t-value="o.company_id.sudo()"/>
+			</t>
+			<t t-else="else">
+				<t t-set="company" t-value="res_company"/>
+			</t>
+		</t>
+		
+		<t t-call="ai_mtme_account.commercial_invoice_external_layout_document"><t t-out="0"/></t>
+	</template>
+	
+	<template id="commercial_invoice_document_tax_totals_template" inherit_id="account.document_tax_totals_template" primary="True">
+		<xpath expr="//tr[hasclass('o_subtotal')]" position="replace"/>
+	</template>
+	
+	<template id="report_commercial_invoice_document" inherit_id="l10n_ae.report_invoice_document" primary="True">
+		<xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+			<attribute name="t-call">ai_mtme_account.commercial_invoice_external_layout</attribute>
+		</xpath>
+		
+		<xpath expr="//t[@t-set='layout_document_title']" position="replace"/>
+		
+		<xpath expr="//t[@t-if='o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)']/.." position="replace">
+			<div class="row" t-attf-style="{{'margin-top: 1cm;' if report_type == 'html' else ''}}">
+				<div class="col-5">
+					<div style="margin-bottom: 5px;">
+						<strong>Buyer</strong>
+					</div>
+					<div name="address_same_as_shipping">
+						<address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+					</div>
+				</div>
+				<div class="col-1"/>
+				<div class="col-6">
+					<div style="margin-bottom: 5px;">
+						<strong>Consignee</strong>
+					</div>
+					<div>
+						<address class="mb-0" t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+					</div>
+				</div>
+			</div>
+			<h2 t-attf-style="font-size: 24px; {{ 'margin: 20px 0;' if report_type != 'html' else 'margin: 15px 0;' }}">
+				<span>Commercial</span>
+				<span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">Invoice</span>
+				<span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">Draft Invoice</span>
+				<span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">Cancelled Invoice</span>
+				<span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">Credit Note</span>
+				<span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">Draft Credit Note</span>
+				<span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">Cancelled Credit Note</span>
+				<span t-elif="o.move_type == 'in_refund'">Vendor Credit Note</span>
+				<span t-elif="o.move_type == 'in_invoice'">Vendor Bill</span>
+				<span t-if="o.name and o.name != '/'" t-field="o.name">INV/2023/0001</span>
+			</h2>
+		</xpath>
+		
+		<xpath expr="//div[@name='delivery_date']" position="replace"/>
+		
+		<xpath expr="//div[@id='informations']" position="attributes">
+			<attribute name="class">row mb-2</attribute> <!-- replaced mb-4 with mb-2 -->
+		</xpath>
+		
+		<xpath expr="//div[@id='informations']" position="after">
+			<div id="informations_2" class="row mb-4" t-if="o.delivery_terms or o.dispatch_document or o.port_discharge_id or o.port_destination_id">
+				<div class="col" t-if="o.delivery_terms" name="delivery_terms">
+					<strong>Terms of Delivery</strong>
+					<div t-field="o.delivery_terms"/>
+				</div>
+				<div class="col" t-if="o.dispatch_document" name="dispatch_document">
+					<strong>Dispatch Document No.</strong>
+					<div t-field="o.dispatch_document"/>
+				</div>
+				<div class="col" t-if="o.port_discharge_id" name="port_discharge">
+					<strong>Dispatched Through</strong>
+					<div t-field="o.port_discharge_id.name"/>
+				</div>
+				<div class="col" t-if="o.port_destination_id" name="port_destination">
+					<strong>Destination</strong>
+					<div t-field="o.port_destination_id.name"/>
+				</div>
+			</div>
+		</xpath>
+		
+		<xpath expr="//table[@name='invoice_line_table']" position="attributes">
+			<attribute name="class">o_has_total_table table o_main_table mb-0</attribute> <!-- removal of table-borderless -->
+		</xpath>
+		<xpath expr="//table[@name='invoice_line_table']/thead" position="attributes">
+			<attribute name="t-attf-style">#{'display: table-row-group;'}</attribute>
+		</xpath>
+		
+		<xpath expr="//th[@name='th_description']" position="attributes">
+			<attribute name="style">padding-left: 8px !important; font-weight: bold !important;</attribute>
+		</xpath>
+		<xpath expr="//th[@name='th_quantity']" position="attributes">
+			<attribute name="style">font-weight: bold !important;</attribute>
+		</xpath>
+		<xpath expr="//th[@name='th_quantity']" position="after">
+			<th name="th_unit" class="text-end" style="font-weight: bold !important;" groups="uom.group_uom"><span>Unit</span></th>
+		</xpath>
+		<xpath expr="//th[@name='th_priceunit']" position="attributes">
+			<attribute name="style">font-weight: bold !important;</attribute>
+		</xpath>
+		<xpath expr="//th[@name='th_subtotal']" position="attributes">
+			<attribute name="style">padding-right: 8px !important; font-weight: bold !important;</attribute>
+		</xpath>
+		<xpath expr="//th[@name='th_taxes']" position="replace"/>
+		<xpath expr="//th[@name='tax_amount']" position="replace"/>
+		<xpath expr="//th[.//span[@t-field='o.company_currency_id']]" position="attributes">
+		    <attribute name="t-if">False</attribute>
+		</xpath>
+		
+		<xpath expr="//td[@name='account_invoice_line_name']" position="attributes">
+			<attribute name="style">padding-left: 8px !important;</attribute>
+		</xpath>
+		<xpath expr="//td[@name='account_invoice_line_name']/span" position="attributes">
+			<attribute name="t-field">line.repo_name</attribute>
+		</xpath>
+		<xpath expr="//td[@name='td_quantity']" position="replace">
+			<td name="td_quantity" class="o_td_quantity text-end">
+				<span t-field="line.quantity" class="text-nowrap">3.00</span>
+			</td>
+			<td name="td_unit" class="text-end">
+				<span t-field="line.product_uom_id" groups="uom.group_uom">units</span>
+			</td>
+		</xpath>
+		<xpath expr="//td[@name='td_subtotal']" position="attributes">
+			<attribute name="style">padding-right: 8px !important;</attribute>
+		</xpath>
+		<xpath expr="//span[@id='line_tax_amount']/.." position="replace"/>
+		<xpath expr="//td[@name='td_taxes']" position="replace"/>
+		<xpath expr="//td[contains(@class,'o_price_total') and not(@name)]" position="attributes">
+		    <attribute name="t-if">False</attribute>
+		</xpath>
+		
+		<xpath expr="//div[@id='total']" position="attributes">
+			<attribute name="style">margin-top: 3px !important;</attribute>
+		</xpath>
+		<xpath expr="//div[@id='total']/div[1]" position="attributes">
+			<attribute name="class">col-5</attribute>
+		</xpath>
+		<xpath expr="//div[@id='total']/div[1]" position="before">
+			<div class="col-7"/>
+		</xpath>
+		
+		<xpath expr="//div[@id='right-elements']" position="attributes">
+			<attribute name="t-attf-class">col-12 d-inline-block float-end</attribute>
+		</xpath>
+		
+		<xpath expr="//t[@t-call='account.document_tax_totals']" position="replace">
+			<t t-if="o.tax_totals" t-call="ai_mtme_account.commercial_invoice_document_tax_totals_template">
+				<t t-set="tax_totals" t-value="o.tax_totals"/>
+				<t t-set="currency" t-value="o.currency_id"/>
+			</t>
+		</xpath>
+		
+		<xpath expr="//span[@t-field='o.amount_total_words']/../.." position="attributes">
+			<attribute name="t-if">True</attribute>
+			<attribute name="style">font-weight: bold;</attribute>
+		</xpath>
+		<xpath expr="//span[@t-field='o.amount_total_words']/.." position="attributes">
+			<attribute name="style">font-weight: 900;</attribute>
+		</xpath>
+		
+		<xpath expr="//t[@t-call='account.document_tax_totals_company_currency_template']/.." position="replace">
+			<t t-if="False"></t>
+		</xpath>
+		
+		<xpath expr="//p[@name='payment_communication']/.." position="replace"/>
+		
+		<xpath expr="//div[@name='comment']" position="after">
+			<div class="mb-3">
+				<p name="payment_communication" t-if="o.payment_reference">
+					Payment Communication: <span class="fw-bold" t-field="o.payment_reference"/>
+				</p>
+				<div t-if="o.partner_bank_id">
+					<p class="fw-bold" style="margin-bottom: 5px;">Bank Details:</p>
+					<table class="table-borderless" style="width: 100%;">
+						<tr t-if="o.partner_bank_id.partner_id">
+							<td style="white-space: nowrap; padding-right: 10px; width: 1px;" class="fw-bold">BENEFICIARY NAME:</td>
+							<td><span t-field="o.partner_bank_id.partner_id.name"/></td>
+						</tr>
+						<tr t-if="o.partner_bank_id.bank_id">
+							<td style="white-space: nowrap; padding-right: 10px; width: 1px;" class="fw-bold">BENEFICIARY BANK:</td>
+							<td><span t-field="o.partner_bank_id.bank_id.name"/></td>
+						</tr>
+						<tr t-if="o.partner_bank_id.acc_number">
+							<td style="white-space: nowrap; padding-right: 10px; width: 1px;" class="fw-bold">BENEFICIARY BANK ACCOUNT NO:</td>
+							<td><span t-field="o.partner_bank_id.acc_number"/></td>
+						</tr>
+						<tr t-if="o.partner_bank_id.iban">
+							<td style="white-space: nowrap; padding-right: 10px; width: 1px;" class="fw-bold">IBAN NO:</td>
+							<td><span t-field="o.partner_bank_id.iban"/></td>
+						</tr>
+						<tr t-if="o.partner_bank_id.swift">
+							<td style="white-space: nowrap; padding-right: 10px; width: 1px;" class="fw-bold">BENEFICIARY BANK SWIFT:</td>
+							<td><span t-field="o.partner_bank_id.swift"/></td>
+						</tr>
+						<tr t-if="o.partner_bank_id.currency_id">
+							<td style="white-space: nowrap; padding-right: 10px; width: 1px;" class="fw-bold">BENEFICIARY CURRENCY:</td>
+							<td><span t-field="o.partner_bank_id.currency_id.name"/></td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			
+			<div t-if="o.footer_note" name="footer_note" class="text-muted mb-3" t-attf-style="#{'text-align: justify; text-justify: inter-word;' if o.company_id.terms_type != 'html' else ''}">
+				<span t-field="o.footer_note"/>
+			</div>
+		</xpath>
+	</template>
+	
+	<template id="report_invoice" inherit_id="account.report_invoice">
+		<xpath expr='//t[@t-call="account.report_invoice_document"]' position="before">
+			<t t-set="proforma" t-value="False"/>
+		</xpath>
+		<xpath expr='//t[@t-call="account.report_invoice_document"]' position="after">
+			<t t-elif="o._get_name_invoice_report() == 'ai_mtme_account.report_commercial_invoice_document'">
+				<t t-call="ai_mtme_account.report_commercial_invoice_document" t-lang="lang"/>
+			</t>
+		</xpath>
+	</template>
+	
+</odoo>

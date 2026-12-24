@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	
+    <function model="fuel.density.factor.59" name="_import_fuel_density_factor"/>
+	<function model="fuel.density.factor.60" name="_import_fuel_density_factor"/>
+	
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="ai_product_approval.product_template_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+            	<field name="generates_code" invisible="True" force_save="1"/>
+            	<field name="product_type" invisible="True"/>
+            </xpath>
+            <xpath expr="//button[@name='btn_approve']" position="after">
+            	<button string="Set To Draft" type="object" name="btn_set_draft" invisible="state == 'draft'" confirm="Confirm setting the product back to draft?" groups="ai_mtme_product.super_admin_group"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+            	<attribute name="readonly">state != 'draft'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='categ_id']" position="attributes">
+            	<attribute name="readonly">state != 'draft'</attribute>
+            </xpath>
+            
+            <xpath expr="//group[@name='group_standard_price']/field[@name='company_id']" position="after">
+            	<field name="company_ids" widget="many2many_tags" options="{'no_create': True}" groups="base.group_multi_company" placeholder="Leave empty to allow all companies to access this product..."/>
+            </xpath>
+            <xpath expr="//group[@name='group_standard_price']/field[@name='company_id'][1]" position="attributes">
+            	<attribute name="invisible">True</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='uom_id']" position="attributes">
+            	<attribute name="readonly">state != 'draft'</attribute>
+            	<attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+	
+	<record id="product_template_only_form_view" model="ir.ui.view">
+        <field name="name">product.template.product.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+            	<field name="code_generated" invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='default_code']" position="replace">
+        		<field name="default_code" invisible="True"/> <!-- To avoid view conflicts with zm_cis -->
+        		
+            	<label for="default_code" string="Reference" invisible="product_variant_count &gt; 1"/>
+            	<div invisible="product_variant_count &gt; 1">
+            		<field name="default_code" readonly="code_generated or state != 'draft'" invisible="generates_code and not default_code"/>
+            		<p invisible="not generates_code or default_code">The code will be automatically generated once the product is saved</p>
+            	</div>
+            </xpath>
+        </field>
+    </record>
+	
+	<record id="product_normal_form_view" model="ir.ui.view">
+        <field name="name">product.product.form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+            	<field name="code_generated" invisible="True"/>
+            </xpath>
+        	<xpath expr="//field[@name='default_code']" position="replace">
+            	<label for="default_code"/>
+            	<div>
+            		<field name="default_code" readonly="code_generated or state != 'draft'" invisible="generates_code and not default_code"/>
+            		<p invisible="not generates_code or default_code">The code will be automatically generated once the product is saved</p>
+            	</div>
+            </xpath>
+            <xpath expr="//group[@name='group_standard_price']//field[@name='company_id']" position="after">
+            	<field name="down_payment_product" readonly="False" groups="base.group_no_one"/>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

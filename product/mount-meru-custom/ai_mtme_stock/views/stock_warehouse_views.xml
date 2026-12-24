@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_warehouse" model="ir.ui.view">
+		<field name="name">stock.warehouse.form</field>
+		<field name="model">stock.warehouse</field>
+		<field name="inherit_id" ref="stock.view_warehouse"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='code']/.." position="inside">
+				<field name="user_id" required="third_party_management" options="{'no_create': True}"/>
+			</xpath>
+			<xpath expr="//field[@name='partner_id']" position="after">
+				<field name="analytic_account_id" groups="account.group_account_user"/>
+				<field name="third_party_management"/>
+			</xpath>
+			<xpath expr="//page[@name='warehouse_config']" position="inside">
+				<group string="Stock Adjustment Approvals" groups="stock.group_stock_manager">
+            		<field name="inv_approver_user_ids" widget="many2many_tags" placeholder="Select who can approve..." options="{'no_create': True}"/>
+            		<field name="inv_apply_user_ids" widget="many2many_tags" placeholder="Select who can apply after approval..." options="{'no_create': True}"/>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

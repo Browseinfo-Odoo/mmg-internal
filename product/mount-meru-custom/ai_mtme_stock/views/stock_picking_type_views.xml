@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_picking_type_form" model="ir.ui.view">
+		<field name="name">stock.picking.type.form</field>
+		<field name="model">stock.picking.type</field>
+		<field name="inherit_id" ref="stock.view_picking_type_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='warehouse_id']/.." position="inside">
+				<field name="is_customer_return" invisible="code != 'incoming'"/>
+			</xpath>
+			<xpath expr="//group[@name='second']" position="inside">
+				<group string="Fuel" invisible="code not in ('incoming', 'outgoing')">
+					<field name="validate_fuel_volume"/>
+				</group>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

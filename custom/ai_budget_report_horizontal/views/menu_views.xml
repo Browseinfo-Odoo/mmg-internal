@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<!-- Main menu group under Accounting > Reporting -->
+	<menuitem
+		id="budget_report_wizard_menu"
+		name="MIS Reports"
+		parent="account.menu_finance_reports"
+		groups="ai_budget_report_horizontal.group_mis_report_access"
+		sequence="99"/>
+	
+	<menuitem
+		id="budget_report_wizard_menu_pnl"
+		name="Entity wise P&amp;L (Horizontal)"
+		parent="budget_report_wizard_menu"
+		action="budget_report_wizard_action"
+		groups="ai_budget_report_horizontal.group_mis_report_access"
+		sequence="10"/>
+	
+</odoo>

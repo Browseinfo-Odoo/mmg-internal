@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+		
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="ai_mtme_base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='partner_address_country']/../.." position="inside">
+            	<separator colspan="2" groups="account.group_account_user,account.group_account_manager"/>
+            	<field name="division" groups="account.group_account_user,account.group_account_manager"/>
+            	<field name="segment" groups="account.group_account_user,account.group_account_manager"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="view_partner_property_form_followup" model="ir.ui.view">
+        <field name="name">res.partner.property.form.followup</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account_followup.view_partner_property_form_followup"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='invoice_followups']" position="attributes">
+            	<attribute name="groups">ai_mtme_account.invoice_follow_ups_group</attribute>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

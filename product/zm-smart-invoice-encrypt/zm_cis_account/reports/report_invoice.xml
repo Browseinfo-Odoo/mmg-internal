@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="zm_cis_account.report_invoice_document" inherit_id="account.report_invoice_document" primary="True">
+		
+		<xpath expr="//div[@id='partner_vat_address_not_same_as_shipping']" position="after">
+			<div t-else="">
+				<span>TPIN:</span>
+			</div>
+			<div t-if="o.partner_id.mobile or o.partner_id.phone">
+				<span>Phone Number: </span><span t-esc="o.partner_id.mobile or o.partner_id.phone"/>
+			</div>
+		</xpath>
+		<xpath expr="//div[@id='partner_vat_address_same_as_shipping']" position="after">
+			<div t-else="">
+				<span>TPIN:</span>
+			</div>
+			<div t-if="o.partner_id.mobile or o.partner_id.phone">
+				<span>Phone Number: </span><span t-esc="o.partner_id.mobile or o.partner_id.phone"/>
+			</div>
+		</xpath>
+		<xpath expr="//div[@id='partner_vat_no_shipping']" position="after">
+			<div t-else="">
+				<span>TPIN:</span>
+			</div>
+			<div t-if="o.partner_id.mobile or o.partner_id.phone">
+				<span>Phone Number: </span><span t-esc="o.partner_id.mobile or o.partner_id.phone"/>
+			</div>
+		</xpath>
+				
+		<xpath expr="//div[hasclass('page')]/t/span[3]" position="replace">
+   			<span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">Tax Invoice</span>
+		</xpath>
+		<xpath expr="//div[hasclass('page')]/t/span[4]" position="replace">
+   			<span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">Draft Tax Invoice</span>
+		</xpath>
+		<xpath expr="//div[hasclass('page')]/t/span[5]" position="replace">
+   			<span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">Cancelled Tax Invoice</span>
+		</xpath>
+		<xpath expr="//div[hasclass('page')]/t/span[6]" position="replace">
+   			<span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">Tax Credit Note</span>
+		</xpath>
+		<xpath expr="//div[hasclass('page')]/t/span[7]" position="replace">
+   			<span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">Draft Tax Credit Note</span>
+		</xpath>
+		<xpath expr="//div[hasclass('page')]/t/span[8]" position="replace">
+   			<span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">Cancelled Tax Credit Note</span>
+		</xpath>
+		<xpath expr="//div[hasclass('page')]/t/span[11]" position="replace"></xpath>
+		
+   		<xpath expr="//div[hasclass('page')]" position="before">
+   			<t t-set="proforma" t-value="False"/>
+   			<t t-set="is_copy" t-value="o._zm_print_invoice_copy(report_type)"/>
+   			<t t-set="is_cis" t-value="o.company_id.zm_cis_active"/>
+   			<t t-set="is_refund" t-value="o.move_type in ('out_refund', 'in_refund')"/>
+   			<t t-set="is_sale" t-value="o.move_type in ('out_invoice', 'out_refund', 'out_receipt')"/>
+   			<t t-set="is_cis_sale" t-value="is_cis and is_sale and o.zm_cis_sale_ids"/>
+		</xpath>
+		
+		<xpath expr="//div[@id='informations']/div[@name='reference']" position="before">
+			<div class="col" t-if="not o.currency_id.is_zmw()" name="foreign_curr">
+				<strong>Currency</strong>
+				<div t-field="o.currency_id.name"/>
+			</div>
+			<div class="col" t-if="not o.currency_id.is_zmw()" name="foreign_curr_fx">
+				<strong>FX Applied</strong>
+				<div t-esc="'ZMW ' + str(round(o.zm_cis_fx_reported, 8)).rstrip('0')"/>
+			</div>
+			<div class="col" t-if="not o.zm_local_operation and o.partner_shipping_id.country_id and o.partner_shipping_id.country_id.code != 'ZM'" name="dest_country">
+				<strong>Dest. Country</strong>
+				<div t-field="o.partner_shipping_id.country_id.name"/>
+			</div>
+			<div class="col" t-if="o.zm_lpo_sale" name="lpo_number">
+				<strong>LPO Number</strong>
+				<div t-field="o.zm_lpo_number"/>
+			</div>
+		</xpath>
+		
+		<xpath expr="//div[hasclass('page')]/t/span[1]" position="before">
+   			<span t-if="is_copy">COPY</span>
+		</xpath>
+		
+		<xpath expr="//span[@t-field='line.price_unit']" position="replace">
+			<span class="text-nowrap" t-field="line.report_price_unit"/>
+		</xpath>
+		
+		<xpath expr="//table[@name='invoice_line_table']/thead/tr/th[@name='th_taxes']" position="replace">
+			<th t-if="not is_cis_sale" name="th_taxes" t-attf-class="text-left {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>Taxes</span></th>
+		</xpath>
+		<xpath expr="//table[@name='invoice_line_table']/thead/tr/th[last()]" position="after">
+			<th t-if="is_cis_sale" name="th_taxes" t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>Tax</span></th>
+		</xpath>
+		
+		<xpath expr="//table[@name='invoice_line_table']/thead/tr/th[@name='th_discount']" position="after">
+			<th name="th_discount_total" t-if="display_discount" t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+				<span>Disc. Total</span>
+			</th>
+		</xpath>
+		<xpath expr="//table[@name='invoice_line_table']/thead/tr/th[@name='th_subtotal']" position="replace">
+			<t t-if="is_cis_sale">
+				<th name="th_subtotal" class="text-end">
+					<span>Total Price</span>
+				</th>
+			</t>
+			<t t-else="">
+				<th name="th_subtotal" class="text-end">
+					<span>Total Price</span>
+				</th>
+			</t>
+		</xpath>
+		
+		<xpath expr="//t[@name='account_invoice_line_accountable']/td[@name='td_taxes']" position="replace"></xpath>
+		
+		<xpath expr="//td[@name='td_discount']" position="after">
+			<td name="td_discount_amount" t-if="display_discount" t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+				<span class="text-nowrap" t-field="line.discount_total">0.0</span>
+			</td>
+		</xpath>
+		
+		<xpath expr="//td[@name='td_subtotal']" position="replace">
+			<t t-if="is_cis_sale">
+				<td class="text-end o_price_total">
+					<span class="text-nowrap" t-field="line.report_price_total"/>
+				</td>
+				<td t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+					<span class="text-nowrap" t-esc="', '.join(map(lambda x: (x.invoice_label or x.description or x.name), line.tax_ids))" id="line_tax_ids"/>
+				</td>
+			</t>
+			<t t-else="">
+				<td name="td_taxes" t-attf-class="text-start {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+					<span t-out="', '.join(map(lambda x: (x.invoice_label or x.name), line.tax_ids))" id="line_tax_ids">Tax 15%</span>
+				</td>
+				<td name="td_subtotal" class="text-end o_price_total">
+					<span class="text-nowrap" t-field="line.price_subtotal">27.00</span>
+				</td>
+			</t>
+		</xpath>
+		
+		<xpath expr="//div[@id='right-elements']" position="attributes">
+			<attribute name="t-attf-class"></attribute>
+		</xpath>
+		
+		<xpath expr="//div[@id='total']/div[1]" position="attributes">
+			<attribute name="t-attf-class">col-6</attribute>
+			<attribute name="style">padding-left: 40px;</attribute>
+		</xpath>
+		
+		<xpath expr="//div[@id='total']/div[1]/table[1]" position="attributes">
+			<attribute name="class">table table-sm table-borderless pl-4</attribute>
+		</xpath>
+		
+		<xpath expr="//div[@id='total']/div[1]" position="before">
+			<t t-if="is_cis_sale">
+				<t t-set="cis_sale" t-value="o.zm_cis_sale_id or o.zm_cis_sale_copy_id"/>
+				<t t-call="zm_cis_account.zm_sdc_table"/>
+			</t>
+			<t t-else="">
+				<div class="col-6"/>
+			</t>
+		</xpath>
+		
+		<xpath expr="//t[@t-set='tax_totals']" position="replace"></xpath>
+		<xpath expr="//t[@t-call='account.document_tax_totals']" position="replace">
+			<t t-if="is_cis_sale">
+				<t t-set="zm_sale_tax_totals" t-value="o.zm_sale_tax_totals"/>
+				<t t-call="zm_cis_account.zm_sale_document_tax_totals"/>
+			</t>
+			<t t-else="">
+				<t t-if="o.tax_totals" t-call="account.document_tax_totals">
+					<t t-set="tax_totals" t-value="o.tax_totals"/>
+					<t t-set="currency" t-value="o.currency_id"/>
+				</t>
+			</t>
+		</xpath>
+		<xpath expr="//t[@t-call='account.document_tax_totals_company_currency_template']" position="replace"></xpath>
+		
+		<xpath expr="//t[@t-if='print_with_payments']" position="replace">
+			<t t-set="payments_vals" t-value="o.sudo().invoice_payments_widget and o.sudo().invoice_payments_widget['content'] or []"/>
+			
+			<tr class="border-black o_subtotal">
+				<td style="border-top: 2px solid #495057 !important; border-bottom: 0 !important;">
+					<strong>Number Of Items</strong>
+				</td>
+				<td class="text-end" style="border-top: 2px solid #495057 !important; border-bottom: 0 !important;">
+					<span t-field="o.items_number"/>
+				</td>
+			</tr>
+			
+			<t t-foreach="payments_vals" t-as="payment_vals">
+				<tr t-if="payment_vals['is_exchange'] == 0">
+					<td>
+						<i class="oe_form_field text-end oe_payment_label">
+							Paid <t t-esc="payment_vals['journal_display_name']"/> on <t t-esc="payment_vals['date']" t-options='{"widget": "date"}'/>
+						</i>
+					</td>
+					<td class="text-end">
+						<span t-esc="payment_vals['amount']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+					</td>
+				</tr>
+			</t>
+			<t t-if="len(payments_vals) > 0">
+				<tr class="border-black fw-bold">
+					<td>Amount Due</td>
+					<td class="text-end">
+						<span t-field="o.amount_residual"/>
+					</td>
+				</tr>
+			</t>
+			<t t-else="">
+				<tr/>
+			</t>
+		</xpath>
+		
+		<xpath expr="//t[@t-foreach='payments_vals']/tr[1]/td[2]/span" position="replace">
+			<span t-esc="payment_vals['amount'] * (is_refund and -1 or 1)" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+		</xpath>
+		
+		<xpath expr="//span[@t-field='o.amount_residual']" position="replace">
+			<span t-esc="o.amount_residual * (is_refund and -1 or 1)" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+		</xpath>
+		
+		<xpath expr="//p[@name='payment_communication']/.." position="replace">
+			<div class="mb-3" t-if="o.payment_reference">
+				<p name="payment_communication">
+					System Document Reference: <span class="fw-bold" t-out="o.payment_reference.replace('INV/','')"/>
+				</p>
+			</div>
+		</xpath>
+		
+	</template>
+   	
+	<template id="zm_sdc_table">
+		<div id="sdc_information" class="col-6" style="margin-bottom: 20px; margin-top: 5px;">
+			<div>
+				<div class="o_total">
+					<h4>
+						<strong>SDC INFORMATION</strong>
+					</h4>
+				</div>
+		   		
+		   		<div style="margin-top: 5px;">
+		   		
+			   		<table style="width: 100%;" class="table-borderless">
+			   			<tr>
+				   			<td class="text-left" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important;">
+				   				<span style="white-space: nowrap; margin-left: 3px;">Date/Time :</span>
+				   			</td>
+				   			<td class="text-end" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px;">
+				   				<span t-esc="(cis_sale['vsdcRcptPbctDate_zm_comp'] or datetime.datetime.now()).strftime('%d-%m-%Y %H:%M:%S')" style="margin-right: 3px;"/>
+				   			</td>
+				   		</tr>
+			   		</table>
+			   		
+			   		<table style="width: 100%;" class="table-borderless">
+			   			<tr>
+				   			<td class="text-left" style="background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important;">
+				   				<span style="white-space: nowrap; margin-left: 3px;">SDC ID :</span>
+				   			</td>
+				   			<td class="text-end" style="background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px;">
+				   				<span t-esc="cis_sale['sdcId']" style="margin-right: 3px;"/>
+				   			</td>
+				   		</tr>
+			   		</table>
+			   		
+			   		<table style="width: 100%;" class="table-borderless">
+			   			<tr>
+				   			<td class="text-left" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important;">
+				   				<span t-if="o.move_type == 'out_refund'" style="white-space: nowrap; margin-left: 3px;">CREDIT NOTE NUMBER :</span>
+				   				<span t-else="" style="white-space: nowrap; margin-left: 3px;">INVOICE NUMBER :</span>
+				   			</td>
+				   			<td class="text-end" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px;">
+				   				<span t-esc="cis_sale['rcptNo_comp']" style="margin-right: 3px;"/>
+				   			</td>
+				   		</tr>
+			   		</table>
+			   		
+			   		<table style="width: 100%;" class="table-borderless" t-if="o.sale_refunded_id and o.sale_refunded_id.zm_cis_sale_invcNo">
+			   			<tr>
+				   			<td class="text-left" style="background-color: background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important;">
+				   				<span style="white-space: nowrap; margin-left: 3px;">Original Invoice :</span>
+				   			</td>
+				   			<td class="text-end" style="background-color: background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px;">
+				   				<span t-field="o.sale_refunded_id.zm_cis_sale_rcptNo" style="margin-right: 3px;"/>
+				   			</td>
+				   		</tr>
+			   		</table>
+			   		
+			   		<table t-if="cis_sale['intrlData_comp']" style="width: 100%;" class="table-borderless">
+			   			<tr>
+				   			<td class="text-left" style="background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important;">
+				   				<span style="white-space: nowrap; margin-left: 3px;">Internal Data :</span>
+				   			</td>
+				   			<td class="text-end" style="background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px;">
+				   				<span t-esc="cis_sale['intrlData_comp']" style="margin-right: 3px;"/>
+				   			</td>
+				   		</tr>
+			   		</table>
+			   		
+			   		<table t-if="cis_sale['rcptSign_comp']" style="width: 100%;" class="table-borderless">
+			   			<tr>
+				   			<td class="text-left" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important;">
+				   				<span style="white-space: nowrap; margin-left: 3px;">Invoice Signature :</span>
+				   			</td>
+				   			<td class="text-end" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px;">
+				   				<span t-esc="cis_sale['rcptSign_comp']" style="margin-right: 3px;"/>
+				   			</td>
+				   		</tr>
+			   		</table>
+		   		</div>
+		   		
+		   		<table t-attf-style="width: 100%; border: 0; {{'border-top: 1px solid;' if not (is_cis_sale and cis_sale) else ''}}" class="table-borderless">
+		   			<tr>
+		   				<td style="vertical-align: bottom; border: 0; padding-left: 0; padding-right: 0;">
+		   					<table style="width: 100%;" class="table-borderless">
+								<tr style="height: 33px; border-top: 0;">
+						   			<td class="text-left" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-top: 0 !important; border-right: 0 !important; border-bottom: 0;">
+						   				<!--<span style="white-space: nowrap; margin-left: 3px;">Invoice Number :</span>-->
+						   			</td>
+						   			<td class="text-end" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-top: 0 !important; border-bottom: 0;">
+						   				<!--<span t-esc="cis_sale['invcNo']" style="margin-right: 3px;"/>-->
+						   			</td>
+						   		</tr>
+					   		</table>
+							<table style="width: 100%;" class="table-borderless">
+								<tr>
+						   			<td class="text-left" style="background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important; border-bottom: 0;">
+						   				<span style="white-space: nowrap; margin-left: 3px;">Date/Time :</span>
+						   			</td>
+						   			<td class="text-end" style="background-color: rgba(0, 0, 0, 0.05); color: inherit; padding-top: 3px; padding-bottom: 3px; border-bottom: 0;">
+						   				<span t-esc="(cis_sale['vsdcRcptPbctDate_zm_comp'] or datetime.datetime.now()).strftime('%d-%m-%Y %H:%M:%S')" style="margin-right: 3px;"/>
+						   			</td>
+						   		</tr>
+						   	</table>
+							<table style="width: 100%;" class="table-borderless">
+								<tr>
+						   			<td class="text-left" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-right: 0 !important; border-bottom: 0;">
+						   				<span style="white-space: nowrap; margin-left: 3px;">MRC :</span>
+						   			</td>
+						   			<td class="text-end" style="background-color: inherit; color: inherit; padding-top: 3px; padding-bottom: 3px; border-bottom: 0;">
+						   				<span t-esc="o.company_id['zm_cis_mrc'] or cis_sale['mrcNo']" style="margin-right: 3px;"/>
+						   			</td>
+						   		</tr>
+						   	</table>
+		   				</td>
+		   				<td style="width: 2.6cm; border: 0; text-align: right; padding-left: 0; padding-right: 0;" t-if="is_cis_sale and cis_sale">
+		   					<img alt="QR-Code" style="width: 2.6cm; height: 2.6cm; margin-top: 1px;" t-att-src="image_data_uri(cis_sale.qr_code)"/>
+		   				</td>
+		   			</tr>
+		   			<tr/>
+		   		</table>
+		   		
+			</div>
+		</div>
+	</template>
+   	
+   	<template id="zm_sale_document_tax_totals">
+   		<!--Total amount with all taxes-->
+		<tr class="border-black o_total" style="font-size: 150%;">
+			<td><strong>Total</strong></td>
+			<td class="text-end">
+				<span t-esc="zm_sale_tax_totals['formatted_amount_total']"/>
+			</td>
+		</tr>
+		<t t-foreach="zm_sale_tax_totals['tax_lines']" t-as="tax_line">
+			<tr class="border-black o_subtotal">
+				<td><strong t-esc="tax_line['name']"/></td>
+				<td class="text-end">
+					<span t-att-class="oe_subtotal_footer_separator" t-esc="tax_line['formatted_amount']"/>
+				</td>
+			</tr>
+		</t>
+		<tr class="border-black o_total">
+			<td><strong>Total Tax</strong></td>
+			<td class="text-end">
+				<span t-esc="zm_sale_tax_totals['formatted_tax_amount_total']"/>
+			</td>
+		</tr>
+	</template>
+	
+	<template id="report_invoice" inherit_id="account.report_invoice">
+		<xpath expr='//t[@t-call="account.report_invoice_document"]' position="after">
+			<t t-elif="o._get_name_invoice_report() == 'zm_cis_account.report_invoice_document'">
+				<t t-set="report_show_zm_cis_version" t-value="True"/>
+				<t t-call="zm_cis_account.report_invoice_document" t-lang="lang"/>
+			</t>
+		</xpath>
+	</template>
+	
+</odoo>

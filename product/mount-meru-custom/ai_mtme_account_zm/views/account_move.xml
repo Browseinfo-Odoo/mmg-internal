@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_out_invoice_tree" model="ir.ui.view">
+		<field name="name">account.out.invoice.list</field>
+		<field name="model">account.move</field>
+		<field name="inherit_id" ref="account.view_out_invoice_tree"/>
+		<field name="arch" type="xml">
+			<xpath expr="/list/header" position="inside">
+				<button name="%(zm_si_account_move_export_action)d" type="action" string="Export For SI" display="always" class="btn btn-primary" help="Export files for Smart Invoice upload" groups="account.group_account_user"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

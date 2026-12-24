@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+		
+	<record id="view_res_config_settings_inherit_purchase_terms" model="ir.ui.view">
+		<field name="name">res.config.settings.view.inherit.purchase.terms</field>
+		<field name="model">res.config.settings</field>
+		<field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+		<field name="arch" type="xml">
+			<xpath expr="//block[@name='purchase_setting_container']//setting[@id='auto_receipt_reminder']" position="after">
+				<setting id="po_standard_terms_setting" company_dependent="1" string="Default Terms &amp; Conditions" help="Company-wide Standard Terms that prefill new Purchase Orders.">
+					<div class="content-group">
+						<field name="po_standard_terms" placeholder="Enter default Purchase Order Terms &amp; Conditions..."/>
+					</div>
+				</setting>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

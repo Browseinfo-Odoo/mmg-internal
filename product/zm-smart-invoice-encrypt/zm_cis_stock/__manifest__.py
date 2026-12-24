@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "Zambia Smart Invoice (Stock)",
+    'license': 'Other proprietary',
+    'summary': """Zambia Smart Invoice (Stock)""",
+    'description': """
+        Zambia Smart Invoice (Stock)
+    """,
+    'version': "18.0.1.0.3",
+    'author': "Advance Insight",
+    'support': "support@advanceinsight.dev",
+    'images': [],
+    'category' : 'ZM/CIS Inventory',
+    'depends': [
+        'zm_cis',
+        'stock',
+    ],
+    'data':[
+        'security/security_groups.xml',
+        'security/security_rules.xml',
+        'security/ir.model.access.csv',
+        'data/mail_activity_data.xml',
+        'data/crons.xml',
+        'wizard/customs_import_update.xml',
+        'views/stock_picking.xml',
+        'views/stock_move.xml',
+        'views/stock_location.xml',
+        'views/cis_stock.xml',
+        'views/cis_customs_declaration.xml',
+        'views/stock_scrap.xml',
+        'views/product.xml',
+        'views/stock_quant.xml',
+        'views/menus.xml',
+    ],
+    'sequence': -1,
+    'installable' : True,
+    'application' : False,
+    'auto_install' : True,
+    'post_init_hook': 'post_init_hook',
+}

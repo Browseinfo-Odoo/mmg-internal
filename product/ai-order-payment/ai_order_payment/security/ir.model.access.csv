@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_payment_register_sales,access_account_payment_register_sales,account.model_account_payment_register,ai_order_payment.group_register_sale_payment,1,1,1,0

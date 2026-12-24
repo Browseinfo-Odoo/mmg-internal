@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="product.product_delivery_01" model="product.product">
+		<field name="zm_cis_class_id" ref="zm_cis.cis_demo_item_class_5020220301"/>
+		<field name="zm_cis_package_id" ref="zm_cis.cis_demo_code_pack_unit_ct"/>
+		<field name="zm_origin_country_id" ref="base.pt"/>
+    </record>
+	
+	<record id="product.product_delivery_02" model="product.product">
+		<field name="zm_cis_class_id" ref="zm_cis.cis_demo_item_class_1017170201"/>
+		<field name="zm_cis_package_id" ref="zm_cis.cis_demo_code_pack_unit_bz"/>
+		<field name="zm_origin_country_id" ref="base.cn"/>
+    </record>
+	
+	<record id="product.product_product_1" model="product.product">
+		<field name="zm_cis_class_id" ref="zm_cis.cis_demo_item_class_3018150017"/>
+		<field name="zm_origin_country_id" ref="base.zm"/>
+    </record>
+	
+</odoo>

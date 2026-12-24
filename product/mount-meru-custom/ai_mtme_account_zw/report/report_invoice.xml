@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="ai_mtme_account_zw.report_invoice_document" inherit_id="account.report_invoice_document" primary="True">
+		<xpath expr="//div[@name='address_not_same_as_shipping']/../.." position="replace"/>
+		<xpath expr="//t[@t-set='layout_document_title']" position="replace">
+			<div><h2 style="color: #283353;">
+				<span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">FISCAL TAX INVOICE</span>
+				<span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">DRAFT FISCAL TAX INVOICE</span>
+				<span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">CANCELLED FISCAL TAX INVOICE</span>
+				<span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">FISCAL CREDIT NOTE</span>
+				<span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">DRAFT FISCAL CREDIT NOTE</span>
+				<span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">CANCELLED FISCAL CREDIT NOTE</span>
+			</h2></div>
+			<div class="oe_structure"></div>
+			<div style="margin-bottom: 0.7cm;">
+				<div style="margin-bottom: 0.1cm; color: #283353;"><b>CUSTOMER INFORMATION (BILL TO)</b></div>
+				<div><b>CUSTOMER NAME:</b> <span t-field="o.partner_id.name"/></div>
+				<div><b>CUSTOMER STREET:</b> <span t-out="(o.partner_id.street and o.partner_id.street2 and (o.partner_id.street + ', ' + o.partner_id.street2)) or o.partner_id.street or o.partner_id.street2 or ''"/></div>
+				<div><b>CUSTOMER CITY:</b> <span t-field="o.partner_id.city"/></div>
+				<div><b>CUSTOMER COUNTRY:</b> <span t-field="o.partner_id.country_id.name"/></div>
+				<div><b>CUSTOMER ZIP:</b> <span t-field="o.partner_id.zip"/></div>
+				<div><b>CUSTOMER EMAIL:</b> <span t-field="o.partner_id.email"/></div>
+				<div><b>CUSTOMER PHONE:</b> <span t-out="o.partner_id.phone or o.partner_id.mobile or ''"/></div>
+				<div><b>CUSTOMER TIN:</b> <span t-field="o.partner_id.vat"/></div>
+				<div><b>CUSTOMER VAT:</b> <span t-field="o.partner_id.customer_vat"/></div>
+				
+				<div style="margin-top: 0.2cm; margin-bottom: 0.1cm; color: #283353;"><b>DELIVERY ADDRESS (SHIP TO)</b></div>
+				<div><b>NAME:</b> <span t-field="o.partner_shipping_id.name"/></div>
+				<div><b>STREET:</b> <span t-out="(o.partner_shipping_id.street and o.partner_shipping_id.street2 and (o.partner_shipping_id.street + ', ' + o.partner_shipping_id.street2)) or o.partner_shipping_id.street or o.partner_shipping_id.street2 or ''"/></div>
+				<div><b>CITY:</b> <span t-field="o.partner_shipping_id.city"/></div>
+				<div><b>EMAIL:</b> <span t-field="o.partner_shipping_id.email"/></div>
+				<div><b>PHONE:</b> <span t-out="o.partner_shipping_id.phone or o.partner_shipping_id.mobile or ''"/></div>
+				
+				<div t-if="o.name and o.name != '/'" style="text-align: right; margin-top: -1cm;"><h3 style="color: #af900c !important;">
+					<span t-if="o.move_type == 'out_invoice'">Invoice No.</span>
+					<span t-else="">Credit Note No.</span>
+					<span t-field="o.name">INV/2023/0001</span>
+				</h3></div>
+			</div>
+		</xpath>
+		
+		<xpath expr="//div[@name='origin']" position="replace">
+			<div class="col" t-if="o.last_picking_id" name="origin">
+				<strong>Source</strong>
+				<div t-field="o.last_picking_id.name">SO123</div>
+			</div>
+		</xpath>
+		
+		<xpath expr="//div[@id='informations']" position="inside">
+			<div class="col" name="currency_info">
+				<strong>Currency</strong>
+				<div t-field="o.currency_id.name">USD</div>
+			</div>
+		</xpath>
+		
+		<xpath expr="//div[@id='payment_term']" position="attributes">
+			<attribute name="style">clear: both;</attribute>
+		</xpath>
+	</template>
+	
+	<template id="report_invoice" inherit_id="account.report_invoice">
+		<xpath expr='//t[@t-call="account.report_invoice_document"]' position="after">
+			<t t-elif="o._get_name_invoice_report() == 'ai_mtme_account_zw.report_invoice_document'" t-call="ai_mtme_account_zw.report_invoice_document" t-lang="lang"/>
+		</xpath>
+	</template>
+	
+</odoo>

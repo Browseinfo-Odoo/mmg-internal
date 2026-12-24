@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem name="Daily Product Valuation" id="daily_product_valuation_menu" action="daily_product_valuation_action" parent="stock.menu_warehouse_report" sequence="800"/>
+	
+</odoo>

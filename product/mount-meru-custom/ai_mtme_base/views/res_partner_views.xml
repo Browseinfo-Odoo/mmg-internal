@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+	<record id="res_partner_view_form_inherit_mail" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="mail.res_partner_view_form_inherit_mail"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//label[@for='email'][1]" position="replace"/>
+            <xpath expr="//field[@name='email'][1]/.." position="replace"/>
+        </field>
+    </record>
+	
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+            	<field name="can_edit_companies" invisible="True"/>
+            </xpath>
+        	<xpath expr="//group[@name='misc']/field[@name='company_id']" position="after">
+            	<field name="company_ids" readonly="not can_edit_companies" widget="many2many_tags" options="{'no_create': True}" groups="base.group_multi_company" placeholder="Leave empty to allow all companies to access this contact..."/>
+            	<field name="is_mm_group" groups="base.group_system"/>
+            </xpath>
+            <xpath expr="//group[@name='misc']/field[@name='company_id'][1]" position="attributes">
+            	<attribute name="invisible">True</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='category_id']" position="after">
+            	<field name="email_ids">
+            		<list editable="bottom">
+            			<field name="email" context="{'gravatar_image': True}"/>
+            		</list>
+            	</field>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

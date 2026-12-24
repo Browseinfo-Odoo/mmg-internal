@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_internal_xlsx_report_layout,internal_access xlsx.report.layout,model_xlsx_report_layout,base.group_user,1,0,0,0
+access_admin_xlsx_report_layout,admin_access xlsx.report.layout,model_xlsx_report_layout,base.group_system,1,1,1,1
+
+access_internal_xlsx_report_layout_col,internal_access xlsx.report.layout.col,model_xlsx_report_layout_col,base.group_user,1,0,0,0
+access_admin_xlsx_report_layout_col,admin_access xlsx.report.layout.col,model_xlsx_report_layout_col,base.group_system,1,1,1,1

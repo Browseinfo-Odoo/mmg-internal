@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="zm_cis_sale_tree" model="ir.ui.view">
+        <field name="name">zm.cis.sale.tree</field>
+        <field name="model">zm.cis.sale</field>
+        <field name="inherit_id" ref="zm_cis_account.zm_cis_sale_tree"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//field[@name='account_move_id']" position="replace">
+        		<field name="sale_documents"/>
+        	</xpath>
+        </field>
+    </record>
+	
+	<record id="zm_cis_sale_form" model="ir.ui.view">
+	    <field name="name">zm.cis.sale.form</field>
+	    <field name="model">zm.cis.sale</field>
+	    <field name="inherit_id" ref="zm_cis_account.zm_cis_sale_form"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="//group[@id='sales_documents']" position="inside">
+	    		<field name="pos_order_id" invisible="not pos_order_id"/>
+	    	</xpath>
+	    </field>
+	</record>
+    
+</odoo>

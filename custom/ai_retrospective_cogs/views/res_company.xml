@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	
+    <record id="view_company_form" model="ir.ui.view">
+        <field name="name">res.company.form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+        	<xpath expr="//page[@name='branches']" position="after">
+            	<page string="Products Valuation" name="daily_stock_valuation_page" groups="account.group_account_manager">
+                    <group string="Product Valuation + COGS Rerun">
+                    	<field name="day_val_product_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Leave blank for all company products to be evaulated."/>
+                    	<field name="last_prd_val_date"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

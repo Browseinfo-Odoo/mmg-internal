@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="analytic_distribution_model_list_user" model="ir.ui.view">
+        <field name="name">account.analytic.distribution.model.list.user</field>
+        <field name="model">account.analytic.distribution.model</field>
+        <field name="inherit_id" ref="account.account_analytic_distribution_model_tree_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_categ_id']" position="after">
+                <field name="user_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="analytic_distribution_model_form_user" model="ir.ui.view">
+        <field name="name">account.analytic.distribution.model.form.user</field>
+        <field name="model">account.analytic.distribution.model</field>
+        <field name="inherit_id" ref="account.account_analytic_distribution_model_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_categ_id']" position="after">
+                <field name="user_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

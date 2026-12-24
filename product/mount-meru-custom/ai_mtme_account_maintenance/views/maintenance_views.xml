@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="hr_equipment_request_view_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="hr_equipment_stock.view_hr_equipment_request_stock_custom"/>
+        <field name="arch" type="xml">
+        	<xpath expr="/form" position="inside">
+                <field name="expense_move_ids" invisible="True"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button string="Cost Overview" name="btn_view_cost_overview" type="object" class="oe_stat_button" icon="fa-dollar" groups="account.group_account_invoice"/>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

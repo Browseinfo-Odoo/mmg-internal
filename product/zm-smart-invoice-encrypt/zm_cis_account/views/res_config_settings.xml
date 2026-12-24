@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="res_config_settings_view_form" model="ir.ui.view">
+		<field name="name">si.acc.res.config.settings.form</field>
+		<field name="model">res.config.settings</field>
+		<field name="inherit_id" ref="account.res_config_settings_view_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="True"/>
+			</xpath>
+			<xpath expr="//app[@name='account']" position="inside">
+				<block title="Smart Invoice Connector" name="smart_invoice_conf_container" invisible="not zm_cis_active">
+					<setting string="Invoices / Credit Notes Reporting" company_dependent="1" help="If not selected, the invoice or credit note will be automatically reported to Smart Invoice when the record is posted. Otherwise, if selected, these records will be posted either manually or by a scheduler.">
+						<field name="zm_delayed_sale_sign" string="Invoices / Credit Notes Delayed Report Communication"/>
+					</setting>
+				</block>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

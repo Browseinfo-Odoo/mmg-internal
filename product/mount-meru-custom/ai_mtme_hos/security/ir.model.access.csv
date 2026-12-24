@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+sale_admin_access_retail_sale,sale_admin_access retail.sale,model_retail_sale,sales_team.group_sale_manager,1,0,0,0
+del_access_retail_sale,del_access retail.sale,model_retail_sale,ai_mtme_hos.can_delete_retail_sales_group,0,0,0,1
+
+sale_admin_access_retail_sale_order,sale_admin_access retail.sale.order,model_retail_sale_order,sales_team.group_sale_manager,1,0,0,0
+del_access_retail_sale_order,del_access retail.sale.order,model_retail_sale_order,ai_mtme_hos.can_delete_retail_sales_group,0,0,0,1
+
+sale_admin_access_retail_sale_error_tag,sale_admin_access retail.sale.error.tag,model_retail_sale_error_tag,sales_team.group_sale_manager,1,1,0,0
+
+sale_admin_access_upload_retail_sales_wizard,sale_admin_access upload.retail.sales.wizard,model_upload_retail_sales_wizard,sales_team.group_sale_manager,1,1,1,1
+
+sale_admin_access_retail_sale_request_log,sale_admin_access retail.sale.request.log,model_retail_sale_request_log,sales_team.group_sale_manager,1,0,0,0
+
+account_admin_access_block_sale_localization_report,account_admin_access block.sale.localization.report,model_block_sale_localization_report,account.group_account_manager,1,1,1,1

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_order_form" model="ir.ui.view">
+		<field name="name">sale.order.form</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale.view_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="zm_cis_active" invisible="1"/>
+			</xpath>
+			<xpath expr="//group[@name='partner_details']" position="inside">
+	            <field name="zm_lpo_sale" invisible="not zm_cis_active or not zm_local_operation" readonly="state not in ('draft', 'sent')"/>
+	            <field name="zm_lpo_number" readonly="not zm_lpo_sale or state not in ('draft', 'sent')" invisible="not zm_lpo_sale or (not zm_lpo_number and state not in ('draft', 'sent'))"/>
+			</xpath>
+			<xpath expr="//group[@name='order_details']" position="inside">
+				<field name="zm_local_operation" readonly="state not in ('draft', 'sent') or zm_lpo_sale" invisible="not zm_cis_active"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

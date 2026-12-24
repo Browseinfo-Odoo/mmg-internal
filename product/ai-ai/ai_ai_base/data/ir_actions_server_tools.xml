@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+	
+	<record id="ir_actions_server_ai_generate_pdf" model="ir.actions.server">
+		<field name="name">AI: Generate PDF Document</field>
+		<field name="state">code</field>
+		<field name="use_in_ai" eval="True"/>
+		<field name="ai_tool_allow_end_message" eval="True"/>
+		<field name="model_id" ref="ai.model_ai_agent"/>
+		<field name="code">
+			ai['result'] = record._ai_generate_pdf(title, html_content, primary_color, secondary_color, include_header_footer)
+		</field>
+		<field name="ai_tool_description">
+			Generates a PDF document from HTML content and attaches it to the conversation.
+			Use this tool when the user asks you to create, generate, or export a document, report, or PDF.
+
+			YOU must compose the full HTML body content. Use proper HTML tags:
+			- &lt;h2&gt;, &lt;h3&gt; for section headings
+			- &lt;table&gt; with &lt;thead&gt; and &lt;tbody&gt; for data tables
+			- &lt;ul&gt;/&lt;ol&gt; for lists
+			- &lt;p&gt; for paragraphs
+			- &lt;strong&gt;, &lt;em&gt; for emphasis
+
+			Do NOT include &lt;html&gt;, &lt;head&gt;, or &lt;body&gt; tags — only the inner body content.
+			The title will automatically appear as the document heading.
+
+			Keep content well-structured and professional. Use tables for any tabular data.
+		</field>
+		<field name="ai_tool_schema">
+		{
+			"type": "object",
+			"properties": {
+				"title": {
+					"type": "string",
+					"description": "The title of the PDF document. Will appear as the main heading."
+				},
+				"html_content": {
+					"type": "string",
+					"description": "The HTML body content. Use proper HTML tags (h2, h3, table, ul, ol, p, strong, em). Do NOT include html/head/body wrapper tags."
+				},
+				"primary_color": {
+					"type": "string",
+					"description": "Primary hex color for headings, table headers, and accents (e.g. '#3498db'). Leave as empty string to use the company default."
+				},
+				"secondary_color": {
+					"type": "string",
+					"description": "Secondary hex color for alternating table rows and subtle backgrounds (e.g. '#eaf2f8'). Leave as empty string to use the company default."
+				},
+				"include_header_footer": {
+					"type": "boolean",
+					"description": "Whether to include the company header and footer on every page. Header shows company logo and details; footer shows report footer text and page numbers. Defaults to true."
+				}
+			},
+			"required": ["title", "html_content", "primary_color", "secondary_color", "include_header_footer"]
+		}
+		</field>
+	</record>
+	
+</odoo>

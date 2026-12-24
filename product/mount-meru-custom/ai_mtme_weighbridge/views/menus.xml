@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<menuitem name="Weighbridge Tickets" id="weighbridge_ticket_menu" parent="stock.menu_stock_warehouse_mgmt" action="weighbridge_ticket_action" sequence="100"/>
+	<menuitem name="Weighbridge Sync Logs" id="weighbridge_sync_log_stock_menu" parent="stock.menu_stock_warehouse_mgmt" action="weighbridge_sync_log_action" sequence="101" groups="stock.group_stock_manager"/>
+	
+	<menuitem id="weighbridge_parent_menu" name="Weighbridge" parent="base.menu_custom" sequence="100"/>
+	  <menuitem id="weighbridge_account_menu" action="weighbridge_account_action" name="Accounts" parent="weighbridge_parent_menu" sequence="10"/>
+	  <menuitem id="weighbridge_sync_log_menu" action="weighbridge_sync_log_action" name="Sync Logs" parent="weighbridge_parent_menu" sequence="20"/>
+    
+</odoo>

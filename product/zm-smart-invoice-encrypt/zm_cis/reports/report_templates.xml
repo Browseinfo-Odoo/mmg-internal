@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<template id="zm_cis.external_layout_standard" inherit_id="web.external_layout_standard" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="zm_cis.external_layout_boxed" inherit_id="web.external_layout_boxed" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="zm_cis.external_layout_bold" inherit_id="web.external_layout_bold" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace" primary="True">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="zm_cis.external_layout_striped" inherit_id="web.external_layout_striped" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="zm_cis.external_layout_bubble" inherit_id="web.external_layout_bubble" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="zm_cis.external_layout_wave" inherit_id="web.external_layout_wave" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="zm_cis.external_layout_folder" inherit_id="web.external_layout_folder" primary="True">
+		<xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+			<t t-call="zm_cis.zm_cis_footer"/>
+		</xpath>
+	</template>
+	
+	<template id="styles_company_report" inherit_id="web.styles_company_report"> <!-- styles copied from base, no changes -->
+		<xpath expr="//t[@t-foreach='company_ids']/t[last()]" position="after">
+            <t t-if="layout == 'zm_cis.external_layout_boxed'">
+                &amp;.o_report_layout_boxed {
+                    #total .o_total td {
+                        background-color: <t t-esc='primary'/>;
+
+                        strong {
+                            color: preview-color-contrast(<t t-esc='primary'/>);
+                        }
+                    }
+                }
+            </t>
+            <t t-elif="layout == 'zm_cis.external_layout_bold'" >
+                &amp;.o_report_layout_bold {
+                    .o_main_table {
+                        thead th {
+                            border-top: 3px solid <t t-esc='secondary'/>;
+                        }
+
+                        tbody tr:last-child td {
+                            border-bottom: 3px solid <t t-esc='secondary'/>;
+                        }
+                    }
+                }
+            </t>
+            <t t-elif="layout == 'zm_cis.external_layout_folder'">
+                &amp; .o_folder_header_container {
+                    rect, path {
+                        fill: mix(white, <t t-esc='primary'/>, 92%);
+                    }
+                }
+
+                &amp;.o_report_layout_folder_footer {
+                    border-top: 1px solid <t t-esc='secondary'/>;
+                }
+            </t>
+            <t t-elif="layout == 'zm_cis.external_layout_wave'">
+                &amp;.o_report_layout_wave {
+                    #informations {
+                        border-color: <t t-esc='secondary'/>;
+                        background-color: mix(white, <t t-esc='secondary'/>, 92%);
+                    }
+                }
+            </t>
+            <t t-elif="layout == 'zm_cis.external_layout_bubble'">
+                &amp;.o_report_layout_bubble {
+                    #informations {
+                        border-color: <t t-esc='secondary'/>;
+                        background-color: mix(white, <t t-esc='secondary'/>, 92%);
+                    }
+
+                    thead th, #total .o_total td {
+                        background-color: <t t-esc='primary'/>;
+                        color: preview-color-contrast(<t t-esc='primary'/>);
+
+                        strong {
+                            color: preview-color-contrast(<t t-esc='primary'/>);
+                        }
+                    }
+                }
+            </t>
+		</xpath>
+    </template>
+	
+	<template id="zm_cis_footer">
+		<div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+            <div class="text-center" style="border-top: 1px solid black;">
+            	<div t-if="report_show_zm_cis_version" class="text-center" name="cis_version" style="font-size: 80%; border-top: 1pt solid black;">
+					<span><span id="provided_by">Document Provided by <b t-field="company.odoo_supplier"/></span> - CIS Version </span><span t-field="company.zm_cis_version"/>
+				</div>
+            	
+                <ul class="list-inline mb4">
+                    <div t-field="company.report_footer"/>
+                </ul>
+
+                <div t-if="report_type == 'pdf'" class="text-muted">
+                    Page: <span class="page"/> / <span class="topage"/>
+                </div>
+                <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                    <span t-out="o.name">(document name)</span>
+                </div>
+            </div>
+        </div>
+	</template>
+	
+</odoo>

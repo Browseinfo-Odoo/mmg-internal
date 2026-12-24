@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="ai_mtme_stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form" position="inside">
+            	<field name="can_user_validate" invisible="True"/>
+            	<field name="show_avoid_ts_validation" invisible="True"/>
+            </xpath>
+            <xpath expr="/form/header/button[@name='button_validate'][1]" position="attributes">
+            	<attribute name="invisible">state in ('draft', 'confirmed', 'done', 'cancel') or not can_user_validate</attribute>
+            </xpath>
+            <xpath expr="/form/header/button[@name='button_validate'][2]" position="attributes">
+            	<attribute name="invisible">state in ('waiting', 'assigned', 'done', 'cancel') or not can_user_validate</attribute>
+            </xpath>
+            <xpath expr="/form/header/button[@name='button_validate'][2]" position="after">
+            	<button name="button_validate_check" invisible="state in ('done', 'cancel') or can_user_validate" string="Validate W/ Unpaid DP" help="Validate with unpaid downpayment" type="object" groups="stock.group_stock_user" class="o_btn_validate" data-hotkey="v"/>
+            </xpath>
+            
+            <xpath expr="//field[@name='backorder_id']/.." position="inside">
+            	<field name="avoid_ts_validation" invisible="not show_avoid_ts_validation" readonly="state in ('done','cancel')" groups="stock.group_stock_manager"/>
+            </xpath>
+        </field>
+    </record>
+	
+</odoo>

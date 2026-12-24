@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="vpicktree" model="ir.ui.view">
+	    <field name="name">stock.picking.tree</field>
+	    <field name="model">stock.picking</field>
+	    <field name="inherit_id" ref="stock.vpicktree"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="//field[@name='origin']" position="after">
+            	<field name="zm_customs_declaration_id" optional="hide"/>
+            	<field name="zm_cis_type_id" string="Op. Objective" optional="hide"/>
+	        </xpath>
+	    </field>
+	</record>
+	
+	<record id="view_picking_type_form" model="ir.ui.view">
+	    <field name="name">Operation Types</field>
+	    <field name="model">stock.picking.type</field>
+	    <field name="inherit_id" ref="stock.view_picking_type_form"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="/form" position="inside">
+	    		<field name="zm_cis_active" invisible="1"/>
+	    	</xpath>
+	        <xpath expr="//field[@name='code']" position="after">
+            	<field name="in_zm_cis_type_id" string="Default Op. Objective" help="Default operation objective that will be reported to SDC" invisible="code != 'incoming' or not zm_cis_active" options="{'no_open': True, 'no_create': True}"/>
+            	<field name="out_zm_cis_type_id" string="Default Op. Objective" help="Default operation objective" invisible="code != 'outgoing' or not zm_cis_active" options="{'no_open': True, 'no_create': True}"/>
+	        </xpath>
+	    </field>
+	</record>
+	
+	<record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form</field>
+        <field name="model">stock.picking</field>
+	    <field name="inherit_id" ref="stock.view_picking_form"/>
+	    <field name="arch" type="xml">
+	    	<xpath expr="/form" position="inside">
+	    		<field name="zm_cis_active" invisible="1"/>
+	    	</xpath>
+	    	<xpath expr="/form/header" position="inside">
+            	<button name="btn_zm_cis_force_certify" string="Force Certify" groups="base.group_no_one" type="object" invisible="state != 'done' or zm_cis_stock_sarNo or not zm_cis_active" confirm="Confirm?"/>
+	    	</xpath>
+	        <xpath expr="//field[@name='picking_type_id']" position="after">
+            	<field name="in_zm_cis_type_id" string="Operation Objective" help="Operation objective that will be reported to SDC" invisible="picking_type_code != 'incoming' or not zm_cis_active" required="picking_type_code == 'incoming' and state not in ('done','cancel') and zm_cis_active" readonly="state in ('done','cancel') or zm_cis_stock_sarNo" options="{'no_open': True, 'no_create': True}"/>
+            	<field name="out_zm_cis_type_id" string="Operation Objective" help="Operation objective that will be reported to SDC" invisible="picking_type_code != 'outgoing' or not zm_cis_active" required="picking_type_code == 'outgoing' and state not in ('done','cancel') and zm_cis_active" readonly="state in ('done','cancel') or zm_cis_stock_sarNo" options="{'no_open': True, 'no_create': True}"/>	
+	        </xpath>
+	        <xpath expr="//field[@name='origin']" position="after">
+            	<field name="zm_customs_declaration_id" invisible="picking_type_code != 'incoming'" options="{'no_create': True}"/>
+	        </xpath>
+	        <xpath expr="//group[@name='other_infos']" position="inside">
+            	<field name="zm_cis_stock_sarNo" string="SDC Stored/Released ID" invisible="not zm_cis_stock_sarNo"/>	
+	        </xpath>
+	        <xpath expr="/form/sheet/notebook" position="inside">
+				 <page id="zm_cis_con_tab" string="Smart Invoice Connections" invisible="not zm_cis_stock_sarNo" groups="base.group_no_one">
+				 	<field name="zm_cis_stock_ids">
+				 		<list>
+				 			<field name="sarNo"/>
+				 			<field name="request_time"/>
+				 		</list>
+				 	</field>
+                 </page>
+			</xpath>
+	    </field>
+	</record>
+    
+</odoo>

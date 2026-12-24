@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="purchase_order_form" model="ir.ui.view">
+		<field name="name">purchase.order.form</field>
+		<field name="model">purchase.order</field>
+		<field name="inherit_id" ref="purchase.purchase_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form/sheet/div[@name='button_box']" position="inside">
+				<button name="action_view_truck_shipment" type="object" class="oe_stat_button" icon="fa-truck" invisible="not truck_shipment_count" help="View truck shipments">
+					<field name="truck_shipment_count" widget="statinfo" string="T. Shipments"/>
+				</button>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

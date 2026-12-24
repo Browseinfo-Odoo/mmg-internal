@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="sale_order_tree" model="ir.ui.view">
+		<field name="name">sale.order.list</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale.sale_order_tree"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='user_id']" position="after">
+				<field name="total_quantity" optional="show" sum="Total Quantity"/>
+				<field name="total_volume" optional="show" sum="Total Volume"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="view_order_form" model="ir.ui.view">
+		<field name="name">sale.order.form</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="ai_order_payment.view_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="company_bank_ids" invisible="True"/>
+			</xpath>
+			
+			<xpath expr="/form/header/button[@name='action_register_payment']" position="attributes">
+				<attribute name="string">Downpayment</attribute>
+			</xpath>
+			<xpath expr="/form/header/button[@name='action_draft']" position="attributes">
+				<attribute name="groups">ai_mtme_sale.can_set_sale_order_draft_group</attribute>
+			</xpath>
+			<!-- !deprecated but functional - moved to the invoice!
+			<xpath expr="/form/header/button[last()]" position="after">
+				<button string="Apply Freight/Insurance Costs" name="%(so_freight_insurance_cost_wizard_action)d" type="action" invisible="state != 'draft' or freight_cost or insurance_cost"/>
+				<button string="Remove Freight/Insurance Costs" name="btn_remove_freight_insurance_cost" type="object" invisible="state != 'draft' or (not freight_cost and not insurance_cost)" confirm="Confirm the removal of freight/insurance costs?"/>
+			</xpath>
+			 -->
+			
+			<xpath expr="/form/sheet/div[@name='button_box']" position="inside">
+				<button name="action_view_truck_shipment" type="object" class="oe_stat_button" icon="fa-truck" invisible="not truck_shipment_count" help="View truck shipments">
+					<field name="truck_shipment_count" widget="statinfo" string="T. Shipments"/>
+				</button>
+			</xpath>
+			
+			<xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="attributes">
+				<attribute name="readonly">id</attribute>
+			</xpath>
+			<xpath expr="//group[@name='partner_details']" position="inside">
+				<field name="advance_payment_method" class="oe_inline" widget="radio" invisible="True"/> <!-- invisible="state == 'sale'" -->
+				<label for="advance_amount" string="Advance Amount" invisible="True"/> <!-- invisible="state == 'sale' or advance_payment_method not in ('fixed', 'percentage')" -->
+				<div invisible="True"> <!-- invisible="state == 'sale' or advance_payment_method not in ('fixed', 'percentage')" -->
+					<field name="advance_fixed_amount" invisible="advance_payment_method != 'fixed'" required="advance_payment_method == 'fixed'" class="oe_inline"/>
+					<field name="advance_amount" invisible="advance_payment_method != 'percentage'" required="advance_payment_method == 'percentage'" class="oe_inline"/>
+					<span invisible="advance_payment_method != 'percentage'" class="oe_inline">% </span>
+				</div>
+			</xpath>
+			<xpath expr="//group[@name='order_details']/field[@name='payment_term_id']" position="attributes">
+				<attribute name="readonly">state == 'sale'</attribute>
+			</xpath>
+			
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/list" position="inside">
+				<field name="can_change_tax" column_invisible="True"/>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']" position="attributes">
+				<attribute name="readonly" add="freight_cost or insurance_cost" separator=" or "/>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/form" position="inside">
+				<field name="user_can_edit_price" invisible="True"/>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/list/field[@name='product_uom'][last()]" position="after">
+				<field name="weight_expected" optional="show" sum="Total Expected Weight"/>
+				<field name="weight_uom_id" optional="show" options="{'no_open': True, 'no_create': True}" context="{'filter_uom_weights_only': True}"/>
+				<field name="volume" optional="show" sum="Total Volume"/>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/list/field[@name='price_unit']" position="before">
+				<field name="original_price_unit" column_invisible="not parent.freight_cost and not parent.insurance_cost"/>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/form//field[@name='price_unit']" position="attributes">
+				<attribute name="readonly">not user_can_edit_price</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/list/field[@name='tax_id']" position="attributes">
+				<attribute name="readonly">not can_change_tax</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/list" position="inside">
+				<field name="user_can_edit_price" column_invisible="True"/>
+			</xpath>
+			<xpath expr="//page[@name='order_lines']/field[@name='order_line']/list//field[@name='price_unit']" position="attributes">
+				<attribute name="readonly">not user_can_edit_price</attribute>
+				<attribute name="force_save">1</attribute>
+			</xpath>
+			
+			<xpath expr="//field[@name='tax_totals']" position="after">
+				<group class="oe_subtotal_footer">
+					<field name="freight_cost" class="oe_subtotal_footer_separator" invisible="not freight_cost"/>
+					<field name="insurance_cost" class="oe_subtotal_footer_separator" invisible="not insurance_cost"/>
+				</group>
+			</xpath>
+			
+			<xpath expr="//button[@name='action_update_taxes']" position="attributes">
+				<attribute name="invisible">state in ['sale', 'cancel']</attribute>
+			</xpath>
+			
+			<xpath expr="//group[@name='sale_info']" position="inside">
+				<field name="bank_account_id" readonly="state not in ('draft', 'sent')" domain="[('id','in',company_bank_ids)]" options="{'no_create': True}"/>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="view_order_form_oca_3p" model="ir.ui.view">
+		<field name="name">sale.order.form</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale_order_price_recalculation.view_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//button[@name='action_update_prices']" position="attributes">
+				<attribute name="invisible">state not in ('draft', 'sent') and invoice_count</attribute>
+			</xpath>
+			<xpath expr="//button[@name='action_update_names']" position="attributes">
+				<attribute name="invisible">True</attribute>
+			</xpath>
+		</field>
+	</record>
+	
+	<record id="view_order_form_inherit_sale_stock" model="ir.ui.view">
+		<field name="name">sale.order.form</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+		<field name="arch" type="xml">
+			<xpath expr="//group[@name='sale_shipping']" position="inside">
+				<field name="weight_expected"/>
+				<field name="weight_uom_id" options="{'no_open': True, 'no_create': True}" context="{'filter_uom_weights_only': True}"/>
+			</xpath>
+		</field>
+	</record>
+	
+</odoo>

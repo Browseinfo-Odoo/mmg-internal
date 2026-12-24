@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="view_order_form" model="ir.ui.view">
+		<field name="name">sale.order.form</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale.view_order_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="/form" position="inside">
+				<field name="can_register_payment" invisible="1"/>
+				<field name="amount_residual" invisible="1"/>
+				<field name="pending_transaction_ids" invisible="1"/>
+			</xpath>
+			<xpath expr="/form/header/button[last()]" position="after">
+				<button string="Register Payment" name="action_register_payment" type="object" class="oe_highlight" groups="ai_order_payment.group_register_sale_payment" invisible="not can_register_payment"/>
+			</xpath>
+			<xpath expr="//div[@name='button_box']/button[1]" position="before">
+				<button name="action_view_payment" type="object" class="oe_stat_button" icon="fa-usd" invisible="not payment_count">
+					<field name="payment_count" widget="statinfo" string="Payment"/>
+				</button>
+                <button name="action_view_transaction" type="object" class="oe_stat_button" icon="fa-money" invisible="not transaction_count">
+					<field name="transaction_count" widget="statinfo" string="Payment Transaction"/>
+				</button>
+			</xpath>
+			
+			<xpath expr="//div[@name='button_box']" position="after">
+				<widget name="web_ribbon" title="Fully Paid" invisible="not payment_amount or amount_residual or invoice_count"/>
+				<widget name="web_ribbon" title="Partially Paid" invisible="not payment_amount or not amount_residual or invoice_count"/>
+				<widget name="web_ribbon" title="Pending Payment Transactions" bg_color="bg-info" invisible="not pending_transaction_ids" tooltip="This sale has pending payment transactions on it."/>
+			</xpath>
+			
+			<xpath expr="//field[@name='tax_totals']" position="after">
+				<div class="d-flex float-end" colspan="2" invisible="not payment_amount" groups="base.group_user">
+                    <label for="payment_amount"/>
+                    <div>
+                        <field name="payment_amount"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='sale_info']" position="inside">
+                <field name="can_register_payment_message" invisible="can_register_payment" groups="base.group_no_one"/>
+            </xpath>
+		</field>
+	</record>
+	
+</odoo>

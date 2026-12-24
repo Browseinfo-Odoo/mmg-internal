@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="inv_import_package_details_wizard_form" model="ir.ui.view">
+		<field name="name">inv.import.package.details.wizard.form</field>
+		<field name="model">inv.import.package.details.wizard</field>
+		<field name="arch" type="xml">
+			<form>
+				<field name="move_id" invisible="True"/>
+				<field name="import_filename" invisible="True"/>
+				
+				<p style="margin-bottom: 30px;">
+					Please add bellow the file to import the package details.<br/><br/>
+					You can get <button name="btn_download_empty_template" type="object" string="here" class="oe_link p-0 fw-bolder"/> an empty template of the import file or you can get <button name="btn_download_test_template" type="object" string="here" class="oe_link p-0 fw-bolder"/> an example of what Odoo is expecting to receive.
+				</p>
+				
+				<group>
+					<field name="import_file" filename="import_filename" options="{'accepted_file_extensions': '.xlsx'}"/>
+				</group>
+				
+				<footer>
+					<button string="Import" name="btn_import" type="object" class="oe_highlight" invisible="not import_file"/>
+					<button string="Import" name="btn_import" type="object" class="oe_highlight disabled" invisible="import_file"/>
+					<button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	
+	<record id="inv_import_package_details_wizard_action" model="ir.actions.act_window">
+		<field name="name">Import Package Details</field>
+		<field name="res_model">inv.import.package.details.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+	
+</odoo>

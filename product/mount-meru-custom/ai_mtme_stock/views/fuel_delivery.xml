@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="fuel_delivery_search" model="ir.ui.view">
+		<field name="name">fuel.delivery.search</field>
+		<field name="model">fuel.delivery</field>
+		<field name="arch" type="xml">
+			<search string="Fuel Loss">
+				<field name="picking_id"/>
+				<field name="product_id"/>
+				<separator/>
+				<filter string="Delivery Date" name="filter_picking_date" date="picking_date"/>
+				<separator/>
+				<filter string="Done Deliveries" name="filter_picking_state_done" domain="[('picking_state','=','done')]"/>
+				<group expand="1" string="Group By">
+					<filter string="Product" name='group_by_product_id' context="{'group_by':'product_id'}"/>
+					<filter string="Delivery" name='group_by_picking_id' context="{'group_by':'picking_id'}"/>
+					<filter string="Delivery Date" name='group_by_picking_date' context="{'group_by':'picking_date'}"/>
+					<filter string="Delivery State" name='group_by_picking_state' context="{'group_by':'picking_state'}"/>
+				</group>
+			</search>
+		</field>
+	</record>
+	
+	<record id="fuel_delivery_list" model="ir.ui.view">
+		<field name="name">fuel.delivery.list</field>
+		<field name="model">fuel.delivery</field>
+		<field name="arch" type="xml">
+			<list string="Fuel Loss" create="false" edit="false" delete="false">
+				<field name="picking_id" optional="show"/>
+				<field name="picking_state" optional="hide"/>
+				<field name="product_id" optional="show"/>
+				<field name="compartment" optional="show"/>
+				<field name="seal" optional="show"/>
+				<field name="volume_in" optional="show"/>
+				<field name="density_in" optional="show"/>
+				<field name="temperature_in" avg="Average Temperature" optional="show"/>
+				<field name="volume_in_correction_factor" avg="Average 20°C Load Factor" optional="hide"/>
+				<field name="volume_in_at_20" sum="Total Load Volume At 20°C" optional="show"/>
+				<field name="volume_out" sum="Total Volume" optional="show"/>
+				<field name="density_out" avg="Average Density" optional="show"/>
+				<field name="temperature_out" avg="Average Temperature" optional="show"/>
+				<field name="volume_out_correction_factor" avg="Average 20°C Off-Load Factor" optional="hide"/>
+				<field name="volume_out_at_20" sum="Total Off-Load Volume At 20°C" optional="show"/>
+				<field name="volume_gain_loss_at_20" sum="Total Gain / Loss at 20°C" optional="show"/>
+				<field name="volume_gain_loss_normal" sum="Total Normal Gain / Loss" optional="show"/>
+				<field name="claimable_loss" sum="Total Abnormal / Claimable Loss" optional="show"/>
+				<field name="billed_received_variance" sum="Total Billed Vs Received Variance" optional="show"/>
+				<field name="temperature_variance" sum="Total Temperature Variance" optional="show"/>
+			</list>
+		</field>
+	</record>
+	
+	<record id="fuel_delivery_pivot" model="ir.ui.view">
+		<field name="name">fuel.delivery.pivot</field>
+		<field name="model">fuel.delivery</field>
+		<field name="arch" type="xml">
+			<pivot string="Fuel Loss">
+				<field name="picking_date" type="row"/>
+				<field name="volume_in" type="measure"/>
+				<field name="density_in" type="measure"/>
+				<field name="temperature_in" type="measure"/>
+				<field name="volume_in_at_20" type="measure"/>
+				<field name="volume_out" type="measure"/>
+				<field name="density_out" type="measure"/>
+				<field name="temperature_out" type="measure"/>
+				<field name="volume_out_at_20" type="measure"/>
+				<field name="volume_gain_loss_at_20" type="measure"/>
+				<field name="volume_gain_loss_normal" type="measure"/>
+				<field name="claimable_loss" type="measure"/>
+				<field name="billed_received_variance" type="measure"/>
+				<field name="temperature_variance" type="measure"/>
+			</pivot>
+		</field>
+	</record>
+	
+	<record id="fuel_delivery_report_action" model="ir.actions.act_window">
+		<field name="name">Fuel Loss</field>
+		<field name="res_model">fuel.delivery</field>
+		<field name="view_mode">list,pivot</field>
+		<field name="domain">[('picking_state','!=','cancel')]</field>
+		<field name="context">{
+			'search_default_filter_picking_state_done': 1,
+			'search_default_group_by_product_id': 1,
+			'search_default_group_by_picking_date': 1
+		}</field>
+	</record>
+	
+</odoo>

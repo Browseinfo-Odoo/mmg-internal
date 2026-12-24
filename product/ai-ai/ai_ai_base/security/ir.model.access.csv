@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_validator_user,access_ai_validator_user,model_ai_validator,base.group_user,1,0,0,0
+access_ai_validator_system,access_ai_validator_system,model_ai_validator,base.group_system,1,1,1,1
+
+access_all_ai_validator_message_wizard,access_all_ai_validator_message_wizard,model_ai_validator_message_wizard,base.group_user,1,1,1,1
+
+access_ai_validator_method_user,access_ai_validator_method_user,model_ai_validator_method,base.group_user,1,0,0,0
+access_ai_validator_method_system,access_ai_validator_method_system,model_ai_validator_method,base.group_system,1,1,1,1

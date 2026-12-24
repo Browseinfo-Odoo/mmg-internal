@@ -1,0 +1,14 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_logger_group_no_one,logger group_no_one,model_logger,base.group_no_one,1,1,0,0
+
+access_custom_styles_wizard,access.custom.styles.wizard,model_custom_styles_wizard,base.group_system,1,1,1,0
+
+access_custom_style,access.custom.style,model_custom_style,base.group_system,1,1,1,1
+
+access_service_check,access service.check,model_service_check,base.group_system,1,1,1,1
+
+access_service_check_log,access service.check.log,model_service_check_log,base.group_system,1,0,0,0
+
+admin_access_delete_log,admin-access delete.log,model_delete_log,base.group_system,1,0,0,1
+
+access_health_check_wizard,access health.check.wizard,model_health_check_wizard,base.group_system,1,1,1,1

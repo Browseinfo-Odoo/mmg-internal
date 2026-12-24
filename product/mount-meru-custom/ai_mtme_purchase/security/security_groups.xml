@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	<record id="can_set_purchase_order_draft_group" model="res.groups">
+		<field name="name">Can Set Purchase Orders Draft</field>
+		<field name="users" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+	</record>
+	
+</odoo>

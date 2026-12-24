@@ -1,0 +1,251 @@
+openapi: 3.0.0
+servers:
+  - description: Odoo staging environment (client-qa)
+    url: 'https://mount-meru-energy-client-qa-15295061.dev.odoo.com'
+  - description: Odoo staging environment (internal-qa)
+    url: 'https://mount-meru-energy-internal-qa-15295198.dev.odoo.com'
+info:
+  description: Odoo integration to communicate with HOS systems
+  version: 1.0.0
+  title: Mount Meru Odoo Integration
+  contact:
+    email: hello@advanceinsight.dev
+    name: Advance Insight
+    url: 'https://www.advanceinsight.dev'
+tags:
+  - name: retail-sales
+    description: Retail Sales
+paths:
+  /retail_sales:
+    post:
+      tags:
+        - retail-sales
+      security:
+        - bearerAuth: []
+      summary: Report retail sales transactions from HOS Middleware
+      requestBody:
+        description: Optional description in *Markdown*
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/EntityRetailSales'
+      operationId: retail_sales
+      description: Odoo will store the received retail sales transactions, from HOS middleware, to eventually process them.
+      responses:
+        '201':
+          description: 'OK, at least 1 record was created'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transactions_ignored:
+                    description: Transaction IDs ignored due to duplication.
+                    type: array
+                    example: '["123", "456", "789"]'
+                    items:
+                      type: string
+                  message:
+                    type: string
+                    description: The user name.
+                    example: OK - 1034 records created
+        '400':
+          description: Bad message format
+        '401':
+          description: Unauthorized
+        '406':
+          description: No records created
+  /rht_fbs_retail_sales:
+    post:
+      tags:
+        - retail-sales
+      security:
+        - bearerAuth: []
+      summary: Report retail sales transactions from RHT FBS
+      requestBody:
+        description: Optional description in *Markdown*
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/RHTFBSEntityRetailSales'
+      operationId: rht_fbs_retail_sales
+      description: Odoo will store the received retail sales transactions, from RHT FBS, to eventually process them.
+      responses:
+        '201':
+          description: 'OK, at least 1 record was created'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transactions_ignored:
+                    description: Transaction IDs ignored due to duplication.
+                    type: array
+                    example: '["123", "456", "789"]'
+                    items:
+                      type: string
+                  message:
+                    type: string
+                    description: The user name.
+                    example: OK - 1034 records created
+        '400':
+          description: Bad message format
+        '401':
+          description: Unauthorized
+        '406':
+          description: No records created
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    RetailSale:
+      type: object
+      required:
+        - id
+        - reference
+        - date
+        - station_code
+        - sale_type
+        - product_code
+        - quantity
+        - unit_price
+      properties:
+        id:
+          description: Trasaction unique ID
+          type: string
+          example: '3'
+        reference:
+          description: Trasaction Reference
+          type: string
+          example: '1234'
+        date:
+          description: Transaction date
+          type: string
+          format: date
+          example: '2024-09-23'
+        station_code:
+          description: Station unique code
+          type: string
+          example: ZP11
+        station_name:
+          description: Station name
+          type: string
+          example: Emmasdale
+        shift:
+          description: Shift
+          type: string
+          example: '02'
+        pump:
+          description: Pump
+          type: string
+          example: P1
+        sale_type:
+          description: Type of sale
+          type: string
+          enum:
+            - CASH SALE
+            - CARD SALE
+            - CREDIT SALE
+          example: CARD SALE
+        customer_code:
+          description: 'Customer unique code. If not set, the walk-in customer will be selected'
+          type: string
+          example: '1234567890'
+        customer_name:
+          description: Customer name
+          type: string
+          example: John Doe
+        card_number:
+          description: Payment card number
+          type: string
+          example: '1234567890'
+        booklet_number:
+          description: Booklet number
+          type: string
+          example: 123456-78901
+        product_name:
+          description: Bought product name
+          type: string
+          example: Diesel
+        product_code:
+          description: Bought product unique code
+          type: string
+          example: DSL
+        quantity:
+          description: Quantity of the product sold
+          type: number
+          example: 123.45
+        unit_price:
+          description: Unit price
+          type: number
+          example: 32.1
+        total_price:
+          description: total price
+          type: number
+          example: 3962.75
+        employee_code:
+          description: Employee unique code
+          type: string
+          example: ZP18-A011
+        vehicle_plate:
+          description: Vehicle plate
+          type: string
+          example: CAD 1234
+    RHTFBSRetailSale:
+      allOf:
+        - $ref: "#/components/schemas/RetailSale"
+        - type: object
+          properties:
+            discount:
+              description: Discount amount
+              type: number
+              example: 10.5
+            fleet_cust_id:
+              description: Fleet Customer ID
+              type: string
+              example: 800000766
+    EntityRetailSales:
+      type: object
+      required:
+        - entity
+      properties:
+        entity:
+          description: Company/entinty unique code
+          type: string
+          example: ZM
+        source:
+          description: Company/entinty unique code
+          type: string
+          enum:
+            - Middleware
+            - Fleet
+            - RHT FBS
+            - Fuelize
+            - Bahwan HOS
+          example: Fuelize
+        sales:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetailSale'
+    RHTFBSEntityRetailSales:
+      type: object
+      required:
+        - entity
+      properties:
+        entity:
+          description: Company/entinty/dealer unique code
+          type: string
+          example: MW-X1
+        sales:
+          type: array
+          items:
+            $ref: '#/components/schemas/RHTFBSRetailSale'
+    
